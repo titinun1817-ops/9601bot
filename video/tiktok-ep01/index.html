@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Kanit"; font-weight: 600; src: url("assets/fonts/kanit-600.ttf"); }
+      @font-face { font-family: "Kanit"; font-weight: 800; src: url("assets/fonts/kanit-800.ttf"); }
+      :root {
+        --paper: #efe5d1;
+        --paper-2: #e3d5b8;
+        --cream: #fbf7ee;
+        --red: #c8322a;
+        --red-dark: #9e231d;
+        --char: #262422;
+        --ink: #262422;
+        --yellow: #f2b632;
+        --font-display: "Kanit";
+        --shadow: drop-shadow(0 10px 0 rgba(60, 40, 20, 0.25));
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: var(--font-display); color: var(--ink); background: var(--paper); }
+      .scene { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .torn, .sticker { filter: var(--shadow); }
+      #grain { position: absolute; inset: 0; width: 1080px; height: 1920px; mix-blend-mode: multiply; opacity: 0.5; z-index: 50; }
+
+      #bg-band { left: -60px; top: 1330px; width: 1200px; height: 700px; background: var(--paper-2); }
+      #bg-band2 { left: -60px; top: 1560px; width: 1200px; height: 500px; background: var(--red); }
+
+      #brand { left: 120px; top: 246px; padding: 6px 22px; background: var(--char); color: var(--cream); font-weight: 600; font-size: 30px; transform: rotate(-2deg); z-index: 10; }
+      #brand b { color: #ff7a6e; font-weight: 800; }
+      #dots { left: 540px; top: 258px; display: flex; gap: 10px; z-index: 10; }
+      .dot { width: 66px; height: 26px; background: var(--paper-2); }
+      .dot i { display: block; width: 100%; height: 100%; background: var(--red); transform-origin: left center; transform: scaleX(0); }
+
+      #h-strip { left: -80px; top: 340px; width: 1000px; height: 300px; background: var(--red); transform: rotate(-4deg); }
+      #h-stop { left: 120px; top: 340px; font-weight: 800; font-size: 230px; line-height: 1.15; color: var(--cream); transform: rotate(-4deg); }
+      #h-tag { left: 110px; top: 690px; padding: 18px 34px 26px; background: var(--char); color: var(--cream); transform: rotate(2deg); z-index: 4; }
+      #h-tag .a { font-weight: 800; font-size: 110px; line-height: 1.05; }
+      #h-tag .a span { color: var(--yellow); }
+      #h-tag .b { font-weight: 800; font-size: 66px; line-height: 1.2; }
+      #h-note { left: 120px; top: 1090px; padding: 10px 26px; background: var(--yellow); font-weight: 800; font-size: 44px; transform: rotate(-3deg); z-index: 5; }
+      #h-bike { left: 560px; top: 900px; width: 520px; height: auto; transform: rotate(5deg); }
+
+      .num { left: 100px; top: 340px; width: 290px; height: 290px; background: var(--red); color: var(--cream); font-weight: 800; font-size: 220px; line-height: 290px; text-align: center; transform: rotate(-5deg); }
+      .icon-card { left: 640px; top: 360px; width: 300px; height: 280px; background: var(--cream); transform: rotate(4deg); }
+      .icon-card svg { position: absolute; left: 25px; top: 15px; width: 250px; height: 250px; }
+      .chip { left: 120px; top: 670px; padding: 4px 26px 8px; background: var(--char); color: var(--cream); font-weight: 800; font-size: 40px; transform: rotate(-2deg); z-index: 3; }
+      .head { left: 110px; top: 735px; width: 680px; padding: 22px 30px 30px; background: var(--cream); font-weight: 800; font-size: 64px; line-height: 1.22; transform: rotate(1deg); }
+      .why { left: 130px; top: 1005px; width: 600px; padding: 18px 28px 24px; background: var(--yellow); font-weight: 600; font-size: 44px; line-height: 1.32; transform: rotate(-1.5deg); z-index: 4; }
+      .why b { font-weight: 800; color: var(--red-dark); }
+      .bike-peek { left: 640px; top: 1130px; width: 420px; height: auto; transform: rotate(-6deg); }
+
+      #c-q { left: 100px; top: 300px; padding: 20px 40px 34px; background: var(--red); color: var(--cream); font-weight: 800; font-size: 120px; line-height: 1.1; transform: rotate(-3deg); }
+      #c-bubble { left: 120px; top: 650px; width: 620px; padding: 26px 34px 34px; background: var(--cream); font-weight: 800; font-size: 54px; line-height: 1.25; transform: rotate(2deg); z-index: 3; }
+      #c-follow { left: 130px; top: 910px; padding: 14px 44px 20px; background: var(--char); color: var(--cream); font-weight: 800; font-size: 58px; transform: rotate(-2deg); z-index: 3; }
+      #c-sub { left: 140px; top: 1065px; padding: 8px 24px; background: var(--yellow); font-weight: 800; font-size: 40px; transform: rotate(1.5deg); z-index: 3; }
+      #c-bike { left: 600px; top: 1000px; width: 470px; height: auto; transform: rotate(-4deg); }
+      svg { overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.6" data-width="1080" data-height="1920">
+
+      <svg id="grain" class="clip" data-start="0" data-duration="34.6" data-track-index="0" viewBox="0 0 1080 1920" data-layout-allow-overlap>
+        <filter id="pg"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.25  0 0 0 -0.9 0.62"/></filter>
+        <rect width="1080" height="1920" filter="url(#pg)"/>
+      </svg>
+
+      <div id="bg-band" class="abs torn clip" data-start="0" data-duration="34.6" data-track-index="1" data-torn="top" data-layout-allow-overflow></div>
+      <div id="bg-band2" class="abs torn clip" data-start="0" data-duration="34.6" data-track-index="1" data-torn="top" data-layout-allow-overflow></div>
+
+      <div id="brand" class="abs clip" data-start="0" data-duration="34.6" data-track-index="2"><b>ADV</b> ใช้จริง · ทริคสกู๊ตเตอร์</div>
+      <div id="dots" class="abs clip" data-start="4.1" data-duration="25.6" data-track-index="2">
+        <div class="dot"><i id="d1"></i></div><div class="dot"><i id="d2"></i></div><div class="dot"><i id="d3"></i></div><div class="dot"><i id="d4"></i></div><div class="dot"><i id="d5"></i></div>
+      </div>
+
+      <div id="s0" class="scene clip" data-start="0" data-duration="4.1" data-track-index="3" data-layout-allow-overflow data-layout-allow-overlap>
+        <img id="h-bike" class="abs sticker" src="assets/img/bike-front-sticker.png" alt="ADV160" />
+        <div id="h-strip" class="abs torn" data-torn="all"></div>
+        <div id="h-stop" class="abs">หยุด!</div>
+        <div id="h-tag" class="abs torn" data-torn="all"><div class="a"><span>5</span> นิสัย</div><div class="b">ทำสกู๊ตเตอร์พังไว</div></div>
+        <div id="h-note" class="abs torn" data-torn="lr">ข้อ 3 คนทำเยอะมาก!</div>
+      </div>
+
+      <div id="s1" class="scene clip" data-start="4.1" data-duration="5.15" data-track-index="3" data-layout-allow-overflow data-layout-allow-overlap>
+        <img class="abs sticker bike-peek" src="assets/img/bike-front-sticker.png" alt="" />
+        <div class="abs num torn" data-torn="all">1</div>
+        <div class="abs icon-card torn" data-torn="all">
+          <svg viewBox="0 0 200 200">
+            <path d="M30 140 A75 75 0 1 1 170 140" fill="none" stroke="#e3d5b8" stroke-width="20"/>
+            <path id="g1-arc" d="M30 140 A75 75 0 1 1 170 140" fill="none" stroke="#c8322a" stroke-width="20" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+            <g id="g1-needle"><path d="M95 115 L100 48 L105 115 Z" fill="#262422"/></g>
+            <circle cx="100" cy="115" r="13" fill="#262422"/>
+            <text x="100" y="186" text-anchor="middle" font-family="Kanit" font-weight="800" font-size="32" fill="#c8322a">MAX</text>
+          </svg>
+        </div>
+        <div class="abs chip">อย่าทำ ✕</div>
+        <div class="abs head torn" data-torn="tb">บิดสุดทุกครั้ง<br/>ตอนออกตัว</div>
+        <div class="abs why torn" data-torn="lr">สายพาน + ชุดคลัตช์<br/><b>สึกไวกว่าปกติ</b></div>
+      </div>
+
+      <div id="s2" class="scene clip" data-start="9.25" data-duration="5.3" data-track-index="3" data-layout-allow-overflow data-layout-allow-overlap>
+        <img class="abs sticker bike-peek" src="assets/img/bike-front-sticker.png" alt="" />
+        <div class="abs num torn" data-torn="all">2</div>
+        <div class="abs icon-card torn" data-torn="all">
+          <svg viewBox="0 0 200 200">
+            <g id="g2-tire"><circle cx="100" cy="105" r="78" fill="#262422"/><circle cx="100" cy="105" r="44" fill="#e3d5b8"/><circle cx="100" cy="105" r="14" fill="#262422"/></g>
+            <g id="g2-warn"><circle cx="165" cy="35" r="32" fill="#c8322a"/><text x="165" y="51" text-anchor="middle" font-family="Kanit" font-weight="800" font-size="46" fill="#fbf7ee">!</text></g>
+          </svg>
+        </div>
+        <div class="abs chip">อย่าทำ ✕</div>
+        <div class="abs head torn" data-torn="tb">ไม่เช็กลมยาง</div>
+        <div class="abs why torn" data-torn="lr" style="top: 905px">ยางอ่อน = <b>กินน้ำมัน</b><br/>เกาะถนนแย่ ยางสึกเร็ว</div>
+      </div>
+
+      <div id="s3" class="scene clip" data-start="14.55" data-duration="5.45" data-track-index="3" data-layout-allow-overflow data-layout-allow-overlap>
+        <img class="abs sticker bike-peek" src="assets/img/bike-front-sticker.png" alt="" />
+        <div class="abs num torn" data-torn="all">3</div>
+        <div class="abs icon-card torn" data-torn="all">
+          <svg viewBox="0 0 200 200">
+            <path id="g3-drop" d="M100 18 C 130 68, 162 100, 162 132 A62 62 0 0 1 38 132 C 38 100, 70 68, 100 18 Z" fill="#c8322a"/>
+            <path d="M70 130 A32 32 0 0 0 96 164" fill="none" stroke="#fbf7ee" stroke-width="11" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="abs chip">อย่าทำ ✕</div>
+        <div class="abs head torn" data-torn="tb">ปล่อยน้ำมันเครื่อง<br/>เกินระยะ</div>
+        <div class="abs why torn" data-torn="lr">ดูระยะใน<b>คู่มือรถ</b><br/>แล้วเปลี่ยนตามนั้น</div>
+      </div>
+
+      <div id="s4" class="scene clip" data-start="20.0" data-duration="5.1" data-track-index="3" data-layout-allow-overflow data-layout-allow-overlap>
+        <img class="abs sticker bike-peek" src="assets/img/bike-front-sticker.png" alt="" />
+        <div class="abs num torn" data-torn="all">4</div>
+        <div class="abs icon-card torn" data-torn="all">
+          <svg viewBox="0 0 200 200">
+            <path d="M112 22 L68 112 H100 L84 184 L144 84 H110 Z" fill="#f2b632" stroke="#262422" stroke-width="6" stroke-linejoin="round"/>
+            <g id="g4-drops" fill="#4a8cc7"><circle cx="30" cy="40" r="12"/><circle cx="20" cy="95" r="10"/><circle cx="40" cy="148" r="13"/><circle cx="172" cy="150" r="11"/><circle cx="176" cy="55" r="9"/></g>
+            <line x1="22" y1="182" x2="182" y2="22" stroke="#c8322a" stroke-width="18"/>
+          </svg>
+        </div>
+        <div class="abs chip">อย่าทำ ✕</div>
+        <div class="abs head torn" data-torn="tb">ฉีดน้ำแรงใส่<br/>จุดไฟฟ้า ฝาสายพาน</div>
+        <div class="abs why torn" data-torn="lr">น้ำเข้าเมื่อไหร่<br/><b>เสียของเลย</b></div>
+      </div>
+
+      <div id="s5" class="scene clip" data-start="25.1" data-duration="4.6" data-track-index="3" data-layout-allow-overflow data-layout-allow-overlap>
+        <img class="abs sticker bike-peek" src="assets/img/bike-front-sticker.png" alt="" />
+        <div class="abs num torn" data-torn="all">5</div>
+        <div class="abs icon-card torn" data-torn="all">
+          <svg viewBox="0 0 200 200">
+            <rect x="8" y="30" width="184" height="144" rx="26" fill="#262422"/>
+            <g id="g5-light"><path d="M100 52 L158 152 H42 Z" fill="#f2b632"/><rect x="93" y="88" width="14" height="36" rx="7" fill="#262422"/><circle cx="100" cy="137" r="8" fill="#262422"/></g>
+          </svg>
+        </div>
+        <div class="abs chip">อย่าทำ ✕</div>
+        <div class="abs head torn" data-torn="tb">ไฟเตือนหน้าปัดขึ้น<br/>แล้วยังขี่ต่อ</div>
+        <div class="abs why torn" data-torn="lr">ไฟขึ้นเมื่อไหร่<br/><b>เช็กทันที</b></div>
+      </div>
+
+      <div id="s6" class="scene clip" data-start="29.7" data-duration="4.9" data-track-index="3" data-layout-allow-overflow data-layout-allow-overlap>
+        <img id="c-bike" class="abs sticker" src="assets/img/bike-front-sticker.png" alt="" />
+        <div id="c-q" class="abs torn" data-torn="all">ข้อไหน<br/>ทำอยู่?</div>
+        <div id="c-bubble" class="abs torn" data-torn="tb">พิมพ์เลขข้อ<br/>ในคอมเมนต์เลย</div>
+        <div id="c-follow" class="abs torn" data-torn="lr">+ ติดตาม</div>
+        <div id="c-sub" class="abs torn" data-torn="lr">ทริคสกู๊ตเตอร์ใหม่ทุกวัน</div>
+      </div>
+
+      <audio id="vo" class="clip" data-start="0" data-duration="34.08" data-track-index="9" src="assets/audio/vo.mp3"></audio>
+    </div>
+
+    <script>
+      // deterministic torn-paper edges (static styling)
+      (function () {
+        let seed = 1234;
+        const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+        const edge = (n, fixed, axis, from, to, amp) => {
+          const pts = [];
+          for (let i = 0; i <= n; i++) {
+            const t = from + ((to - from) * i) / n;
+            const j = fixed + rnd() * amp * (fixed === 0 ? 1 : -1);
+            pts.push(axis === "x" ? `${t}% ${j}%` : `${j}% ${t}%`);
+          }
+          return pts;
+        };
+        document.querySelectorAll("[data-torn]").forEach((el) => {
+          const m = el.dataset.torn;
+          const w = el.offsetWidth || 400, h = el.offsetHeight || 200;
+          const ay = Math.min(8, 1000 / h), ax = Math.min(5, 700 / w);
+          const nx = Math.max(10, Math.round(w / 22)), ny = Math.max(6, Math.round(h / 22));
+          const T = ["all", "tb", "top"].includes(m), B = ["all", "tb"].includes(m), L = ["all", "lr"].includes(m), R = L;
+          let p = [];
+          p = p.concat(T ? edge(nx, 0, "x", 0, 100, ay) : ["0% 0%", "100% 0%"]);
+          p = p.concat(R ? edge(ny, 100, "y", 0, 100, ax) : ["100% 0%", "100% 100%"]);
+          p = p.concat(B ? edge(nx, 100, "x", 100, 0, ay) : ["100% 100%", "0% 100%"]);
+          p = p.concat(L ? edge(ny, 0, "y", 100, 0, ax) : ["0% 100%", "0% 0%"]);
+          el.style.clipPath = `polygon(${p.join(",")})`;
+        });
+      })();
+
+      const tl = gsap.timeline({ paused: true });
+      const STEP = "steps(4)"; // stop-motion cadence
+
+      // hook: full frame at 0, then boils
+      tl.fromTo("#h-stop", { scale: 1.1, transformOrigin: "left center" }, { scale: 1, duration: 0.4, ease: STEP }, 0);
+      tl.fromTo("#h-bike", { y: 40, rotation: 8 }, { y: 0, rotation: 5, duration: 0.6, ease: STEP }, 0);
+      tl.fromTo("#h-note", { opacity: 0, scale: 1.6, rotation: -12 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.35, ease: STEP }, 1.6);
+      [0.8, 1.6, 2.4, 3.2].forEach((t, i) => {
+        tl.to("#h-tag", { rotation: i % 2 ? 2 : 1, duration: 0.01 }, t);
+        tl.to("#h-strip", { rotation: i % 2 ? -4 : -3.4, duration: 0.01 }, t);
+        tl.to("#h-bike", { rotation: i % 2 ? 5 : 3.5, y: i % 2 ? 0 : -10, duration: 0.01 }, t);
+      });
+
+      const items = [
+        { id: "#s1", t: 4.1, d: 5.15 },
+        { id: "#s2", t: 9.25, d: 5.3 },
+        { id: "#s3", t: 14.55, d: 5.45 },
+        { id: "#s4", t: 20.0, d: 5.1 },
+        { id: "#s5", t: 25.1, d: 4.6 },
+      ];
+      items.forEach((s, i) => {
+        const t = s.t, q = (x) => `${s.id} ${x}`;
+        tl.fromTo(q(".num"), { scale: 0, rotation: -30 }, { scale: 1, rotation: -5, duration: 0.3, ease: STEP }, t);
+        tl.fromTo(q(".icon-card"), { y: -500, rotation: 20 }, { y: 0, rotation: 4, duration: 0.35, ease: STEP }, t + 0.1);
+        tl.fromTo(q(".chip"), { x: -400 }, { x: 0, duration: 0.25, ease: STEP }, t + 0.2);
+        tl.fromTo(q(".head"), { x: 900, rotation: 8 }, { x: 0, rotation: 1, duration: 0.35, ease: STEP }, t + 0.25);
+        tl.fromTo(q(".why"), { scale: 0, rotation: -10 }, { scale: 1, rotation: -1.5, duration: 0.3, ease: STEP }, t + 1.7);
+        tl.fromTo(q(".bike-peek"), { y: 600 }, { y: 0, duration: 0.4, ease: STEP }, t + 0.3);
+        tl.fromTo(`#d${i + 1}`, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: STEP }, t + 0.1);
+        for (let k = 1; k * 0.5 < s.d - 0.6; k++) {
+          const bt = t + k * 0.5 + 0.4;
+          tl.to(q(".num"), { rotation: k % 2 ? -4 : -6, duration: 0.01 }, bt);
+          tl.to(q(".icon-card"), { rotation: k % 2 ? 3 : 5, duration: 0.01 }, bt);
+          tl.to(q(".bike-peek"), { rotation: k % 2 ? -5 : -7, y: k % 2 ? -8 : 0, duration: 0.01 }, bt);
+        }
+      });
+
+      tl.fromTo("#g1-arc", { attr: { "stroke-dashoffset": 100 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.8, ease: "steps(6)" }, 4.5);
+      tl.fromTo("#g1-needle", { rotation: -120, svgOrigin: "100 115" }, { rotation: 118, svgOrigin: "100 115", duration: 0.8, ease: "steps(6)" }, 4.5);
+      tl.fromTo("#g2-tire", { scaleY: 1, svgOrigin: "100 183" }, { scaleY: 0.8, svgOrigin: "100 183", duration: 0.5, ease: "steps(3)" }, 9.9);
+      tl.to("#g2-warn", { opacity: 0.25, duration: 0.25, yoyo: true, repeat: 7, ease: "steps(1)" }, 10.4);
+      tl.fromTo("#g3-drop", { y: -40 }, { y: 0, duration: 0.5, ease: "steps(4)" }, 14.8);
+      tl.to("#g3-drop", { scale: 1.1, svgOrigin: "100 160", duration: 0.3, yoyo: true, repeat: 5, ease: "steps(2)" }, 17.0);
+      tl.to("#g4-drops", { x: 10, y: 10, duration: 0.3, yoyo: true, repeat: 9, ease: "steps(2)" }, 20.3);
+      tl.to("#g5-light", { opacity: 0.2, duration: 0.2, yoyo: true, repeat: 9, ease: "steps(1)" }, 25.5);
+
+      tl.fromTo("#c-q", { scale: 0, rotation: -25 }, { scale: 1, rotation: -3, duration: 0.35, ease: STEP }, 29.75);
+      tl.fromTo("#c-bike", { x: 600, rotation: 10 }, { x: 0, rotation: -4, duration: 0.45, ease: STEP }, 29.9);
+      tl.fromTo("#c-bubble", { y: 400, rotation: 10 }, { y: 0, rotation: 2, duration: 0.35, ease: STEP }, 30.15);
+      tl.fromTo("#c-follow", { scale: 0 }, { scale: 1, duration: 0.3, ease: STEP }, 32.0);
+      tl.fromTo("#c-sub", { x: -500 }, { x: 0, duration: 0.3, ease: STEP }, 32.3);
+      [32.8, 33.3, 33.8].forEach((t, i) => {
+        tl.to("#c-follow", { scale: i % 2 ? 1 : 1.08, duration: 0.01 }, t);
+        tl.to("#c-bike", { rotation: i % 2 ? -4 : -6, duration: 0.01 }, t);
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
