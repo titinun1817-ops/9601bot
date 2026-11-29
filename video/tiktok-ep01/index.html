@@ -52,7 +52,7 @@
       .head { left: 110px; top: 735px; width: 680px; padding: 22px 30px 30px; background: var(--cream); font-weight: 800; font-size: 64px; line-height: 1.22; transform: rotate(1deg); }
       .why { left: 130px; top: 1005px; width: 600px; padding: 18px 28px 24px; background: var(--yellow); font-weight: 600; font-size: 44px; line-height: 1.32; transform: rotate(-1.5deg); z-index: 4; }
       .why b { font-weight: 800; color: var(--red-dark); }
-      .bike-peek { left: 640px; top: 1130px; width: 420px; height: auto; transform: rotate(-6deg); }
+      .bike-peek { left: 400px; top: 1290px; width: 640px; height: auto; transform: rotate(-3deg); }
 
       #c-q { left: 100px; top: 300px; padding: 20px 40px 34px; background: var(--red); color: var(--cream); font-weight: 800; font-size: 120px; line-height: 1.1; transform: rotate(-3deg); }
       #c-bubble { left: 120px; top: 650px; width: 620px; padding: 26px 34px 34px; background: var(--cream); font-weight: 800; font-size: 54px; line-height: 1.25; transform: rotate(2deg); z-index: 3; }
@@ -87,7 +87,7 @@
       </div>
 
       <div id="s1" class="scene clip" data-start="4.1" data-duration="5.15" data-track-index="3" data-layout-allow-overflow data-layout-allow-overlap>
-        <img class="abs sticker bike-peek" src="assets/img/bike-front-sticker.png" alt="" />
+        <img class="abs sticker bike-peek" src="assets/img/bike-side-sticker.png" alt="" />
         <div class="abs num torn" data-torn="all">1</div>
         <div class="abs icon-card torn" data-torn="all">
           <svg viewBox="0 0 200 200">
@@ -104,7 +104,7 @@
       </div>
 
       <div id="s2" class="scene clip" data-start="9.25" data-duration="5.3" data-track-index="3" data-layout-allow-overflow data-layout-allow-overlap>
-        <img class="abs sticker bike-peek" src="assets/img/bike-front-sticker.png" alt="" />
+        <img class="abs sticker bike-peek" src="assets/img/bike-side-sticker.png" alt="" />
         <div class="abs num torn" data-torn="all">2</div>
         <div class="abs icon-card torn" data-torn="all">
           <svg viewBox="0 0 200 200">
@@ -118,7 +118,7 @@
       </div>
 
       <div id="s3" class="scene clip" data-start="14.55" data-duration="5.45" data-track-index="3" data-layout-allow-overflow data-layout-allow-overlap>
-        <img class="abs sticker bike-peek" src="assets/img/bike-front-sticker.png" alt="" />
+        <img class="abs sticker bike-peek" src="assets/img/bike-side-sticker.png" alt="" />
         <div class="abs num torn" data-torn="all">3</div>
         <div class="abs icon-card torn" data-torn="all">
           <svg viewBox="0 0 200 200">
@@ -132,7 +132,7 @@
       </div>
 
       <div id="s4" class="scene clip" data-start="20.0" data-duration="5.1" data-track-index="3" data-layout-allow-overflow data-layout-allow-overlap>
-        <img class="abs sticker bike-peek" src="assets/img/bike-front-sticker.png" alt="" />
+        <img class="abs sticker bike-peek" src="assets/img/bike-side-sticker.png" alt="" />
         <div class="abs num torn" data-torn="all">4</div>
         <div class="abs icon-card torn" data-torn="all">
           <svg viewBox="0 0 200 200">
@@ -147,7 +147,7 @@
       </div>
 
       <div id="s5" class="scene clip" data-start="25.1" data-duration="4.6" data-track-index="3" data-layout-allow-overflow data-layout-allow-overlap>
-        <img class="abs sticker bike-peek" src="assets/img/bike-front-sticker.png" alt="" />
+        <img class="abs sticker bike-peek" src="assets/img/bike-side-sticker.png" alt="" />
         <div class="abs num torn" data-torn="all">5</div>
         <div class="abs icon-card torn" data-torn="all">
           <svg viewBox="0 0 200 200">
@@ -233,7 +233,7 @@
           const bt = t + k * 0.5 + 0.4;
           tl.to(q(".num"), { rotation: k % 2 ? -4 : -6, duration: 0.01 }, bt);
           tl.to(q(".icon-card"), { rotation: k % 2 ? 3 : 5, duration: 0.01 }, bt);
-          tl.to(q(".bike-peek"), { rotation: k % 2 ? -5 : -7, y: k % 2 ? -8 : 0, duration: 0.01 }, bt);
+          tl.to(q(".bike-peek"), { rotation: k % 2 ? -2 : -4, y: k % 2 ? -8 : 0, duration: 0.01 }, bt);
         }
       });
 
