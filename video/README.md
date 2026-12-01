@@ -30,3 +30,7 @@ npx remotion render HelloWorld out/video.mp4 # เรนเดอร์ MP4 ล�
 - composition อยู่ที่ `src/Root.tsx` ตัวอย่างอยู่ใน `src/HelloWorld/`
 - ใช้ฟรีสำหรับบุคคลและทีมไม่เกิน 3 คน ถ้าเป็นบริษัทที่ใหญ่กว่านั้นต้องซื้อ license: https://www.remotion.pro/license
 - เอกสาร: https://www.remotion.dev/docs
+
+## 9601 Cut — แอปตัดต่อ (แก้งานที่ Claude ตัดได้เอง)
+
+เปิด `video/editor/index.html` ใน Chrome แล้วเปิดไฟล์ `.cutproj.json` ที่ Claude ส่งให้ ดูวิธีใช้ใน [`editor/README.md`](editor/README.md)
