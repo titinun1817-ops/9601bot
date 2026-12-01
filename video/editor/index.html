@@ -946,7 +946,8 @@ S.proj=saved&&Array.isArray(saved.tracks)?norm(saved):newProject();
 $('#pname').value=P().name;$('#bPlay').innerHTML=ICON_PLAY;
 resizeCanvas();renderLib();renderInspector();renderTimeline();updateEmpty();if(projDur()>0)fitZoom();
 restoreFiles();
-window.cut={get project(){return S.proj},open:openProject,importFiles,seek,play,stop,state:S,exportFast:()=>loadMB().then(runExportFast)};
+window.cut={get project(){return S.proj},open:openProject,importFiles,seek,play,stop,state:S,exportFast:()=>loadMB().then(runExportFast),
+  missing:()=>P().media.filter(m=>!files.has(m.id)).map(m=>m.name),duration:projDur};
 requestAnimationFrame(loop);
 }
 </script>
