@@ -13,6 +13,7 @@ html,body{width:1080px;height:1920px;background:transparent;font-family:'Kanit',
 .sub{position:absolute;left:60px;right:60px;top:1250px;text-align:center;font-size:54px;font-weight:500;line-height:1.35;color:#fff;
   text-shadow:0 0 3px #000,0 0 3px #000,0 3px 10px rgba(0,0,0,.85)}
 .sub b{color:#FF3B3B;font-weight:700}
+.sub span{background:rgba(23,24,28,.55);padding:4px 18px;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lt{position:absolute;left:56px;top:1030px}
 .lt .n{display:inline-block;background:#fff;color:${INK};font-size:50px;font-weight:700;padding:8px 26px 4px;border-left:12px solid ${RED}}
 .lt .r{display:block;width:max-content;margin-top:6px;background:${INK};color:#fff;font-size:30px;font-weight:300;padding:6px 26px}
@@ -21,7 +22,8 @@ html,body{width:1080px;height:1920px;background:transparent;font-family:'Kanit',
 .head .k{font-size:28px;color:#fff;font-weight:400;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
 .head .k:before{content:'';display:inline-block;width:40px;height:3px;background:${RED};vertical-align:middle;margin-right:12px}
 .head .t{font-size:92px;font-weight:800;line-height:1.05;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.55)}
-.head .t i{font-style:normal;color:${RED};-webkit-text-stroke:0}
+.head .t i{font-style:normal;color:${RED};-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 4px 14px rgba(0,0,0,.5)}
+.head{background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(0,0,0,0));padding:10px 30px 14px 0;border-radius:0 12px 12px 0}
 </style>`;
 const P = {};
 
@@ -99,7 +101,7 @@ const subs = {
   o11: 'ถ้ารถต้องทำงานหนัก...<br><b>ต้องอีซูซุครับ</b>',
   o12: 'อีซูซุดูแลเรา<b>ทั้งรถและคน</b><br>ตลอดการใช้งาน',
 };
-for (const [k, v] of Object.entries(subs)) P['sub_' + k] = `<div class="sub">${v}</div>`;
+for (const [k, v] of Object.entries(subs)) P['sub_' + k] = `<div class="sub"><span>${v}</span></div>`;
 
 // end card
 P.end = `<div class="a" style="inset:0;background:#fff"></div>
@@ -110,9 +112,9 @@ P.end = `<div class="a" style="inset:0;background:#fff"></div>
 
 // sketch placeholders in the storyboard's own drawing style (red line art on light grey)
 const sk = (svg, cap) => `<div class="a" style="inset:0;background:#EDEEF0"></div>
-<svg class="a" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg class="a" style="left:0;top:-170px" width="1080" height="1920" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <line x1="0" y1="1240" x2="1080" y2="1240" stroke="#9a9ca1" stroke-width="6"/>${svg}</svg>
-<div class="a" style="left:0;right:0;top:1500px;text-align:center;font-size:34px;color:#6b6e75">${cap}</div>`;
+<div class="a" style="left:0;right:0;top:1560px;text-align:center;font-size:34px;color:#6b6e75">${cap}</div>`;
 const person = (x, y, s = 1, col = RED) => `<g transform="translate(${x},${y}) scale(${s})" stroke="${col}" stroke-width="10">
 <circle cx="0" cy="-260" r="70"/><path d="M-150 60 Q-150 -150 0 -150 Q150 -150 150 60"/></g>`;
 const truck = (x, y, s = 1, col = '#9a9ca1') => `<g transform="translate(${x},${y}) scale(${s})" stroke="${col}" stroke-width="10">
@@ -127,8 +129,8 @@ P.sk_female = sk(`${person(400, 1240, 1.6)}<path d="M330 -40" /><rect x="190" y=
 P.sk_female_drive = sk(`<rect x="140" y="560" width="800" height="560" rx="30" stroke="${INK}" stroke-width="12"/>
 <line x1="220" y1="680" x2="460" y2="680" stroke="#9a9ca1" stroke-width="10" stroke-dasharray="40 30"/>
 <circle cx="600" cy="960" r="130" stroke="${INK}" stroke-width="14"/>${person(640, 900, 0.7)}`, 'คนขับหัวลากหญิงขับจริง (ภาพเงียบ)');
-P.sk_contest = sk(`<rect x="240" y="560" width="600" height="110" stroke="${INK}" stroke-width="10"/>
-<text x="540" y="636" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="56" fill="${INK}" stroke="none">DRIVER CONTEST</text>
+P.sk_contest = sk(`<rect x="560" y="740" width="460" height="100" stroke="${INK}" stroke-width="10"/>
+<text x="790" y="810" text-anchor="middle" font-family="Kanit" font-weight="700" font-size="46" fill="${INK}" stroke="none">DRIVER CONTEST</text>
 ${person(420, 1240, 1.2)}<rect x="360" y="1000" width="120" height="80" stroke="${RED}" stroke-width="8"/>${truck(560, 1240, 0.9)}`, 'ภาพวันแข่ง · ป้ายชื่อผู้เข้าแข่ง');
 P.sk_service = sk(`<rect x="120" y="700" width="840" height="540" stroke="${INK}" stroke-width="12"/>
 <text x="760" y="790" text-anchor="middle" font-family="Kanit" font-weight="800" font-size="64" fill="${RED}" stroke="none">ISUZU</text>
