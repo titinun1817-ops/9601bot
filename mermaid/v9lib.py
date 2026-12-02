@@ -214,7 +214,7 @@ def build(spec, out, name):
     # overlay (node) in background while shots render
     ovp = None
     if not only_audio and not os.environ.get("SKIP_OV"):
-        ovp = subprocess.Popen(["node", f"{HERE}/gfx/motion_v9.cjs", f"{W}/spec.json", f"{S}/logos", f"{W}/ov.mov"],
+        ovp = subprocess.Popen(["node", f"{HERE}/gfx/" + spec.get("renderer", "motion_v9.cjs"), f"{W}/spec.json", f"{S}/logos", f"{W}/ov.mov"],
                                stdout=open(f"{W}/ov.log", "w"), stderr=subprocess.STDOUT)
     if not only_audio:
         parts = [build_shot(i, s, W) for i, s in enumerate(shots)]
@@ -252,7 +252,9 @@ def build(spec, out, name):
         os.replace(f"{out}.tmp.mp4", out); print("audio replaced"); return
     # ---- composite
     run(["ffmpeg", "-v", "error", "-y", "-i", f"{W}/base.mp4", "-i", f"{W}/ov.mov", "-i", f"{W}/audio.wav", "-filter_complex",
-         f"[0:v][1:v]overlay=0:0:format=auto,fade=t=in:st=0:d=0.3,fade=t=out:st={total - 0.6}:d=0.6,format=yuv420p[v]",
-         "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-c:a", "aac", "-b:a", "192k",
+         f"[0:v]scale=in_color_matrix=bt709:in_range=tv:flags=accurate_rnd+full_chroma_int,format=gbrp[b];[1:v]format=gbrap[o];[b][o]overlay=0:0:format=gbrp,fade=t=in:st=0:d=0.3,fade=t=out:st={total - 0.6}:d=0.6,"
+         f"scale=out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p[v]",
+         "-map", "[v]", "-map", "2:a", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-x264-params", "aq-mode=3",
+         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k",
          "-t", str(total), "-movflags", "+faststart", out])
     print("done", out, total)
