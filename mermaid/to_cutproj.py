@@ -72,6 +72,8 @@ for i, (s, j) in enumerate(zip(spec["shots"], jobs)):
         mid, a = add_media("black.mp4", "video"), 0.5
     else:
         mid, a = add_media(j[0], "video"), j[1]
+        md = probe(os.path.join(MED, j[0]))
+        if a + s["dur"] > md - 0.02: a = max(0.0, md - 0.02 - s["dur"])
     D = s["dur"]
     c = dict(id=f"shot{i + 1:02d}", media=mid, start=r3(t), **{"in": r3(a)}, out=r3(a + D), volume=0, fit="cover")
     z0, z1 = s.get("z", (1.0, 1.06)) if s["k"] != "blank" else (1, 1)
