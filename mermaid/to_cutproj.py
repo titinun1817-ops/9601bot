@@ -47,10 +47,10 @@ def shot_job(i, s):
         return None
     if s["k"] == "ref":
         src, pre = f"{S}/dl/ref_1127.mp4", "crop=1350:2400:405:900,scale=1080:1920:flags=lanczos"
-        name = f"s{i + 1:02d}_kaen.mp4"
+        name = f"kaen_{s['in']:.2f}_{s['dur']:.2f}.mp4"
     else:
         src, pre = f"{S}/proxy/{s['src']}.mp4", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
-        name = f"s{i + 1:02d}_{s['src'].replace('C_', '').replace('K_', '')}.mp4"
+        name = f"{s['src'].replace('C_', '').replace('K_', '')}_{s['in']:.2f}_{s['dur']:.2f}.mp4"
     sd = probe(src)
     a = max(0.0, s["in"] - H); b = min(sd, s["in"] + s["dur"] + H)
     out = os.path.join(MED, name)
@@ -123,7 +123,8 @@ ovs = [e for e in ev if e["type"] in OVT]
 LABEL = dict(viz="ภาพ", map="แผนที่", teletec="กรอบTELETEC", count="ตัวเลข", alert="ป้ายเตือน", slate="บล็อกรอถ่าย")
 def ov_job(k_e):
     k, e = k_e
-    name = f"g{k + 1:02d}_{e['type']}{'_' + e['kind'] if e.get('kind') else ''}.webm"
+    import hashlib; hsh = hashlib.md5(json.dumps(shift(e, e["t0"]), sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:6]
+    name = f"g_{e['type']}{'_' + e['kind'] if e.get('kind') else ''}_{hsh}.webm"
     out = os.path.join(MED, name)
     if os.path.exists(out): return name
     d = r3(e["t1"] - e["t0"])
@@ -225,8 +226,8 @@ for f, ss, d, at, *g in spec["voice"]:
     aud["voice"].append(dict(id=cid("voice"), media=add_media(vfiles[f], "audio"), start=r3(at), **{"in": r3(ss)}, out=r3(ss + d),
                              volume=r3(10 ** (gdb / 20)), fadeIn=0.04, fadeOut=0.06))
 mus = os.path.join(MED, "music_temp.m4a")
-if not os.path.exists(mus):
-    run(["ffmpeg", "-v", "error", "-y", "-i", f"{S}/work_main10/music.wav", "-t", str(TOTAL), "-c:a", "aac", "-b:a", "160k", mus])
+if True:
+    run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(os.path.dirname(SPEC), "music.wav"), "-t", str(TOTAL), "-c:a", "aac", "-b:a", "160k", mus])
 aud["music"].append(dict(id="music", media=add_media("music_temp.m4a", "audio"), start=0, **{"in": 0}, out=r3(TOTAL), volume=1, fadeOut=0.6))
 SFXLEN = dict(whoosh=0.65, pop=0.35, hit=0.85, tick=0.25)
 for kind in SFXLEN:
