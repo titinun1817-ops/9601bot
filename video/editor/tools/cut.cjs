@@ -116,7 +116,7 @@ async function cmdRender() {
     await page.waitForTimeout(300);
     if (mediaFiles.length) await page.setInputFiles('#fIn', mediaFiles);
     const t0 = Date.now();
-    while (Date.now() - t0 < 30000) { const m = await page.evaluate(() => window.cut.missing()); if (!m.length) break; await page.waitForTimeout(200); }
+    while (Date.now() - t0 < 180000) { const m = await page.evaluate(() => window.cut.missing()); if (!m.length) break; await page.waitForTimeout(200); }
     const left = await page.evaluate(() => window.cut.missing()); if (left.length) throw new Error('เชื่อมไฟล์ไม่ได้: ' + left.join(', '));
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(500);
