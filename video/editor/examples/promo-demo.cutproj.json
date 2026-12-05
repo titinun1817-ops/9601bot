@@ -1,0 +1,84 @@
+{
+  "format": "cutproj",
+  "version": 1,
+  "name": "เดโม คลิปโปรโมที่แก้ได้ทุกชิ้น",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "background": "#000000",
+  "magnetic": true,
+  "media": [
+    { "id": "warm", "name": "bg-warm.mp4", "type": "video", "duration": 6 },
+    { "id": "cool", "name": "bg-cool.mp4", "type": "video", "duration": 6 },
+    { "id": "beat", "name": "beat.mp3", "type": "audio", "duration": 12 }
+  ],
+  "tracks": [
+    {
+      "id": "main", "type": "video", "name": "หลัก",
+      "clips": [
+        { "id": "v1", "media": "warm", "start": 0, "in": 0, "out": 5, "volume": 0 },
+        { "id": "v2", "media": "cool", "start": 5, "in": 0.5, "out": 5.5, "volume": 0,
+          "trans": { "type": "fade", "dur": 0.8 },
+          "keys": { "transform.scale": [ { "t": 0, "v": 1 }, { "t": 5, "v": 1.15 } ] } }
+      ]
+    },
+    {
+      "id": "g1", "type": "text", "name": "พื้นการ์ด",
+      "clips": [
+        { "id": "panel", "kind": "shape", "start": 0.3, "duration": 4.5, "anim": "slideL", "animOut": "fade",
+          "shape": { "type": "rect", "w": 920, "h": 460, "fill": "#ffffff", "radius": 44 },
+          "transform": { "x": 0.5, "y": 0.55, "opacity": 0.95 } },
+        { "id": "badge", "kind": "shape", "start": 5.6, "duration": 4.2, "anim": "pop",
+          "shape": { "type": "ellipse", "w": 420, "h": 420, "fill": "#ffd400", "stroke": "#1b1340", "strokeWidth": 10 },
+          "transform": { "x": 0.7, "y": 0.58 },
+          "keys": { "transform.rotation": [ { "t": 0.5, "v": -8 }, { "t": 1.5, "v": 8 }, { "t": 2.5, "v": -8 }, { "t": 3.5, "v": 8 } ] } }
+      ]
+    },
+    {
+      "id": "g2", "type": "text", "name": "ปุ่ม",
+      "clips": [
+        { "id": "cta", "kind": "shape", "start": 6.5, "duration": 3.5, "anim": "slide",
+          "shape": { "type": "rect", "w": 760, "h": 150, "fill": "#ff4f5e", "radius": 75 },
+          "transform": { "x": 0.5, "y": 0.84 } }
+      ]
+    },
+    {
+      "id": "t1", "type": "text", "name": "หัวข้อ",
+      "clips": [
+        { "id": "title", "start": 0.5, "duration": 4.3, "text": "กาแฟเย็น", "anim": "pop", "animOut": "fade",
+          "style": { "font": "Kanit", "size": 170, "weight": 800, "color": "#1b1340" },
+          "transform": { "x": 0.5, "y": 0.51 } },
+        { "id": "today", "start": 5.4, "duration": 4.4, "text": "เฉพาะวันนี้", "anim": "zoom",
+          "style": { "font": "Chakra Petch", "size": 120, "weight": 700, "color": "#ffffff", "shadow": "#00e5ff", "shadowBlur": 30 },
+          "transform": { "x": 0.5, "y": 0.26 },
+          "keys": { "transform.scale": [ { "t": 0, "v": 0.85 }, { "t": 2.5, "v": 1.05 } ] } }
+      ]
+    },
+    {
+      "id": "t2", "type": "text", "name": "ข้อความรอง",
+      "clips": [
+        { "id": "sub", "start": 0.9, "duration": 3.9, "text": "หอม เข้ม ชื่นใจ", "anim": "slide", "animOut": "fade",
+          "style": { "font": "Prompt", "size": 68, "weight": 700, "color": "#ff4f5e" },
+          "transform": { "x": 0.5, "y": 0.6 } },
+        { "id": "price", "start": 5.8, "duration": 4.0, "text": "ลด\n20%", "anim": "pop",
+          "style": { "font": "Kanit", "size": 120, "weight": 800, "color": "#1b1340", "lineHeight": 1.0 },
+          "transform": { "x": 0.7, "y": 0.58 },
+          "keys": { "transform.rotation": [ { "t": 0.3, "v": -8 }, { "t": 1.3, "v": 8 }, { "t": 2.3, "v": -8 }, { "t": 3.3, "v": 8 } ] } }
+      ]
+    },
+    {
+      "id": "t3", "type": "text", "name": "ข้อความปุ่ม",
+      "clips": [
+        { "id": "ctaText", "start": 6.6, "duration": 3.4, "text": "สั่งเลยที่ร้าน 9601", "anim": "slide",
+          "style": { "font": "Prompt", "size": 60, "weight": 700, "color": "#ffffff" },
+          "transform": { "x": 0.5, "y": 0.84 } }
+      ]
+    },
+    {
+      "id": "bgm", "type": "audio", "name": "เพลง",
+      "clips": [
+        { "id": "m1", "media": "beat", "start": 0, "in": 0, "out": 10, "volume": 0.5, "fadeOut": 1.5 }
+      ]
+    }
+  ]
+}
