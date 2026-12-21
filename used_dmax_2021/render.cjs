@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 (async()=>{
  const FPS=30, from=+(process.argv[2]||0), to=+(process.argv[3]||32.5), out=process.argv[4]||'out_frames', step=+(process.argv[5]||1);
  fs.mkdirSync(out,{recursive:true});
- const FD=process.env.FRAMES||'frames';const FR={};for(const d of fs.readdirSync(FD))FR[d]=fs.readdirSync(FD+'/'+d).length;
+ const FR={};for(const r of (process.env.FRAMES?[process.env.FRAMES]:['frames','gframes','rframes']))if(fs.existsSync(r))for(const d of fs.readdirSync(r))FR[d]=fs.readdirSync(r+'/'+d).length;
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
  await p.goto('file://'+path.resolve(process.env.PAGE||'clip.html'));await p.evaluate(()=>document.fonts.ready);
  await p.evaluate(fr=>window.setFR(fr),FR);
