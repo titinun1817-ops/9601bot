@@ -10,11 +10,12 @@
 html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0e10;font-family:K;font-variant-numeric:tabular-nums}
 .shot{position:absolute;inset:0;display:none;overflow:hidden}
 .shot img.ft{position:absolute;inset:0;width:1080px;height:1920px;transform-origin:50% 55%}
-.shade{position:absolute;left:0;right:0;top:0;height:1150px;background:linear-gradient(rgba(6,6,8,.78),rgba(6,6,8,.45) 55%,transparent)}
-.shade.deep{height:1250px;background:linear-gradient(rgba(6,6,8,.86),rgba(6,6,8,.6) 60%,transparent)}
+.shade{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(rgba(6,6,8,.42),rgba(6,6,8,.18) 60%,transparent)}
+.shade.deep{height:1080px;background:linear-gradient(rgba(6,6,8,.5),rgba(6,6,8,.25) 65%,transparent)}
+.panel{position:absolute;left:50px;right:50px;background:rgba(10,10,12,.55);border-left:10px solid #E3202A;transform:skewX(-8deg)}
 .cap{position:absolute;left:0;right:0;top:250px;text-align:center}
 .it{display:inline-block;transform:skewX(-10deg)}
-.lead{font-weight:900;font-size:84px;line-height:1.2;color:#fff;text-shadow:0 5px 18px rgba(0,0,0,.65)}
+.lead{font-weight:900;font-size:84px;line-height:1.2;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 6px 22px rgba(0,0,0,.85)}
 .lead .bar{display:block;height:10px;margin:6px auto 0;width:220px;background:#E3202A;transform-origin:left}
 .kbox{display:inline-block;position:relative;margin-top:18px;padding:4px 56px 18px 70px;font-weight:900;font-size:140px;line-height:1.15;color:#fff}
 .kbox .bg{position:absolute;inset:0;background:#E3202A;transform:skewX(-14deg);transform-origin:left center;box-shadow:10px 10px 0 rgba(0,0,0,.35)}
@@ -74,7 +75,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0e10;font-fam
   <div class="shot" id="s8"><img class="ft"><div class="shade"></div>
     <div class="cap"><div class="lead" data-in="16.28"><span class="it">ฟรี!</span><span class="bar" data-bar="16.3"></span></div><div class="kbox" data-box="16.62"><div class="bg"></div><div class="tx">แม็กซ์ + ยาง</div></div></div></div>
   <!-- freebies: pit stop over car -->
-  <div class="shot" id="s9"><img class="ft"><div class="shade deep" style="height:1300px"></div>
+  <div class="shot" id="s9"><img class="ft"><div class="shade deep" style="height:600px"></div><div class="panel" data-in="17.46" style="top:445px;height:560px"></div>
     <div class="center" style="top:230px"><div class="kbox" data-box="17.46" style="font-size:104px"><div class="bg"></div><div class="tx">PIT STOP ฟรี!</div></div></div>
     <div class="row" style="top:470px" data-in="17.50"><span class="chk" data-ck="17.5"></span><span class="it">ประกันภัย ป.1</span></div>
     <div class="row" style="top:578px" data-in="18.30"><span class="chk" data-ck="18.3"></span><span class="it">แบตเตอรี่ + ฟิล์มใหม่</span></div>
@@ -90,7 +91,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0d0e10;font-fam
     <div class="center" style="top:760px;font-weight:900;font-size:110px" data-in="24.40"><span id="odo"></span><span class="it" style="color:#fff;font-size:76px;margin-left:16px;text-shadow:0 3px 12px rgba(0,0,0,.7)">กม.</span></div>
   </div>
   <!-- CTA over slow-mo car -->
-  <div class="shot" id="s11"><img class="ft"><div class="shade deep" style="height:1200px"></div>
+  <div class="shot" id="s11"><img class="ft"><div class="shade deep" style="height:1100px"></div>
     <img src="logo05.png" id="biglogo" style="position:absolute;left:140px;top:240px;width:800px">
     <div class="center lead" style="top:560px;font-size:100px" data-in="25.62"><span class="it">สนใจ</span></div>
     <div class="center" style="top:680px"><div class="kbox" data-box="26.42" id="ctabtn" style="font-size:150px;padding:4px 80px 22px 100px"><div class="bg"></div><div class="tx">ทักแชท</div></div></div>

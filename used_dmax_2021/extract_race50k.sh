@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: extract_v2.sh <dl dir> ; writes frames50k/<name>/%04d.jpg (1080x1920, graded, plates NOT blurred)
 DL=$1; set -e
-G="eq=contrast=1.08:saturation=1.10:brightness=0.005,unsharp=5:5:0.45,vignette=PI/5"
+G="eq=contrast=1.03:saturation=1.08:brightness=0.01,unsharp=5:5:0.4"
 shot(){ n=$1; src=$2; ss=$3; d=$4
   mkdir -p frames50k/$n; rm -f frames50k/$n/*.jpg
   ffmpeg -v error -y -ss $ss -t $d -i $DL/$src.mov -vf "fps=30,scale=1080:1920:flags=lanczos,$G" -q:v 2 frames50k/$n/%04d.jpg
