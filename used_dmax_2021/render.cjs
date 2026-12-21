@@ -1,0 +1,14 @@
+// node render.cjs [from] [to] [outdir] [step]
+const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
+(async()=>{
+ const FPS=30, from=+(process.argv[2]||0), to=+(process.argv[3]||32.5), out=process.argv[4]||'out_frames', step=+(process.argv[5]||1);
+ fs.mkdirSync(out,{recursive:true});
+ const FR={};for(const d of fs.readdirSync('frames'))FR[d]=fs.readdirSync('frames/'+d).length;
+ const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
+ await p.goto('file://'+path.resolve('clip.html'));await p.evaluate(()=>document.fonts.ready);
+ await p.evaluate(fr=>window.setFR(fr),FR);
+ const n0=Math.round(from*FPS), n1=Math.round(to*FPS);
+ for(let n=n0;n<n1;n+=step){const t=n/FPS;
+  await p.evaluate(t=>window.seek(t),t);
+  await p.screenshot({path:`${out}/${String(n).padStart(5,'0')}.jpg`,type:'jpeg',quality:94});}
+ await b.close();})();
