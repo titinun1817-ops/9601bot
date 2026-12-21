@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
  fs.mkdirSync(out,{recursive:true});
  const FR={};for(const d of fs.readdirSync('frames'))FR[d]=fs.readdirSync('frames/'+d).length;
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
- await p.goto('file://'+path.resolve('clip.html'));await p.evaluate(()=>document.fonts.ready);
+ await p.goto('file://'+path.resolve(process.env.PAGE||'clip.html'));await p.evaluate(()=>document.fonts.ready);
  await p.evaluate(fr=>window.setFR(fr),FR);
  const n0=Math.round(from*FPS), n1=Math.round(to*FPS);
  for(let n=n0;n<n1;n+=step){const t=n/FPS;
