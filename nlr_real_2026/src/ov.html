@@ -1,0 +1,25 @@
+<meta charset=utf8><style>
+@font-face{font-family:K;font-weight:900;src:url(/workspace/9601bot/santa_3cars/fonts/Kanit-Black.ttf)}
+@font-face{font-family:K;font-weight:700;src:url(/workspace/9601bot/santa_3cars/fonts/Kanit-Bold.ttf)}
+body{margin:0;width:1080px;height:1920px;position:relative;font-family:K;overflow:hidden;background:transparent}
+.sh{position:absolute;left:0;top:0;width:1080px;height:860px;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.42) 60%,transparent)}
+.g{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;line-height:1.25;color:#fff;-webkit-text-stroke:14px #15161a;paint-order:stroke fill;font-weight:900}
+.l{top:246px;font-size:76px;font-weight:700}.k{top:362px;font-size:128px;color:#F4C70F}.s{top:540px;font-size:64px;font-weight:700}
+.n{display:inline-block;-webkit-text-stroke:0;background:#fff;color:#E3202A;width:92px;height:92px;line-height:90px;border-radius:50%;font-weight:900;margin-right:20px;font-size:68px;vertical-align:4px}
+.cta{display:inline-block;-webkit-text-stroke:0;background:#E3202A;padding:4px 60px;border-radius:34px;font-size:128px;line-height:1.35}
+img{position:absolute;right:44px;top:70px;width:250px}
+</style><body><div class=sh></div><img id=lg src=logo1.png><img id=end src=logo1.png style="left:250px;right:auto;top:500px;width:580px"><script>
+// [class, html, in, out]
+const T=[['l','จะซื้อรถบรรทุกตู้แห้ง',-1,3.7],['k','เช็ก 3 ข้อนี้ก่อน',-1,3.7],
+['l','<span class=n>1</span>ประตูหลัง',3.84,8.2],['k','เปิดได้ 2 บาน',5.6,8.2],['s','ยกของขึ้นลงง่าย',6.9,8.2],
+['l','<span class=n>2</span>ในตู้โล่ง',8.4,11.6],['k','วางของได้เต็มพื้นที่',9.95,11.6,112],
+['l','<span class=n>3</span>เจอฝนเป็นยังไง?',11.76,16.2],['k','ฉีดน้ำใส่ทั้งคัน',13.7,16.2],
+['l','เตรียมส่งมอบ',16.25,19.45],['k','NLR 3 คัน',16.85,19.45],
+['l','ลูกค้าเอาไปขน',19.5,22.3],['k','สินค้าอุปโภคบริโภค',20.45,22.3,108],
+['l','อยากได้รถสวยๆ',22.45,24.8],['k','ต่อตู้พร้อมแบบนี้',23.5,24.8],
+['cta','สนใจทักแชท',24.95,99]];
+const E=T.map(x=>{let d=document.createElement('div');d.className='g '+(x[0]=='cta'?'k':x[0]);d.innerHTML=x[0]=='cta'?'<span class=cta style="color:#fff">'+x[1]+'</span>':x[1];if(x[4])d.style.fontSize=x[4]+'px';if(x[0]=='cta')d.style.top='290px';document.body.append(d);return d});
+const c=x=>Math.max(0,Math.min(1,x));
+function draw(t){T.forEach((x,i)=>{let a=c((t-x[2]+.05)/.2),e=1-(1-a)**3,o=c((x[3]-t)/.1);E[i].style.opacity=Math.min(c(a*2),o);let k=x[0]=='l'||x[0]=='s';E[i].style.transform=k?`translateY(${(1-e)*26}px)`:`scale(${1.12-.12*e})`});
+let q=c((t-26.3)/.25);lg.style.opacity=1-c((t-24.8)/.15);end.style.opacity=q;end.style.transform=`translateY(${(1-(1-(1-q)**3))*24}px)`}
+</script>
