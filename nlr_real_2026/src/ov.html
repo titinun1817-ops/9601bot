@@ -16,10 +16,11 @@ const T=[['l','จะซื้อรถบรรทุกตู้แห้ง',
 ['l','<span class=n>3</span>เจอฝนเป็นยังไง?',11.76,16.2],['k','ฉีดน้ำใส่ทั้งคัน',13.7,16.2],
 ['l','เตรียมส่งมอบ',16.25,19.45],['k','NLR 3 คัน',16.85,19.45],
 ['l','ลูกค้าเอาไปขน',19.5,22.3],['k','สินค้าอุปโภคบริโภค',20.45,22.3,108],
-['l','อยากได้รถสวยๆ',22.45,24.8],['k','ต่อตู้พร้อมแบบนี้',23.5,24.8],
-['cta','สนใจทักแชท',24.95,99]];
+['l','ใช้เงินออกรถแค่',22.42,25.7],['k','<span id=pr>39,000</span> <span style="font-size:96px">บาท</span>',23.55,25.7,196],
+['l','อยากได้รถสวยๆ',25.85,28.2],['k','ต่อตู้พร้อมแบบนี้',26.9,28.2],
+['cta','สนใจทักแชท',28.35,99]];
 const E=T.map(x=>{let d=document.createElement('div');d.className='g '+(x[0]=='cta'?'k':x[0]);d.innerHTML=x[0]=='cta'?'<span class=cta style="color:#fff">'+x[1]+'</span>':x[1];if(x[4])d.style.fontSize=x[4]+'px';if(x[0]=='cta')d.style.top='290px';document.body.append(d);return d});
 const c=x=>Math.max(0,Math.min(1,x));
-function draw(t){T.forEach((x,i)=>{let a=c((t-x[2]+.05)/.2),e=1-(1-a)**3,o=c((x[3]-t)/.1);E[i].style.opacity=Math.min(c(a*2),o);let k=x[0]=='l'||x[0]=='s';E[i].style.transform=k?`translateY(${(1-e)*26}px)`:`scale(${1.12-.12*e})`});
-let q=c((t-26.3)/.25);lg.style.opacity=1-c((t-24.8)/.15);end.style.opacity=q;end.style.transform=`translateY(${(1-(1-(1-q)**3))*24}px)`}
+function draw(t){pr.textContent=Math.round(39000*(1-(1-c((t-23.5)/.6))**4)).toLocaleString('en-US');T.forEach((x,i)=>{let a=c((t-x[2]+.05)/.2),e=1-(1-a)**3,o=c((x[3]-t)/.1);E[i].style.opacity=Math.min(c(a*2),o);let k=x[0]=='l'||x[0]=='s';E[i].style.transform=k?`translateY(${(1-e)*26}px)`:`scale(${1.12-.12*e})`});
+let q=c((t-29.7)/.25);lg.style.opacity=1-c((t-28.2)/.15);end.style.opacity=q;end.style.transform=`translateY(${(1-(1-(1-q)**3))*24}px)`}
 </script>
