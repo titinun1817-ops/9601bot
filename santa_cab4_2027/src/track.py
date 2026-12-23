@@ -1,17 +1,17 @@
 # track the car in each shot (1080p proxies) -> drv/q.json (windscreen corners) + drv/a1..4.json (anchor x,y,scale per source frame)
 import cv2,numpy as np,json,os,sys
 W=os.environ.get('WORK','.');os.makedirs(W+'/drv',exist_ok=True)
-KQ={70:[(351,903),(599,897.5),(654,979.6),(337.5,986.7)],112:[(321,822),(611,819),(686,919),(301,920)],150:[(314,783),(677,777),(755,889),(296,898)],190:[(289,724),(727.5,716),(854,862),(273,872)],200:[(287,711),(750,697),(886,851),(273.5,861)],210:[(284,692),(769,677),(914,841),(273,855)],228:[(278,658),(803,644),(990,824),(272,846)]}
+KQ={8:[(371.7,994),(587.5,990),(624,1059),(362.5,1060)],40:[(375,954),(601,950),(648,1028.7),(363.8,1030)],70:[(351,903),(599,897.5),(654,979.6),(337.5,986.7)],112:[(321,822),(611,819),(686,919),(301,920)],150:[(314,783),(677,777),(755,889),(296,898)],190:[(289,724),(727.5,716),(854,862),(273,872)],200:[(287,711),(750,697),(886,851),(273.5,861)],210:[(284,692),(769,677),(914,841),(273,855)],228:[(278,658),(803,644),(990,824),(272,846)]}
 # shot: (first,last frame, reference frame, anchor there, feature box there)
-HND=[(452,950),(152,934)];SILL=(510,903)
-A={1:(1,170,85,(600,790),(60,790,960,1330)),2:(20,165,57,(492.7,1183.6),(290,970,800,1380)),3:(1,230,100,(560,938),(150,915,980,1330))}
+HND=[(591.7,1038),(420.5,1032)];SILL=(625,1012)
+A={1:(1,170,140,(590,926),(80,926,1010,1400)),2:(1,165,57,(492.7,1183.6),(290,970,800,1380)),3:(1,230,100,(560,938),(150,915,980,1330))}
 def load(k,a,b):return {i:cv2.createCLAHE(3,(12,12)).apply(cv2.imread(f'{W}/trk/{k}/{i:03d}.jpg',0)) for i in range(a,b+1)}
 def lk(F,a,b,mask,n=500):
     p=cv2.goodFeaturesToTrack(F[a],n,.005,6,mask=mask);kw=dict(winSize=(25,25),maxLevel=4)
     q,s,_=cv2.calcOpticalFlowPyrLK(F[a],F[b],p,None,**kw);r,s2,_=cv2.calcOpticalFlowPyrLK(F[b],F[a],q,None,**kw)
     ok=(s[:,0]&s2[:,0]).astype(bool)&(np.linalg.norm((r-p)[:,0],axis=1)<.6);return p[ok],q[ok]
 def glass():
-    F=load(0,70,228)
+    F=load(0,8,228)
     def step(a,b,q):
         m=np.zeros_like(F[a]);c=q.mean(0);w=q[2,0]-q[3,0];m[int(q[0,1]-.05*w):int(q[2,1]+.75*w),int(q[3,0]-.12*w):int(q[2,0]+.12*w)]=255;cv2.fillConvexPoly(m,((q-c)*.96+c).astype(np.int32),0)
         P,R=lk(F,a,b,m);H,_=cv2.estimateAffinePartial2D(P,R,ransacReprojThreshold=1.5);return q@H[:,:2].T+H[:,2]
@@ -22,12 +22,12 @@ def glass():
         for i in range(b,a,-1):g[i-1]=step(i,i-1,g[i])
         print('glass',a,b,'drift',np.round(f[b]-g[b],1).tolist())
         for i in range(a,b+1):w=(i-a)/(b-a);Q[i]=f[i]*(1-w)+g[i]*w
-    B=np.array([Q[i] for i in range(70,229)])
+    B=np.array([Q[i] for i in range(8,229)])
     from scipy.signal import savgol_filter as sg
     S=sg(B,15,3,axis=0);print('glass jitter',np.abs(S-B).max().round(2));json.dump(S.tolist(),open(W+'/drv/q.json','w'))
-def door():  # shot 4: gloss paint mirrors the street, so lock to the two door handles instead (template match), anchor = driver window sill
+def door():  # shot 4 (7542): gloss paint mirrors the street, so lock to the two door handles instead (template match), anchor = driver window sill
     from scipy.signal import savgol_filter as sg
-    a,b,r=58,230,125;G={i:cv2.imread(f'{W}/trk/4/{i:03d}.jpg',0) for i in range(a,b+1)};R=[]
+    a,b,r=1,178,90;G={i:cv2.imread(f'{W}/trk/4/{i:03d}.jpg',0) for i in range(a,b+1)};R=[]
     for hx,hy in HND:
         p={r:(hx,hy)};bw,bh=46,22
         for d in(1,-1):
@@ -67,7 +67,7 @@ def anchor(k):
     if k==2:  # lock to the ISUZU badge (hand-read positions kill the drift), then sit on the bonnet edge right above it
         K=np.array([(20,523.6,1186),(57,492.7,1183.6),(95,422.7,1190.9),(125,367.3,1197.3),(150,345.5,1208),(165,319,1223.6)]);r_=np.array([[o[int(f)-a][d]for d in(0,1)]for f in K[:,0]]);print('badge drift',(K[:,1:]-r_).round(1).tolist())
         from scipy.interpolate import PchipInterpolator as PC
-        c=PC(K[:,0],K[:,1:]-r_)(np.arange(a,b+1));o=[[x+c[i][0],y+c[i][1]-50*s,s]for i,(x,y,s)in enumerate(o)]
+        c=PC(K[:,0],K[:,1:]-r_)(np.maximum(np.arange(a,b+1),20));o=[[x+c[i][0],y+c[i][1]-50*s,s]for i,(x,y,s)in enumerate(o)]
     json.dump({'first':a,'a':o},open(f'{W}/drv/a{k}.json','w'));print(k,'ok',np.round(o[0],2),np.round(o[-1],2))
     L=[]
     for i in np.linspace(a,b,6).astype(int):
@@ -76,6 +76,6 @@ def anchor(k):
 j=sys.argv[1];glass() if j=='0' else anchor(int(j))
 if j=='0':
     Q=json.load(open(W+'/drv/q.json'));L=[]
-    for i in(0,20,60,100,130,158):
-        im=cv2.imread(f'{W}/trk/0/{i+70:03d}.jpg');cv2.polylines(im,[np.int32(np.array(Q[i])*16)],True,(0,255,0),1,16,4);c=np.mean(Q[i],0).astype(int);w=int((Q[i][2][0]-Q[i][3][0])*.62);x=max(0,c[0]-w);L.append(cv2.resize(im[c[1]-w//2:c[1]+w//2,x:x+2*w],(640,320)))
+    for i in(0,15,45,80,115,152):
+        im=cv2.imread(f'{W}/trk/0/{i+8:03d}.jpg');cv2.polylines(im,[np.int32(np.array(Q[i])*16)],True,(0,255,0),1,16,4);c=np.mean(Q[i],0).astype(int);w=int((Q[i][2][0]-Q[i][3][0])*.62);x=max(0,c[0]-w);L.append(cv2.resize(im[c[1]-w//2:c[1]+w//2,x:x+2*w],(640,320)))
     cv2.imwrite(W+'/drv/v0.jpg',np.vstack([np.hstack(L[:3]),np.hstack(L[3:])]))

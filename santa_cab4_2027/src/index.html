@@ -40,7 +40,7 @@ if(sc==4){const b=1+.03*beat(t);h+=`<div class=c style="top:236px;font-size:66px
 <div class=c style="top:362px"><span class=box style="font-size:112px;line-height:1.5;border-radius:120px;padding:0 64px;box-shadow:0 0 ${30+50*beat(t)}px #ff3b45;${t<22.4?pop(t,21.77):`transform:scale(${b})`}">สนใจทักแชท</span></div>
 <img src=l2.png style="position:absolute;left:150px;top:600px;width:780px;${slam(t,22.29)};filter:drop-shadow(0 8px 18px #0008)">`}
 // fx
-h+=`<svg width=1080 height=1920>${burst(t,11.73,540,440)}${burst(t,19.33,540,740,34)}${burst(t,22.36,540,660,40)}</svg>`;
+h+=`<svg width=1080 height=1920>${sc==2?burst(t,11.73,540,440):''}${sc==3?burst(t,19.33,540,740,34):''}${burst(t,22.36,540,660,40)}</svg>`;
 if(t<SL[0]+SD)h+=cab(t,m,laugh,bl0);
 if(sc)h+=actor(t,sc);
 document.getElementById('r').innerHTML=h}

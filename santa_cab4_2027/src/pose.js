@@ -25,6 +25,6 @@ function slide(t){let x=0;SL.forEach((s,i)=>{const q=(t-s+1e-6)/SD;if(i&&q>=0&&q
 const BED=78; // pickup: Santa sits down inside the bed, cut off by the tailgate edge
 function actor(t,sc){const d=SP[sc],a=anc(t,sc),k=a[2],u=t-CT[sc];let dx=0,dy=0,r=0;
 if(sc==1){const q=1-bk(u/.5);dx=q*620;dy=14}if(sc==2){const q=c01(u/.42);dy=-520*(1-q)*(1-q)+(q>=1?Math.exp(-(u-.42)*9)*Math.sin((u-.42)*30)*10:0)}if(sc==3){const q=c01(u/.45);dy=-600*(1-q)*(1-q)+(q>=1?Math.exp(-(u-.45)*9)*Math.sin((u-.45)*30)*10:0)+BED*k;dx=-20*k}
-const x=a[0]+dx-d.ox*k+slide(t),y=a[1]+dy-d.oy*k;let cl='';if(sc==3)cl=`clip-path:polygon(0 -900px,${d.w*k}px -900px,${d.w*k}px ${a[1]-y}px,0 ${a[1]-y}px);`;if(sc==4){const s=d.oy*k-2,sl=.08-.012*c01(u/5);cl=`clip-path:polygon(0 0,${d.w*k}px 0,${d.w*k}px ${s+sl*(d.w-d.ox)*k}px,0 ${s-sl*d.ox*k}px);`}
+const x=a[0]+dx-d.ox*k+slide(t),y=a[1]+dy-d.oy*k;let cl='';if(sc==3)cl=`clip-path:polygon(0 -900px,${d.w*k}px -900px,${d.w*k}px ${a[1]-y}px,0 ${a[1]-y}px);`;if(sc==4){const s=d.oy*k-2,sl=.08;cl=`clip-path:polygon(0 0,${d.w*k}px 0,${d.w*k}px ${s+sl*(d.w-d.ox)*k}px,0 ${s-sl*d.ox*k}px);`}
 return `<img src="sp/${fn(t)}.png" style="position:absolute;left:${x}px;top:${y}px;width:${d.w*k}px;height:${d.h*k}px;${cl}">`}
 function bagTop(t){const a=anc(t,3),k=a[2]*SP[3].ppu;return[a[0]+.4*k,a[1]+BED*a[2]-.9*k]}
