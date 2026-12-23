@@ -3,7 +3,7 @@ import cv2,numpy as np,json,os,sys
 W=os.environ.get('WORK','.');os.makedirs(W+'/drv',exist_ok=True)
 KQ={8:[(371.7,994),(587.5,990),(624,1059),(362.5,1060)],40:[(375,954),(601,950),(648,1028.7),(363.8,1030)],70:[(351,903),(599,897.5),(654,979.6),(337.5,986.7)],112:[(321,822),(611,819),(686,919),(301,920)],150:[(314,783),(677,777),(755,889),(296,898)],190:[(289,724),(727.5,716),(854,862),(273,872)],200:[(287,711),(750,697),(886,851),(273.5,861)],210:[(284,692),(769,677),(914,841),(273,855)],228:[(278,658),(803,644),(990,824),(272,846)]}
 # shot: (first,last frame, reference frame, anchor there, feature box there)
-HND=[(591.7,1038),(420.5,1032)];SILL=(625,1012)
+HND=[(726,977),(563,967.5)];SILL=(757,951)
 A={1:(1,170,140,(590,926),(80,926,1010,1400)),2:(1,165,57,(492.7,1183.6),(290,970,800,1380)),3:(1,230,100,(560,938),(150,915,980,1330))}
 def load(k,a,b):return {i:cv2.createCLAHE(3,(12,12)).apply(cv2.imread(f'{W}/trk/{k}/{i:03d}.jpg',0)) for i in range(a,b+1)}
 def lk(F,a,b,mask,n=500):
@@ -25,9 +25,9 @@ def glass():
     B=np.array([Q[i] for i in range(8,229)])
     from scipy.signal import savgol_filter as sg
     S=sg(B,15,3,axis=0);print('glass jitter',np.abs(S-B).max().round(2));json.dump(S.tolist(),open(W+'/drv/q.json','w'))
-def door():  # shot 4 (7542): gloss paint mirrors the street, so lock to the two door handles instead (template match), anchor = driver window sill
+def door():  # shot 4 (7533): gloss paint mirrors the street, so lock to the two door handles instead (template match), anchor = driver window sill
     from scipy.signal import savgol_filter as sg
-    a,b,r=1,178,90;G={i:cv2.imread(f'{W}/trk/4/{i:03d}.jpg',0) for i in range(a,b+1)};R=[]
+    a,b,r=60,155,90;G={i:cv2.imread(f'{W}/trk/4/{i:03d}.jpg',0) for i in range(a,b+1)};R=[]
     for hx,hy in HND:
         p={r:(hx,hy)};bw,bh=46,22
         for d in(1,-1):
