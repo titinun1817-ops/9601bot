@@ -3,7 +3,7 @@ const fn=t=>String(Math.min(NF-1,Math.round(t*30))).padStart(4,'0');
 const SP=[{w:440,h:300,ppu:250,ox:220,oy:514},{w:760,h:500,ppu:202,ox:310,oy:415},{w:700,h:860,ppu:186,ox:350,oy:740},{w:740,h:680,ppu:218,ox:390,oy:540},{w:720,h:600,ppu:245,ox:360,oy:440}];
 const DS={w:400,h:300,ppu:225,ox:200,oy:488},AS={w:400,h:400,ppu:215,ox:330,oy:330};
 // timeline: cut starts are whole frames 179/279/378/596, the slide lasts 4 frames
-const NF=765,SL=[179,279,378,596].map(f=>f/30),SD=4/30,CT=[0,...SL.map(s=>s+SD/2),25.5],THR=[16.62,17.68,18.45];
+const NF=765,SL=[179,279,378,596].map(f=>f/30),SD=4/30,CT=[0,...SL.map(s=>s+SD/2),25.5],THR=[13.9,15.14,16.38];
 const c01=x=>Math.max(0,Math.min(1,x)),ss=x=>{x=c01(x);return x*x*(3-2*x)},mx=(a,b,q)=>a.map((v,i)=>v+(b[i]-v)*q),bk=x=>x<=0?0:x>=1?1:1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2);
 function pose(t){const sc=CT.findIndex((c,i)=>t<CT[i+1]),m=ENV[Math.min(NF-1,Math.round(t*30))]||0,S=Math.sin,bl=(t%2.7)>2.58?1:0,L=t<2.35,J=t>23.6;
 const o={mouth:m,blink:bl,happy:+(L||J),pom:[.52,.36+S(t*6.3)*.05,.04+S(t*5)*.03],hr:S(t*3.1)*.06+(L?S(t*17)*.05:0),hy:S(t*2.1)*.12,hp:m*-.06};const jig=L?Math.abs(S(t*17))*.05:S(t*12)*.008;
@@ -12,8 +12,8 @@ if(sc==1){const k=S(t*9)*.16,u=t-CT[1],pt=u>2.1&&u<3.2?Math.abs(S(t*11)):0;Objec
 fR:[-.2,.85+k,-1.15],fL:[.2,.85-k,-1.15],kbR:[0,-1,-.6],kbL:[0,-1,-.6],tR:[-.1,1,.1],tL:[.1,1,.1],happy:+(u<.6||u>2.1)});}
 if(sc==2){const op=ss((t-10.85)/.45),up=ss((t-11.42)/.18)*(1-ss((t-12.35)/.35)),wv=S(t*16)*.1*up;Object.assign(o,{cam:[.2,0,0],hip:[0,.36+jig+Math.abs(S(t*13))*.05*up,0],giftOn:1,shad:.7*ss((t-9.7)/.12),giftP:[0,.32,.72],lid:t>11.38?30:op*1.75,hp:.12-.22*up-m*.05,happy:+(t>11.4&&t<12.7),
 hR:mx([-.34,.5,.62],[-.55,1.2+wv,.25],up),hL:mx([.34,.5,.62],[.55,1.2-wv,.25],up),bR:mx([-1,-.5,0],[-1,-.2,0],up),bL:mx([1,-.5,0],[1,-.2,0],up),fR:[-.33,.1,.5],fL:[.33,.1,.5],tR:[-.45,.1,1],tL:[.45,.1,1]});}
-if(sc==3){let th=0,near=0;for(const q of THR){const d=t-q;if(d>-.3&&d<.32){th=d<-.1?0:Math.sin(c01((d+.1)/.42)*3.14);near=1}}const hy=ss((t-15.88)/.18)*(1-ss((t-16.35)/.2)),k=S(t*5)*.09;
-Object.assign(o,{cam:[.12,0,0],hip:[-.45,.36+jig+Math.abs(S(t*13))*.05*hy,0],bagOn:1,shad:0,bagP:[.52,0,-.12],hy:.3*(1-hy)+S(t*2)*.1,happy:+(hy>0||t<14.2||t>19.3),
+if(sc==3){let th=0,near=0;for(const q of THR){const d=t-q;if(d>-.3&&d<.32){th=d<-.1?0:Math.sin(c01((d+.1)/.42)*3.14);near=1}}const hy=ss((t-17.6)/.18),k=S(t*5)*.09;
+Object.assign(o,{cam:[.12,0,0],hip:[-.45,.36+jig+Math.abs(S(t*13))*.05*hy,0],bagOn:1,shad:0,bagP:[.52,0,-.12],hy:.3*(1-hy)+S(t*2)*.1,happy:+(hy>0||t<13.6),
 hL:hy?mx([.2,.95,.22],[.12,1.22+S(t*16)*.08,.2],hy):mx([.22,.92,.2],[.12,1.25,.25],th),bL:[1,-.4,.2],hR:mx([-1.0,.55,.35],[-1.0,1.2-S(t*16)*.08,.2],hy),bR:[-1,-.3,0],fR:[-.62,.02+k,.5],fL:[-.26,.02-k,.5],tR:[-.2,-.2+k,1],tL:[.2,-.2-k,1]});}
 if(sc==4){const e=bk((t-19.98)/.4),w=S(t*(J?11:9))*.16;Object.assign(o,{legsOn:0,shad:0,cam:[.06,-.1,0],hip:[0,-.34-(1-e)*1.7+jig,-.1],tpitch:.2,troll:.08+S(t*2)*.03,head:[-.05,.62-(1-e)*1.7+jig,.18],hy:.1+S(t*1.7)*.12,hR:[-.62-w*.8,.46-(1-e)*1.7,.3],bR:[-1,-.6,0],hL:[.5,.12-(1-e)*1.7,.36],bL:[1,-.2,-.3],hr:.1+S(t*3.1)*.06});}
 return[sc,o]}
