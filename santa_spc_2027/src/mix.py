@@ -30,7 +30,7 @@ for i,c in enumerate(ch):
         add(mus,t,pluck(r if q%2==0 else r+7),.34)
         for n in tr:add(mus,t+.25,pluck(n,.2),.10)
         for e in range(2):add(mus,t+e*.25,jing(),.10 if e==0 else .06)
-        if t>=1.25: add(mus,t,kick(),.55 if t>=13.0 else .4)
+        if t>=1.25: add(mus,t,kick(),.55 if t>=11.45 else .4)
         if q%2 and t>=4.5:add(mus,t,clap(),.22)
 def whoosh(d=.42):
     t=T(d);x=rng.standard_normal(len(t));e=np.sin(np.pi*t/d)**2;y=sg.sosfilt(sg.butter(2,[500,3500],'band',fs=S,output='sos'),x);return y*e
@@ -43,14 +43,14 @@ def spark(d=.9):
     return y
 def boing():t=T(.45);return np.sin(2*np.pi*(190*t+18*np.sin(2*np.pi*9*t)/9*np.exp(-t*4)*3))*np.exp(-t*7)
 def riser(d=1.4):t=T(d);return sg.sosfilt(sg.butter(2,1200,'high',fs=S,output='sos'),rng.standard_normal(len(t)))*(t/d)**3
-for c in(6.03,10.97,14.27,19.93):add(sfx,c-.2,whoosh(),.55)
+for c in(6.03,9.37,12.67,19.93):add(sfx,c-.2,whoosh(),.55)
 add(sfx,2.35,boing(),.45);add(sfx,3.55,boom(),.35);add(sfx,3.62,popf(520),.4)
 for t in(6.14,6.62,7.2):add(sfx,t+.1,boom(),.3)
-for i,t in enumerate((4.7,8.28,9.23,11.02,12.66,14.36,15.62,20.0,21.9)):add(sfx,t,popf(380+40*(i%4)),.5)
-for i,t in enumerate((16.95,17.95,18.72)):add(sfx,t-.1,popf(400+90*i),.5);add(sfx,t+.2,bell(84+2*i,.5),.22)
-add(sfx,11.9,boom(),.3);add(sfx,11.65,riser(),.10);add(sfx,12.45,spark(),.35);add(sfx,13.05,boom(),.95);add(sfx,13.05,spark(),.45);add(sfx,16.1,boom(),.6);add(sfx,16.15,spark(),.35);add(sfx,22.6,boom(),.5);add(sfx,22.65,spark(),.4)
+for i,t in enumerate((4.7,8.28,9.42,11.06,12.74,14.25,20.0,21.9)):add(sfx,t,popf(380+40*(i%4)),.5)
+for i,t in enumerate((16.62,17.68,18.45)):add(sfx,t-.1,popf(400+90*i),.5);add(sfx,t+.2,bell(84+2*i,.5),.22)
+add(sfx,10.3,boom(),.3);add(sfx,10.05,riser(),.10);add(sfx,10.85,spark(),.35);add(sfx,11.45,boom(),.95);add(sfx,11.45,spark(),.45);add(sfx,15.95,boom(),.6);add(sfx,16.0,spark(),.35);add(sfx,22.6,boom(),.5);add(sfx,22.65,spark(),.4)
 def thud():t=T(.35);return np.sin(2*np.pi*(70*t+10*(1-np.exp(-t*25))))*np.exp(-t*13)+.25*noise(.35,300,2500)*np.exp(-t*45)
-for t in(11.39,14.72):add(sfx,t,thud(),.6);add(sfx,t+.03,boing(),.22)
+for t in(9.79,13.12):add(sfx,t,thud(),.6);add(sfx,t+.03,boing(),.22)
 add(sfx,6.0,whoosh(.4),.3);add(sfx,20.0,boing(),.35)
 _,v=w.read(A+'vocut.wav');v=v/32768.;v=np.r_[v,np.zeros(max(0,N-len(v)))][:N]
 v/=np.sqrt(np.mean(v[np.abs(v)>.02]**2))

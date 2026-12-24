@@ -4,7 +4,7 @@ W=os.environ['WORK'];H=os.path.dirname(os.path.abspath(__file__));FO=os.environ.
 sm=lambda x:x*x*(3-2*x)
 # clip, source size, -ss, first source frame, source step per output frame, out frames, target x, target y, zoom (start,end), sprite scale, top extension (0 mirror trees, 1 stretched sky)
 # steps under 1 are slow motion: in-between frames come from optical flow, so the whole truck stays in frame for the full line
-SC=[(5893,1,66.8,60,.4286,183,500,1040,(1.25,1),1,1),(5874,2,.2,2,1,152,540,1010,(1,1.03),.83,1),(5872,2,.3,2,1,103,780,1160,(1,1.05),.76,1),(5882,2,0,1,.87,174,540,1140,(1,1.04),.8,0),(5893,1,4.9,20,.284,169,540,1090,(1.08,1),.62,1)]
+SC=[(5893,1,66.8,60,.4286,183,500,1040,(1.25,1),1,1),(5874,2,.2,2,1,152,540,1010,(1,1.03),.83,1),(5872,2,.3,2,1,103,780,1160,(1,1.05),.76,1),(5882,2,0,1,.668,222,540,1140,(1,1.04),.8,0),(5893,1,4.9,20,.284,169,540,1090,(1.08,1),.62,1)]
 def curve(x):return .975*(.35*x**1.35+.65*x)  # v1 glared, v2 was too dark: the truck stays close to the source footage, whites ease a touch
 FLOOR=(1-.24*sm(np.linspace(0,1,670))**.8)[:,None,None].astype(np.float32)  # only the sunlit paving below the car eases down
 def tone(im):
