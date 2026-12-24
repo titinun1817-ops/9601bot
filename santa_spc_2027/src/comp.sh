@@ -1,0 +1,3 @@
+# base clip + overlay frames + mix -> final mp4, then check it
+ffmpeg -v error -y -i $WORK/clips/base.mp4 -framerate 30 -i f/%04d.png -i $WORK/aud/mix.wav -filter_complex "[0][1]overlay=format=auto,format=yuv420p[v];[2]loudnorm=I=-13.4:TP=-1.8:LRA=9[a]" -map "[v]" -map "[a]" -t 25.5 -c:v libx264 -preset fast -profile:v main -level 4.1 -crf 20 -maxrate 10M -bufsize 20M -pix_fmt yuv420p -r 30 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart $1
+ffmpeg -v error -i $1 -f null - && echo decode-ok; ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames:format=duration,size -of compact $1; ffmpeg -i $1 -af ebur128=peak=true -vn -f null - 2>&1 | grep -E "^ +(I|Peak):"
