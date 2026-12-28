@@ -1,0 +1,4 @@
+New Year 2570 greeting: 4 presenters, one story, 50.6 s.
+`export WORK=<scratch>` with footage in `$WORK/raw/{9361,9377,9380,9387}.mov`, face tracks in `$WORK/an/face<clip>.json` (`[t,x,y,w]` in 1080x1920 px).
+Order: edit `edl.py` (cuts, captions, effects), then `python3 edl.py`, `python3 cam.py 0 .. 13 grid`, `python3 mix.py`, `bash render.sh out.mp4`, `node boards.cjs`. Stills: `node ov.cjs still <sec>`.
+Plate blur boxes for clip 9380 are hand-set in `cam.py`; re-check them if those cuts change.
