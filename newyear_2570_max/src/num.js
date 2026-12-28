@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const [,,s,port]=process.argv,b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:1080,height:640}});p.on('pageerror',e=>console.log(e.message));await p.goto(`http://127.0.0.1:8123/n4.html?s=${s}`);await p.waitForFunction('window.ok',null,{timeout:15000});
+for(let i=0;i<136;i++){await p.evaluate(t=>draw(t),i/30);await p.screenshot({path:`n${s}/${String(i).padStart(4,'0')}.png`,omitBackground:true})}await b.close()})()
