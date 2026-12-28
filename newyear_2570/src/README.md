@@ -4,3 +4,4 @@ Order: edit `edl.py` (cuts, captions, effects), then `python3 edl.py`, `python3 
 Plate blur boxes for clip 9380 are hand-set in `cam.py`; re-check them if those cuts change.
 
 25 s version: same steps with `VAR=short` exported and a separate `WORK`; `cam.py 0 .. 8 grid`.
+Boss Max versions: `VAR=en` / `VAR=th`, `cam.py 0 .. 9 grid`, extra footage 9412 9414 9417 9418 9420 9424 9425 9426.

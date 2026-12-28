@@ -40,7 +40,7 @@ def clap():t=T(.18);return noise(.18,900,4500)*(np.exp(-t*30)+.6*np.exp(-((t-.01
 def shk():t=T(.07);return noise(.07,6000,14000)*np.exp(-t*60)
 def kick():t=T(.28);return np.sin(2*np.pi*(52*t+3*(1-np.exp(-t*28))))*np.exp(-t*12)
 def bass(m,d):t=T(d);h=hz(m);return (np.sin(2*np.pi*h*t)+.3*np.sin(4*np.pi*h*t))*np.minimum(1,t/.006)*np.exp(-t*3)
-short=os.environ.get('VAR')=='short';BARS=12 if short else 24;b=G/(BARS*4);print('bpm',60/b)
+short=os.environ.get('VAR') in('short','en','th');BARS=12 if short else 24;b=G/(BARS*4);print('bpm',60/b)
 C,DD,E,Gg,A,C2=72,74,76,79,81,84   # do re mi sol la do'
 v1=[(C,1.5),(C,.5),(C,1),(E,1),(DD,1.5),(C,.5),(DD,1),(E,1),(C,1.5),(C,.5),(E,1),(Gg,1),(A,3),(A,1),
 (Gg,1.5),(E,.5),(E,1),(C,1),(DD,1.5),(C,.5),(DD,1),(E,1),(C,1.5),(A-12,.5),(A-12,1),(Gg-12,1),(C,3),(A,1)]
