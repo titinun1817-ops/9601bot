@@ -1,7 +1,7 @@
 """Edit list. Times in cues are SOURCE seconds. W=(text,time). kinds: lead key box big sub"""
 import json,os
 S=[
-dict(src='9380',a=1.50,b=4.93,z=[1.75,1.95],logo='u',fx=[('confetti',2.55)],cues=[
+dict(src='9380',a=1.50,b=4.93,z=[1.75,1.95],plate=(355,1180,112,72),logo='u',fx=[('confetti',2.55)],cues=[
   dict(t=1.60,e=2.42,l=[('lead',[('ปีเก่า',1.62),('ผ่านไป~',2.0)])]),
   dict(t=2.42,e=3.78,l=[('big',[('ปีใหม่',2.42),('มาแล้ว!',2.95)])]),
   dict(t=3.78,e=9,l=[('num',[('2570',3.80)]),('box',[('นี้!',4.45)])])]),
@@ -21,7 +21,7 @@ dict(src='9377',a=6.88,b=8.52,z=[1.36,1.40],cut=1,cues=[
 dict(src='9377',a=8.92,b=11.66,z=[1.08,1.2],cut=1,fx=[('coins',9.3)],cues=[
   dict(t=8.95,e=9.98,l=[('lead',[('เงินทอง',8.96)]),('big',[('ไหลมาเทมา',9.4)])]),
   dict(t=9.98,e=19,l=[('big',[('ตึงปี๋',10.0),('ตึงจ้าด',10.46)]),('box',[('เน้อ~',10.9)]),('sub',[('(ทั้งปีทั้งชาติเลยนะ)',11.0)])])]),
-dict(src='9380',a=6.94,b=8.62,z=[1.7,1.7],snap=[7.42,7.84,8.26],logo='u',cues=[
+dict(src='9380',a=6.94,b=8.62,z=[1.7,1.7],snap=[7.42,7.84,8.26],plate=(365,1228,122,86),logo='u',cues=[
   dict(t=6.95,e=9.8,l=[('lead',[('ขอให้',6.98)]),('st1',[('เฮง เฮง',7.42)]),('st2',[('รวย รวย',7.84)]),('st3',[('ปัง ปัง!',8.26)])])]),
 dict(src='9380',a=8.62,b=11.95,z=[1.95,2.05],cut=1,fx=[('car',9.6)],logo='u',cues=[
   dict(t=8.62,e=10.1,l=[('key',[('ทุกเรื่องราว',8.66)]),('lead',[('เดินทางไปไหน',9.5)])]),
@@ -42,6 +42,13 @@ dict(src='9380',a=22.12,b=25.62,z=[1.9,1.6],punch=23.9,logo='u',cues=[
   dict(t=23.9,e=29,l=[('key',[('สวัสดีปีใหม่ค่ะ',23.95)])])]),
 ]
 END=3.4;t=0
+if os.environ.get('VAR')=='short': # 25 s cut-down of the same material
+    def c(i,b=None,**k):
+        s=dict(S[i],**k);s['b']=b or s['b'];return s
+    S=[c(0),c(1),c(2,4.62,fx=[('hearts',3.4)],cues=S[2]['cues'][:1]),c(6,cut=0),c(7),c(9,12.40,cues=S[9]['cues'][:1],punch=0),
+       c(10,17.43,z=[1.8,1.95],cues=S[10]['cues'][:1]),c(12),
+       dict(src='9380',a=24.08,b=25.66,z=[1.75,1.85],logo='u',cues=[dict(t=24.1,e=29,l=[('big',[('สวัสดีปีใหม่',24.12)]),('box',[('ค่ะ~',24.8)])])])]
+    END=25-sum(round((s['b']-s['a'])*30) for s in S)/30
 for s in S:
     n=round((s['b']-s['a'])*30);s['T']=round(t,4);s['n']=n;t+=n/30
 D=dict(shots=S,grid=round(t,4),dur=round(t+END,4))

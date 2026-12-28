@@ -42,9 +42,8 @@ def blurplate(im,st):
     if v>.45:st['box']=(x0+p[0],y0+p[1],w,h);
     if v>.8:X,Y=st['box'][:2];st['tpl']=g[Y:Y+h,X:X+w].copy()
     X,Y,w,h=[2*q for q in st['box']];im=im.copy();r=im[Y:Y+h,X:X+w];im[Y:Y+h,X:X+w]=cv2.GaussianBlur(r,(0,0),22);return im
-PL={0:(355,1180,112,72),7:(365,1228,122,86)}
 def shot(i):
-    s=S[i];f=s['src'];o=wr(f'{i:02d}');n=s['n'];st={'box':PL[i]} if i in PL else None
+    s=S[i];f=s['src'];o=wr(f'{i:02d}');n=s['n'];st={'box':s['plate']} if s.get('plate') else None
     dirn=1 if i%2 else -1
     wi=i>0 and not s.get('cut');wo=i+1<len(S) and not S[i+1].get('cut')
     for k,im in enumerate(rd(f,s['a'],n)):
@@ -54,7 +53,7 @@ def shot(i):
             if t>=q-.03:z*=1+.07*eo((t-q+.03)/.1)
         if k<9 and not s.get('cut'):z*=1+.10*(1-eo(k/9))
         if st:im=blurplate(im,st)
-        if i==8 and t<9.25:
+        if s['a']==8.62 and t<9.25:
             im=im.copy();x0=int(2*(368+150*(t-8.62)));r=im[2400:2560,x0:936];im[2400:2560,x0:936]=cv2.GaussianBlur(r,(0,0),22)
         cx,cy=fpos(f,t);dx=0;bl=0
         if wi and k<5:q=(1-(k+.5)/5)**2;dx=dirn*900*q;bl=int(170*q)
@@ -76,7 +75,7 @@ def grid():
             sm=cv2.warpAffine(cv2.GaussianBlur(im,(0,0),.9),np.float32([[s,0,-x0*z],[0,s,-y0*z]]),(w,h),flags=cv2.INTER_LINEAR)
             fr.append(grade(sm,f))
         F.append(fr)
-    c0=cv2.VideoCapture(f'{W}/base/13.mp4');bg=None
+    c0=cv2.VideoCapture(f'{W}/base/{len(S)-1:02d}.mp4');bg=None
     while 1:
         ok,q=c0.read()
         if not ok:break
