@@ -6,3 +6,5 @@ Customer names are replaced with a placeholder here; finished videos and boards 
 
 `v2/` = "showroom reveal" cut of the review + promo clip (28.5 s). After `ext.py` + `blur.py`: BiRefNet cut-outs of the 4K stills (`cut_9118.png`, `cut_9124.png`, `caredge.webp`) > `prep.py frames` > `prep.py matte a2 a10 a11 a12` > `rvm.py a1` and `a9` > `voice3.py` > `mix3.py` > `node film.cjs <k> 4` (k=0..3) > `fin3.sh out.mp4`.
 Voice uses only the second "1.6G" take.
+
+`v4_3dtext/` = true 3D text cut (three.js 0.170 in `three/`, installed with npm). Same voice and mix as v2. `glyph.py` shapes Thai with HarfBuzz into `glyph.js`; shot `a14` is IMG_9144 from 7.58 s (second "1.6G" take, lips match); needs `prep.py matte a13 a14`. Then `node film3d.cjs <k> 4` and `fin4.sh out.mp4`.
