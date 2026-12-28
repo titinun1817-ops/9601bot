@@ -1,0 +1,74 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:P;src:url(playpen-sans-thai-thai-800-normal.woff2);unicode-range:U+0E00-0E7F}
+@font-face{font-family:P;src:url(playpen-sans-thai-latin-800-normal.woff2);unicode-range:U+0000-024F}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{font-family:P;font-weight:800;position:relative}
+svg,.ab{position:absolute;left:0;top:0}
+.cue{position:absolute;left:40px;width:1000px;top:212px;display:flex;flex-direction:column;align-items:center}
+.ln{display:flex;justify-content:center;gap:.22em;white-space:nowrap;line-height:1.38;position:relative}
+.w{display:inline-block;position:relative;paint-order:stroke fill;-webkit-text-stroke-linejoin:round}
+.lead,.sub{color:#fff;-webkit-text-stroke:16px #2a1410}.lead{font-size:66px;line-height:1.3}.key+.big,.key+.key{margin-top:-2px}.big+.key{margin-top:-14px}
+.key{font-size:98px;color:#fff;-webkit-text-stroke:19px #2a1410;margin-top:-6px}
+.big,.wave{font-size:134px;color:#FFC91F;-webkit-text-stroke:23px #2a1410;margin-top:-10px;line-height:1.3}
+.num{font-size:250px;color:#FFC91F;-webkit-text-stroke:34px #2a1410;line-height:1.1;margin-top:-10px}
+.sub{font-size:50px;-webkit-text-stroke:13px #2a1410;margin-top:4px}
+.box{font-size:60px;margin-top:-6px;z-index:2}.box .w{color:#fff;background:#E3202A;border:6px solid #fff;border-radius:26px;padding:0 30px;line-height:1.5}
+.st1,.st2,.st3{font-size:100px;line-height:1.36;margin-top:-6px}.st1 .w,.st2 .w,.st3 .w{border:9px solid #fff;border-radius:40px;padding:0 44px}
+.st1 .w{background:#FFC91F;color:#2a1410}.st2 .w{background:#E3202A;color:#fff}.st3 .w{background:#1E9E52;color:#fff}
+.logo img{width:760px;display:block;margin-top:14px}
+#end{position:absolute;inset:0}
+</style><body><svg id=fx width=1080 height=1920 viewBox="0 0 1080 1920"></svg><div id=cues></div>
+<svg id=top width=1080 height=1920 viewBox="0 0 1080 1920"></svg><img id=logo class=ab><div id=end></div>
+<script>
+const Q=new URLSearchParams(location.search);let D,E=[];const $=i=>document.getElementById(i);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=p=>1-Math.pow(1-cl(p),3);
+const back=p=>{p=cl(p);const c=2.1;return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2)};
+const rnd=s=>{const x=Math.sin(s*127.1+11.7)*43758.5453;return x-Math.floor(x)};
+const seg=typeof Intl!='undefined'&&Intl.Segmenter?new Intl.Segmenter('th',{granularity:'grapheme'}):null;
+const heart='M0 34C-52 0-46-44-18-44-6-44 0-34 0-28 0-34 6-44 18-44 46-44 52 0 0 34Z';
+const star='M0-46L13-15 46-13 21 9 29 42 0 24-29 42-21 9-46-13-13-15Z';
+const COL=['#FFC91F','#E3202A','#fff','#1E9E52','#FF8FA8'];
+async function init(){D=await (await fetch('edl.json')).json();await document.fonts.load('80px P','กA');await document.fonts.ready;
+ for(const s of D.shots)for(const c of s.cues){const el=document.createElement('div');el.className='cue';
+  const W=[];for(const [k,ws] of c.l){const L=document.createElement('div');L.className='ln '+k;
+   for(const [tx,t] of ws){const w=document.createElement('span');w.className='w';
+    if(k=='logo'){w.innerHTML='<img src=used.png>'}
+    else if(k=='wave'){[...seg.segment(tx)].forEach((g,i)=>{const q=document.createElement('span');q.style.display='inline-block';q.textContent=g.segment;w.append(q)})}
+    else w.textContent=tx;L.append(w);W.push({w,k,t:s.T+t-s.a})}el.append(L)}
+  $('cues').append(el);
+  const lim=880;for(const L of el.children){const r=L.scrollWidth;let sw=0;for(const w of L.children)sw+=w.offsetWidth;sw+=(L.children.length-1)*.22*parseFloat(getComputedStyle(L).fontSize);if(sw>lim){const fs=parseFloat(getComputedStyle(L).fontSize);L.style.fontSize=fs*lim/sw+'px'}}
+  E.push({el,W,a:s.T+Math.max(0,c.t-s.a),b:Math.min(s.T+s.n/30,s.T+c.e-s.a)})}
+ $('end').innerHTML=`<div class=ab style="width:1080px;top:0;left:0" id=eb></div>`;
+ $('eb').innerHTML=`<svg width=1080 height=1920 style="position:absolute"><g id=frm fill=none stroke=#fff><path d="M540 0V1920M0 960H1080" stroke-width=16 /></g></svg>
+ <div id=ec style="position:absolute;left:90px;top:690px;width:900px;height:540px;border-radius:60px;background:#E3202A;border:14px solid #fff;text-align:center;box-shadow:0 14px 0 rgba(60,10,10,.35)">
+ <div id=e1 style="font-size:96px;color:#fff;line-height:1.5;margin-top:4px">สวัสดีปีใหม่</div><div id=e2 style="font-size:190px;color:#FFC91F;line-height:1;margin-top:-22px;-webkit-text-stroke:22px #8d0f16;paint-order:stroke fill">2570</div>
+ <div id=e3 style="position:absolute;left:-8px;right:-8px;bottom:-6px;height:176px;background:#fff;border-radius:0 0 46px 46px;display:flex;align-items:center;justify-content:center;gap:26px"><img src=used.png width=600></div></div>`;
+ await Promise.all([...document.images].map(i=>i.decode?i.decode().catch(()=>{}):0))}
+function confetti(t,n,sd){let h='';if(t<0||t>2.6)return h;for(let i=0;i<n;i++){const L=i%2,x0=L?-20:1100,vx=(L?1:-1)*(90+rnd(i+sd)*420),vy=-(900+rnd(i*3+sd)*1100);
+ const u=t,x=x0+vx*(1-Math.exp(-1.6*u))/1.6,y=1300+vy*(1-Math.exp(-1.6*u))/1.6+420*u*u,r=rnd(i*7)*360+u*500*(rnd(i)-.5);
+ h+=`<rect x=-14 y=-9 width=28 height=${10+12*Math.abs(Math.cos(u*7+i))} rx=4 fill="${COL[i%4]}" opacity=${cl((2.6-u)*2)} transform="translate(${x} ${y}) rotate(${r}) "/>`}return h}
+function fxs(k,t){let h='';if(t<0)return h;const g=(d,x,y,s,r,f,o)=>`<path d="${d}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="${f}" stroke="#fff" stroke-width=${7/Math.max(s,.3)} paint-order="stroke" stroke-linejoin=round opacity=${o} />`;
+ if(k=='confetti')return confetti(t,70,5);
+ if(k=='hearts'||k=='stars')for(let i=0;i<9;i++){const u=t-i*.13;if(u<0||u>1.7)continue;const x=i%2?70+rnd(i)*130:890+rnd(i+4)*110,y=1500-u*(300+rnd(i*5)*190)-rnd(i*2)*260;h+=g(k=='hearts'?heart:star,x+18*Math.sin(u*4+i),y,back(u/.28)*(.75+rnd(i*9)*.7),14*Math.sin(u*3+i),k=='hearts'?(i%3?'#E3202A':'#FF8FA8'):'#FFC91F',cl((1.7-u)*3))}
+ if(k=='coins')for(let i=0;i<20;i++){const u=t-i*.085;if(u<0||u>1.7)continue;const x=i%2?30+rnd(i)*190:860+rnd(i)*190,y=-60+u*u*560+u*560,sx=Math.cos(u*6+i);if(y>2000)continue;h+=`<g transform="translate(${x} ${y}) rotate(${20*rnd(i)-10}) scale(${.2+.8*Math.abs(sx)} 1)"><circle r=46 fill=#FFC91F stroke=#fff stroke-width=7 /><circle r=33 fill=none stroke=#C98A00 stroke-width=6 /><text y=17 font-size=44 text-anchor=middle fill=#A56A00 font-family=P>฿</text></g>`}
+ if(k=='car'){const u=t/1.5;if(u<1){const x=-260+1600*u,y=1500+Math.abs(Math.sin(t*16))*-9;let d='';for(let i=1;i<4;i++)d+=`<path d="M${-190-i*44} ${10-i*26}h${-40-i*8}" stroke=#fff stroke-width=12 stroke-linecap=round />`;
+  h+=`<g transform="translate(${x} ${y})">${d}<path d="M-170 40V-20Q-170-34-154-34H-40L-10-92Q-4-104 12-104H78Q92-104 100-92L128-38 176-26Q190-22 190-6V40Z" fill=#E3202A stroke=#fff stroke-width=20 paint-order=stroke stroke-linejoin=round /><path d="M8-40L26-82H76L98-40Z" fill=#fff /><circle cx=-104 cy=42 r=38 fill=#2a1410 stroke=#fff stroke-width=11 /><circle cx=116 cy=42 r=38 fill=#2a1410 stroke=#fff stroke-width=11 /><circle cx=176 cy=2 r=11 fill=#FFC91F /></g>`}}
+ return h}
+function bunting(t){let p='M-20 10Q540 150 1100 10',h=`<path d="${p}" fill=none stroke=#fff stroke-width=7 />`;const c=['#E3202A','#FFC91F','#fff','#1E9E52'];
+ for(let i=0;i<11;i++){const u=(i+.5)/11,x=(1-u)*(1-u)*-20+2*u*(1-u)*540+u*u*1100,y=(1-u)*(1-u)*10+2*u*(1-u)*150+u*u*10,a=(u-.5)*-14+7*Math.sin(t*2.6+i*.7);h+=`<path d="M-40 0H40L0 74Z" fill="${c[i%4]}" stroke=#fff stroke-width=5 stroke-linejoin=round transform="translate(${x} ${y}) rotate(${a})"/>`}return h}
+function seek(t){const bt=Math.floor(t*7);
+ for(const c of E){const on=t>=c.a-.001&&t<c.b-.001&&t<D.grid;c.el.style.display=on?'flex':'none';if(!on)continue;
+  const out=cl((c.b-t)/.1);c.el.style.opacity=out<1?.35+.65*out:1;
+  c.W.forEach((o,i)=>{const u=t-(o.t-.08),big=/big|num|st|wave|logo/.test(o.k),p=u/(big?.26:.18),s=u<0?0:(big?back(p):.7+.3*eo(p));
+   const tilt=({st1:-5,st2:4,st3:-3,box:-2.5}[o.k]||0)+(rnd(bt+i*3)-.5)*1.6,y=u<0?0:(1-eo(p))*(big?0:26);
+   o.w.style.transform=`translateY(${y}px) rotate(${tilt}deg) scale(${s||.001})`;o.w.style.opacity=u<0?0:1;
+   if(o.k=='wave')[...o.w.children].forEach((q,j)=>q.style.transform=`translateY(${Math.sin(t*7-j*.8)*13*cl(u*3)}px)`)})}
+ let h='';for(const s of D.shots)if(t>=s.T&&t<s.T+s.n/30)for(const [k,a] of s.fx||[])h+=fxs(k,t-(s.T+a-s.a));$('fx').innerHTML=h;
+ const cur=D.shots.filter(s=>t>=s.T).pop(),end=t>=D.grid,L=$('logo');
+ const src='used.png';if(!L.src.endsWith(src))L.src=src;L.style.cssText=`width:290px;left:760px;top:132px;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff);display:${end?'none':'block'}`;
+ $('top').innerHTML=bunting(t)+(end?confetti(t-D.grid-.35,110,31):'');
+ $('end').style.display=end?'block':'none';if(end){const u=t-D.grid,b=(id,d)=>{$(id).style.transform=`scale(${u<d?.001:back((u-d)/.3)})`};
+  b('ec',.18);b('e2',.42);$('e2').style.transform+=` rotate(${(rnd(bt)-.5)*2}deg)`;$('frm').style.opacity=cl(u*6-.6)}
+}
+window.ready=init();
+</script>
