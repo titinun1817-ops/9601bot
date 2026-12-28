@@ -1,9 +1,7 @@
 # graded frames (fr/N/00000.jpg) and cut-outs (fr/N/m00000.webp).  prep.py frames | prep.py matte N..
 import cv2,numpy as np,os,sys
 from concurrent.futures import ProcessPoolExecutor
-x=np.arange(256)/255;s=x+.16*np.sin(2*np.pi*(x-.5))*-.0  # base curve below
-curve=np.clip(x-.055*np.sin(2*np.pi*x),0,1)
-L=np.stack([curve*.985+.015*(1-x),curve,np.clip(curve*1.02,0,1)],1);L=(L*255).round().astype(np.uint8)[None]  # cool shadows, warm highlights
+L=np.clip(((np.arange(256)/255-.5)*1.05+.5)*255+3,0,255).astype(np.uint8)  # same light grade as v1: natural colour
 def src(n):
     c=cv2.VideoCapture(f'bl/{n}.mp4' if os.path.exists(f'bl/{n}.mp4') else f'seg/{n}.mp4');o=[]
     while 1:
@@ -11,8 +9,7 @@ def src(n):
         if not ok:return o
         o.append(f)
 def grade(f):
-    f=cv2.LUT(f,L);h=cv2.cvtColor(f,cv2.COLOR_BGR2HSV);h[...,1]=cv2.convertScaleAbs(h[...,1],alpha=1.15);f=cv2.cvtColor(h,cv2.COLOR_HSV2BGR)
-    b=cv2.GaussianBlur(cv2.resize(cv2.subtract(f,(190,)*4),(270,480)),(0,0),9);return cv2.add(f,cv2.convertScaleAbs(cv2.resize(b,(1080,1920)),alpha=.55)) # highlight bloom
+    f=cv2.LUT(f,L);h=cv2.cvtColor(f,cv2.COLOR_BGR2HSV);h[...,1]=cv2.convertScaleAbs(h[...,1],alpha=1.08);return cv2.cvtColor(h,cv2.COLOR_HSV2BGR)
 def frames(n):
     cv2.setNumThreads(1);os.makedirs(f'fr/{n}',exist_ok=True);F=src(n)
     for i,f in enumerate(F):cv2.imwrite(f'fr/{n}/{i:05d}.jpg',grade(f),[1,93])
