@@ -57,8 +57,8 @@ for q in range(8):
     if q%2:add(wet,d0+q*b,clap(),.28)
 add(dry,d0+4,kick(),.9);add(wet,d0,crash(),.25);add(wet,d0+4,crash(1),.22)
 r=T(1.1);add(sfx,3.42,flt(rng.standard_normal(len(r)),1500,'high')*(r/1.1)**3,.2)
-add(sfx,1.13,boom(),.6);add(sfx,1.13,spark(),.35);add(sfx,1.98,whoosh(.35),.5)
-add(sfx,2.2,spark(.4,8),.3);add(sfx,2.3,whoosh(.3),.4);add(sfx,2.6,boom(),.35)
+add(sfx,1.13,boom(),.6);add(sfx,1.13,spark(),.35);add(sfx,2.78,whoosh(.3),.4)
+
 add(sfx,3.3,tom(45),.4);add(sfx,3.86,tom(48),.45)
 for i in range(70):add(sfx,3.35+i*.034+rng.uniform(0,.02),bell(93+int(rng.integers(0,12)),.2),.10)
 add(sfx,4.6,boom(),1.);add(sfx,4.6,spark(),.4);add(sfx,5.05,boom(),.5);add(sfx,5.42,tom(40),.5);add(sfx,6.3,whoosh(.4),.4)
@@ -75,9 +75,9 @@ for k,(a,z,o) in enumerate(((1.6,3.8,0),(4.1,5.75,2.9),(6.0,7.75,4.55))):
     x=w.read(f'v{k}.wav')[1]/32768.;m=int(.025*S);x[:m]*=np.linspace(0,1,m);x[-m:]*=np.linspace(1,0,m);add(v,o,x)
 v*=.15/np.sqrt(np.mean(v[abs(v)>.02]**2))
 env=np.clip(sg.sosfiltfilt(sg.butter(1,5,fs=S,output='sos'),abs(v))/.08,0,1)
-ms=.05/np.sqrt(np.mean(mus[:int(4.5*S)]**2));g=np.ones(N);i0=int(4.55*S);g[i0:]=.6;i1=int(6.3*S);kk=int(.35*S);g[i1:i1+kk]=np.linspace(.6,.9,kk);g[i1+kk:]=.9;g[int(4.44*S):int(4.56*S)]=.25
+ms=.028/np.sqrt(np.mean(mus[:int(4.5*S)]**2));g=np.ones(N);i0=int(4.55*S);g[i0:]=.6;i1=int(6.3*S);kk=int(.35*S);g[i1:i1+kk]=np.linspace(.6,.9,kk);g[i1+kk:]=.9;g[int(4.44*S):int(4.56*S)]=.25
 duck=(1-.6*env)*g;fo=np.minimum(1,np.arange(N)[::-1]/S/.35)
-M=mus*ms*duck[:,None];X=sf*.11*(1-.6*env)[:,None]
+M=mus*ms*duck[:,None];X=sf*.06*(1-.6*env)[:,None]
 for a,b_ in((0,2.15),(2.95,4.5),(4.6,6.2)):
     s=slice(int(a*S),int(b_*S));q=abs(v[s])>.03;print(a,'voice over bed dB',round(20*np.log10(np.sqrt(np.mean(v[s][q]**2))/np.sqrt(np.mean((M+X)[s][q]**2))),1))
 o=np.tanh((v[:,None]+(M+X)*fo[:,None])*1.15);w.write('mix.wav',S,(o/max(1,abs(o).max())*.95*32767).astype(np.int16))

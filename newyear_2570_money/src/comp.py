@@ -10,12 +10,12 @@ def srct(t): # speech cuts 1.60-3.75, 4.15-5.75, 6.00-7.70; the pause with the c
     if t<6.25:return 6.0+t-4.55
     return 7.7+(t-6.25)*.39
 # (start, zoom, push per second, target y of head top)
-SH=[(0,1.12,.05,.40),(1.13,1.3,.05,.425),(2.15,1.75,.1,.40),(2.95,1.18,.05,.415),(4.55,1.12,.03,.415),(5.05,1.17,.03,.415),(5.42,1.22,.03,.42),(6.3,1.08,.022,.41)]
+SH=[(0,1.12,.05,.40),(1.13,1.3,.05,.425),(2.95,1.18,.05,.415),(4.55,1.12,.03,.415),(5.05,1.17,.03,.415),(5.42,1.22,.03,.42),(6.3,1.08,.022,.41)]
 def cam(t):
     k=[q for q in SH if t>=q[0]-1e-6][-1];u=t-k[0];z=k[1]+k[2]*u
     z+=(.45 if k[0]==0 else -.5 if k[0]==2.15 else .3 if k[0]==4.55 else .15)*math.exp(-u*(9 if k[0] in(0,2.15) else 13))+(.14*ss(4.3,4.6,t)**2 if 3<t<DROP else 0)
     i=min(NF,int(srct(t)*30));cx=CX[i];cy=HY[i]+(.5-k[3])/z
-    sh=sum(a*math.exp(-(t-h)*9)*(t>=h) for h,a in((1.13,14),(2.62,8),(3.3,9),(3.86,10),(DROP,22),(5.05,13),(5.42,11),(6.85,10)))
+    sh=sum(a*math.exp(-(t-h)*9)*(t>=h) for h,a in((1.13,14),(3.3,9),(3.86,10),(DROP,22),(5.05,13),(5.42,11),(6.85,10)))
     return z,cx*W,cy*H,sh*math.sin(t*97),sh*math.cos(t*83)
 def mat(t):
     z,cx,cy,dx,dy=cam(t);hw,hh=W/2/z,H/2/z;cx=min(max(cx,hw),W-hw);cy=min(max(cy,hh),H-hh)
@@ -186,7 +186,7 @@ def frame(n):
             k=(.5+.5*math.sin(t*(4+i%4)+i*1.7))**2*(.5+.5*nt);c=[(90,190,255),(80,80,255),(150,255,120),(255,220,190)][i%4];star(TL,X,Y,10+16*k,c,k);cv2.circle(TL,(int(X),int(Y)),5,[v*k*1.2 for v in c],-1,cv2.LINE_AA)
     if nt>0:X,Y=pt(M,*(ST[a]*(1-f)+ST[min(NF,a+1)]*f));star(TL,X,Y,(95+18*math.sin(t*6))*nt,(130,215,255),.9*nt)
     out+=bloom(TL,1.4)*(1-p)
-    if 2.2<t<2.95: # the small card glows before its big copy jumps out
+    if False: # the small card glows before its big copy jumps out
         X,Y=pt(M,*K[a,0]);k=ss(2.2,2.35,t)*(1-ss(2.7,2.95,t));star(F,X,Y,130*k+1,(150,225,255),k)
     def over(q,y0,sc=1):
         nonlocal out
