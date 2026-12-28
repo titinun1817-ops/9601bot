@@ -1,0 +1,40 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+@font-face{font-family:K;src:url(Kanit-Black.ttf);font-weight:900}@font-face{font-family:K;src:url(Kanit-Bold.ttf);font-weight:700}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:K;font-variant-numeric:tabular-nums;color:#fff}
+#logo{position:absolute;right:40px;top:64px;width:320px;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 2px 10px #0006)}
+#shade{position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(#0006,#0004 45%,transparent)}
+.g{position:absolute;left:60px;right:60px;top:212px;display:none;flex-direction:column;align-items:center;text-align:center}
+.lead{font-weight:900;font-size:84px;line-height:1.3;text-shadow:0 3px 14px #000a}
+.small{font-weight:700;font-size:58px;line-height:1.4;margin-top:8px;text-shadow:0 2px 12px #000c}
+.tiny{font-weight:700;font-size:28px;margin-top:4px;text-shadow:0 1px 6px #000}
+.box{position:relative;padding:0 46px;margin-top:4px;font-weight:900;line-height:1.32;white-space:nowrap;overflow:hidden}
+.box i{position:absolute;inset:0;border-radius:26px;background:#E3202A;transform-origin:left}
+.box b{position:relative;display:inline-block;font-weight:900}
+.c2 .box i{background:#fff;}.c2 .box b{color:#E3202A}.c2 .lead{font-size:70px}
+.chips{display:flex;gap:18px;margin-top:14px}.chips span{background:#fff;color:#17181C;border-radius:60px;padding:4px 32px;font-weight:700;font-size:44px}
+.chips span::before{content:"";display:inline-block;width:14px;height:26px;border:solid #5BB947;border-width:0 8px 8px 0;transform:rotate(42deg) translate(-5px,-3px);margin-right:16px}
+.count b{font-weight:900;font-size:250px;line-height:1.1;color:#fff;-webkit-text-stroke:0;text-shadow:0 6px 24px #000b}.count{display:flex;align-items:baseline;gap:22px;font-weight:900;font-size:80px;text-shadow:0 3px 14px #000a}
+#cta{position:absolute;left:0;right:0;top:250px;display:none;flex-direction:column;align-items:center}
+#cta img{width:820px;background:#fff;border-radius:36px;padding:26px 30px}#cta .r{display:flex;align-items:center;gap:26px;margin-top:34px;font-weight:900;font-size:110px;text-shadow:0 4px 18px #000b}
+#cta .r span{background:#E3202A;border-radius:28px;padding:0 44px;line-height:1.4;text-shadow:none}
+</style><div id=shade></div><img id=logo src=logo05.png><div id=root></div><div id=cta><img src=logo05.png><div class=r><em style="font-style:normal">สนใจ</em><span>ทักแชท</span></div></div>
+<script src=caps.js></script><script>
+const C=CAPS[new URLSearchParams(location.search).get('c')||1],cl=(x)=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-cl(x),4),back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+if(C.end>30)root.className='c2';
+const E=[];for(const g of C.g){const d=document.createElement('div');d.className='g';root.append(d);const it=[];
+ for(const l of g.l){const e=document.createElement('div');e.className=l[0];
+  if(l[0]=='box'){e.innerHTML='<i></i><b></b>';e.lastChild.textContent=l[2];e.style.fontSize=l[3]+'px'}
+  else if(l[0]=='count'){e.innerHTML='<b>0</b><span></span>';e.lastChild.textContent=l[3]}
+  else if(l[0]=='chips')for(const c of l[2]){const s=document.createElement('span');s.textContent=c;e.append(s)}
+  else e.textContent=l[2];d.append(e);it.push([l,e])}E.push([g,d,it])}
+function seek(t){for(const[g,d,it]of E){const on=t>=g.a&&t<g.b-1e-6;d.style.display=on?'flex':'none';if(!on)continue;
+  d.style.opacity=g.b==C.cta?1:1-cl((t-(g.b-.1))/.1);
+  for(const[l,e]of it){const u=t-l[1]+(l[1]==0?.2:0);e.style.visibility=u>=0?'visible':'hidden';
+   if(l[0]=='box'){e.children[0].style.transform=`scaleX(${out(u/.2)})`;e.children[1].style.transform=`translateY(${(1-out((u-.07)/.22))*120}%)`;
+     let s=1+(l[4]?.22:.08)*Math.exp(-Math.max(0,u-.2)*9)*(u>.2?1:0),r=l[4]&&u>.2&&u<.65?Math.sin(u*70)*1.6*(1-(u-.2)/.45):0;e.style.transform=`scale(${s}) rotate(${r}deg)`}
+   else if(l[0]=='chips')[...e.children].forEach((c,i)=>c.style.transform=`scale(${Math.max(0,back((u-i*.35)/.25))})`);
+   else if(l[0]=='count'){e.firstChild.textContent=Math.round(l[2]*out(u/1.1));e.style.transform=`scale(${1+(u>1?.08*Math.exp(-(u-1)*8):0)})`}
+   else{e.style.opacity=cl(u/.12);e.style.transform=`translateY(${(1-out(u/.25))*46}px)`}}}
+ const c=t>=C.cta;cta.style.display=c?'flex':'none';logo.style.display=c?'none':'block';
+ if(c){const u=t-C.cta;cta.children[0].style.transform=`scale(${.7+.3*back(u/.35)})`;cta.children[1].style.opacity=cl((u-.3)/.1);cta.children[1].style.transform=`scale(${.8+.2*back((u-.3)/.3)*(1+0)+(u>1?.025*Math.sin((u-1)*6.3):0)})`}}
+</script>

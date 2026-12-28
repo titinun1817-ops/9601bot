@@ -3,7 +3,10 @@ import sys,os,subprocess as sp,numpy as np,cv2,json
 from edl import S,D
 cv2.setNumThreads(1);W=os.environ['WORK'];os.makedirs(W+'/base',exist_ok=True)
 FAST=os.environ.get('FAST')
-face={f:np.array(json.load(open(f'{W}/an/face{f}.json')),float) for f in('9361','9377','9380','9387')}
+def ld(f):
+    a=np.array(json.load(open(f'{W}/an/face{f}.json')),float)
+    return a if f in('9380','9361') else a[(abs(a[:,1]-np.median(a[:,1]))<130)&(abs(a[:,2]-np.median(a[:,2]))<130)]
+BOSS=D['var'] in('en','th');face={f:ld(f) for f in {s['src'] for s in S}|{'9361','9377','9380','9387'}|({'9420'} if BOSS else set())}
 def fpos(f,t):
     a=face[f];k=np.exp(-((a[:,0]-t)/.7)**2);return (a[:,1]*k).sum()/k.sum(),(a[:,2]*k).sum()/k.sum()
 def rd(f,a,n):
@@ -19,7 +22,7 @@ def curve(g,c,o=0):
     y=np.clip(x,0,1)**g;y=y+c*(y-.5)*(1-abs(2*y-1))*.9+o;return np.clip(y*255,0,255).astype(np.uint8)
 G={'9361':(.84,.22),'9377':(.80,.24),'9380':(.86,.2),'9387':(.90,.2)}
 def grade(im,f):
-    g,c=G[f];l=curve(g,c);b=cv2.LUT(im,np.dstack([curve(g*1.035,c),l,curve(g*.97,c)]))
+    g,c=G.get(f,(.78,.2));l=curve(g,c);b=cv2.LUT(im,np.dstack([curve(g*1.035,c),l,curve(g*.97,c)]))
     h=cv2.cvtColor(b,cv2.COLOR_BGR2HSV);h[...,1]=cv2.LUT(h[...,1],np.clip(np.arange(256)*1.16,0,255).astype(np.uint8));return cv2.cvtColor(h,cv2.COLOR_HSV2BGR)
 def crop(im,cx,cy,z,ty=930,dx=0,W0=1080,H0=1920):
     s=z/2;x0=np.clip(cx-W0/2/z,0,1080-W0/z);y0=np.clip(cy-ty/z,0,1920-H0/z)
@@ -65,12 +68,14 @@ def shot(i):
 def grid():
     n=round((D['dur']-D['grid'])*30);o=wr('99')
     src=[('9361',5.55,1.4),('9377',11.3,.7),('9387',20.35,1.4),('9380',25.2,1.45)]
+    CE=[(0,0,540,960),(540,0,540,960),(0,960,540,960),(540,960,540,960)]
+    if BOSS:src=[src[0],('9420',2.1,1.25),*src[1:]];CE=[(0,0,360,960),(360,0,360,960),(720,0,360,960),*CE[2:]]
     F=[]
-    for f,a,d in src:
+    for (f,a,d),(_,_,w,h) in zip(src,CE):
         m=int(d*30);fr=[]
         for k,im in enumerate(rd(f,a,m)):
-            z={'9361':1.05,'9377':.72,'9387':.98,'9380':1.62}[f]
-            cx,cy=fpos(f,a+k/30);s=z/2;w,h=540,960
+            z={'9361':1.05,'9377':.72,'9387':.98,'9380':1.62,'9420':.8}[f]
+            cx,cy=fpos(f,a+k/30);s=z/2
             x0=np.clip(cx-w/2/z,0,1080-w/z);y0=np.clip(cy-380/z,0,1920-h/z)
             sm=cv2.warpAffine(cv2.GaussianBlur(im,(0,0),.9),np.float32([[s,0,-x0*z],[0,s,-y0*z]]),(w,h),flags=cv2.INTER_LINEAR)
             fr.append(grade(sm,f))
@@ -85,9 +90,11 @@ def grid():
         for j,fr in enumerate(F):
             m=len(fr)-1;q=k;q=q%(2*m);q=q if q<m else 2*m-q;i0=int(q);u=q-i0
             im=fr[i0]
-            e=1-eo((k-j*1.5)/9);X,Y=(j%2)*540,(j//2)*960
-            off=int(round((540*e)*(1 if j%2 else -1)));M=np.float32([[1,0,X+off],[0,1,Y]])
-            lay=cv2.warpAffine(im,M,(1080,1920));mk=cv2.warpAffine(np.full((960,540),255,np.uint8),M,(1080,1920))
+            e=1-eo((k-j*1.5)/9);X,Y,w,h=CE[j]
+            off=int(round((560*e)*(1 if X>=540 else -1)));yo=0
+            if BOSS and j==1:off=0;Y-=int(960*e)
+            M=np.float32([[1,0,X+off],[0,1,Y]])
+            lay=cv2.warpAffine(im,M,(1080,1920));mk=cv2.warpAffine(np.full((h,w),255,np.uint8),M,(1080,1920))
             np.copyto(c,lay,where=mk[...,None]>127)
         o.stdin.write(c.tobytes())
     o.stdin.close();o.wait()
