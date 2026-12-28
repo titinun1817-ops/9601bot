@@ -42,7 +42,7 @@ async function init(){D=await (await fetch('edl.json')).json();await document.fo
  $('eb').innerHTML=`<svg width=1080 height=1920 style="position:absolute"><g id=frm fill=none stroke=#fff><path d="M540 0V1920M0 960H1080" stroke-width=16 /></g></svg>
  <div id=ec style="position:absolute;left:90px;top:690px;width:900px;height:540px;border-radius:60px;background:#E3202A;border:14px solid #fff;text-align:center;box-shadow:0 14px 0 rgba(60,10,10,.35)">
  <div id=e1 style="font-size:96px;color:#fff;line-height:1.5;margin-top:4px">สวัสดีปีใหม่</div><div id=e2 style="font-size:190px;color:#FFC91F;line-height:1;margin-top:-22px;-webkit-text-stroke:22px #8d0f16;paint-order:stroke fill">2570</div>
- <div id=e3 style="position:absolute;left:-8px;right:-8px;bottom:-6px;height:176px;background:#fff;border-radius:0 0 46px 46px;display:flex;align-items:center;justify-content:center;gap:26px"><img src=isuzu.png width=390><img src=used.png width=400></div></div>`;
+ <div id=e3 style="position:absolute;left:-8px;right:-8px;bottom:-6px;height:176px;background:#fff;border-radius:0 0 46px 46px;display:flex;align-items:center;justify-content:center;gap:26px"><img src=used.png width=600></div></div>`;
  await Promise.all([...document.images].map(i=>i.decode?i.decode().catch(()=>{}):0))}
 function confetti(t,n,sd){let h='';if(t<0||t>2.6)return h;for(let i=0;i<n;i++){const L=i%2,x0=L?-20:1100,vx=(L?1:-1)*(90+rnd(i+sd)*420),vy=-(900+rnd(i*3+sd)*1100);
  const u=t,x=x0+vx*(1-Math.exp(-1.6*u))/1.6,y=1300+vy*(1-Math.exp(-1.6*u))/1.6+420*u*u,r=rnd(i*7)*360+u*500*(rnd(i)-.5);
@@ -65,7 +65,7 @@ function seek(t){const bt=Math.floor(t*7);
    if(o.k=='wave')[...o.w.children].forEach((q,j)=>q.style.transform=`translateY(${Math.sin(t*7-j*.8)*13*cl(u*3)}px)`)})}
  let h='';for(const s of D.shots)if(t>=s.T&&t<s.T+s.n/30)for(const [k,a] of s.fx||[])h+=fxs(k,t-(s.T+a-s.a));$('fx').innerHTML=h;
  const cur=D.shots.filter(s=>t>=s.T).pop(),end=t>=D.grid,L=$('logo');
- const src=cur.logo=='u'?'used.png':'isuzu.png';if(!L.src.endsWith(src))L.src=src;L.style.cssText=`width:${cur.logo=='u'?290:270}px;left:${cur.logo=='u'?760:780}px;top:132px;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff);display:${end?'none':'block'}`;
+ const src='used.png';if(!L.src.endsWith(src))L.src=src;L.style.cssText=`width:290px;left:760px;top:132px;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff);display:${end?'none':'block'}`;
  $('top').innerHTML=bunting(t)+(end?confetti(t-D.grid-.35,110,31):'');
  $('end').style.display=end?'block':'none';if(end){const u=t-D.grid,b=(id,d)=>{$(id).style.transform=`scale(${u<d?.001:back((u-d)/.3)})`};
   b('ec',.18);b('e2',.42);$('e2').style.transform+=` rotate(${(rnd(bt)-.5)*2}deg)`;$('frm').style.opacity=cl(u*6-.6)}
