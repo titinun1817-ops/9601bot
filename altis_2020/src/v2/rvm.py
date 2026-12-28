@@ -2,7 +2,7 @@
 import cv2,numpy as np,onnxruntime as ort,sys
 from prep import src,grade
 from mat import sess
-n=sys.argv[1];S=sess('m/rvm_mobilenetv3.onnx',2);r=[np.zeros((1,1,1,1),'f4')]*4;F=src(n);g=[]
+n=sys.argv[1];S=sess('m/rvm_mobilenetv3.onnx',4);r=[np.zeros((1,1,1,1),'f4')]*4;F=src(n);g=[]
 def st(f,r):
     x=f[:,:,::-1].astype('f4').transpose(2,0,1)[None]/255;return S.run(None,{'src':x,'r1i':r[0],'r2i':r[1],'r3i':r[2],'r4i':r[3],'downsample_ratio':np.float32([.4])})
 for f in [F[0]]*6:o=st(f,r);r=o[2:]
