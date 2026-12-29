@@ -1,5 +1,5 @@
 import cv2,numpy as np,onnxruntime as o,time,sys,subprocess
-R={'9418':(1.2,12.0),'9425':(1.3,7.0),'9424':(2.4,7.6),'9427':(1.3,6.7),'9409':(0,4.8),'9411':(1.2,9.1),'9426':(3.8,6.66),'9412':(2.1,12.9),'9414':(.9,15.3)}
+R={'9417':(0,14.36),'9418':(1.2,12.0),'9425':(1.3,7.0),'9424':(2.4,7.6),'9427':(1.3,6.7),'9409':(0,4.8),'9411':(1.2,9.1),'9426':(3.8,6.66),'9412':(2.1,12.9),'9414':(.9,15.3)}
 so=o.SessionOptions();so.intra_op_num_threads=1;S=o.InferenceSession('../mdl/rvm.onnx',so,providers=['CPUExecutionProvider']);xs=np.arange(720)
 for c in sys.argv[1:]:
     t0=time.time();a,z=R[c]

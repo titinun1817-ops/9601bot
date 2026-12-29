@@ -70,4 +70,5 @@ def cap(k,t,**e):
     for a,b in e.items():c['text cls y size a o'.split().index(a)]=b
 for k,a,b,p,t,o in(('v1','ที่ไว้วางใจ','และสนับสนุนเรา',('มาตลอดปีที่ผ่านมา','ตลอดปีที่ผ่านมา!'),8.02,9.55),('v3','ขอให้ทุกคน','อยู่กับคนที่รัก',('ในวันปีใหม่','ในวันปีใหม่!'),5.3,6.2),('v2','serving you','EVEN BETTER',('in 2027','in 2027!'),12.7,13.92)):
     cap(k,a,y=216,size=92,o=o);cap(k,b,y=316,size=148,o=o);cap(k,p[0],text=p[1],cls='m',y=510,size=70,a=t,o=o)
+from ver6 import V6;V['v6']=V6
 if __name__=='__main__':import json;json.dump(V,open('ver.json','w'),ensure_ascii=False)

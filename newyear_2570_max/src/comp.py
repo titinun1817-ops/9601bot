@@ -171,9 +171,9 @@ def frame(n):
     if wb:im=cv2.blur(im,(wb,1));p=cv2.blur(p,(wb,1))[...,None]
     x=im/255;x=np.clip(x*1.05,0,1);x=x+.13*(x-x*x)*(2*x-1)*2;lu=x.mean(2,keepdims=True);im=np.clip(lu+(x-lu)*1.1,0,1)*255*np.float32([.96,1,1.03])
     nt=float(np.interp(t,*zip(*NT)));fl,fc=fireworks(B,t);hx,hy=pt(M,CXi,HYi+.075)
-    top=1-.42*np.clip(1-(YY-300)/650,0,1)[...,None]
+    top=1-(.3 if v.get('play') else .42)*np.clip(1-(YY-300)/650,0,1)[...,None]
     so=cv2.resize(cv2.GaussianBlur(cv2.resize(im,(W//4,H//4)),(0,0),3.2),(W,H));dk=np.clip((YY-pt(M,0,HYi+.17)[1])/160,0,1)[...,None] # desk stays sharp
-    base=so*(1-dk)+im*dk;day=im*top
+    base=so*(1-dk)+im*dk;day=np.clip(im*(1.1 if v.get('play') else 1),0,255)*top
     lit=.17+.24*dk*(1 if 'box' in v and t<3.55 else .55);night=base*np.float32([.9,.8,.85])*lit+SKY*np.clip(1.2-YY/1700,.25,1)[...,None]*(1-.75*dk)+(fc*.13)[None,None]
     an=np.arctan2(YY-hy,XX-hx);rd=np.hypot(YY-hy,XX-hx);ray=(np.clip(np.sin(an*11+t*.75),0,1)**2*.6+np.clip(np.sin(an*7-t*.5),0,1)**3*.5)*np.exp(-rd/900)*ss(DROP-.05,DROP+.3,t)
     rw,lw=win('road',t),win('lan',t);night+=ray[...,None]*np.float32(TI[2])*(1+1.2*math.exp(-max(0,t-DROP)*3)*(t>=DROP))*(1-.6*rw)
