@@ -30,7 +30,7 @@ def fw():
 def whistle(d=.4):t=T(d);return np.sin(2*np.pi*(1300*t+1900*t*t))*np.sin(np.pi*t/d)*.4
 b=.5;d0=v_['drop']
 # lead: saw / bell gains, key shift, drum and hat weight, arpeggio weight
-A={'v1':(1,1,0,1,1,1),'v2':(.75,1.2,-2,.8,1.2,1.5),'v3':(.45,2,2,.5,.6,1.8),'v4':(1.15,.6,0,1.35,1.5,.8),'v5':(.5,1.7,-3,.45,.5,1.2)}[VN];sw,be,ky,dr,ht,ar=A
+A=(1,1,0,1,1,1);sw,be,ky,dr,ht,ar=A
 CH=[(60,64,67),(57,60,64),(65,69,72),(67,71,74)];nb=math.ceil(d0/2)
 for n in(36,48,60,64,67):add(wet,.05,saws(n+ky,.6,.01,.25,2600),.10)
 add(wet,.05,crash(),.16);add(dry,.05,kick(),.7*dr)

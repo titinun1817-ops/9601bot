@@ -3,6 +3,7 @@
 .l{position:absolute;left:0;width:1080px;display:flex;justify-content:center;white-space:nowrap;line-height:1.3}
 .w{display:inline-block;position:relative}.w i{font-style:normal;display:block;-webkit-text-stroke:var(--s,20px) #2a0708;color:#2a0708;paint-order:stroke;stroke-linejoin:round}.w b{position:absolute;inset:0;color:#fff}
 .g b{background:linear-gradient(180deg,#FFF3B0 18%,#FFD02E 46%,#F39A08 60%,#FFD84A 84%);-webkit-background-clip:text;color:transparent}
+.m{background:#E3202A;border:6px solid #fff;border-radius:26px;padding:0 40px}.m i{visibility:hidden;-webkit-text-stroke:0}.m b{padding:0 40px}
 #nm{position:absolute;left:70px;top:20px;display:none;align-items:center;gap:22px;font-weight:800;font-size:78px;line-height:1.25;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}#nm:before{content:'';width:12px;height:78px;border-radius:6px;background:#F4B81C}</style><body><div id=nm></div><script>
 let N=[],E;
 window.init=v=>{E=v.caps;document.getElementById('nm').append(v.name[0]);N=E.map(([s,c,y,z])=>{const p=document.createElement('div');p.className='l';p.style.top=y+'px';p.style.fontSize=z+'px';const w=document.createElement('span');w.className='w '+c;w.style.setProperty('--s',Math.round(12+z*.075)+'px');const i=document.createElement('i'),b=document.createElement('b');i.textContent=b.textContent=s;w.append(i,b);p.append(w);document.body.append(p);if(w.offsetWidth>930){const k=930/w.offsetWidth;p.style.fontSize=z*k+'px';p.style.top=y+z*(1-k)*.65+'px'}return w})};
