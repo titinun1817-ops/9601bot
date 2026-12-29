@@ -57,4 +57,17 @@ for k,S in SHIFT.items():
         if n in q:a,b=q[n];q[n]=(st(a) if a>0 else a,st(b))
     if 'fw' in q:q['fw']=[(st(a),st(b)) for a,b in q['fw']]
     if 'ribbon' in q and q['ribbon'][0]>1:q['ribbon']=(st(q['ribbon'][0]),None)
+# v4 look, same as the other presenters' clips: the real bright room, captions on the voice, night and fireworks only at the peak
+V['v4']['drop']=6.05;V['v5']['drop']=4.05
+for k,q in V.items():
+    for n in('bokeh','road','lan','box'):q.pop(n,None)
+    d=q['drop'];q['tint']='navy';q['name']=(q['name'][0],990,991);q['night']=[(0,0),(d-.32,0),(d,1)];q['fw']=[(d,q['D']-.3)];q['fount']=(d,q['D']-.6)
+V['v1']['conf']=[(.95,130),(19.6,260),(20.7,200)]
+V['v4'].update(conf=[(.9,120),(6.05,260),(7.2,200)],hits=[(.9,13),(2.95,12),(4.78,13),(6.05,24),(7.2,12)],rings=[.9,2.95,7.2],ribbon=(1.9,None))
+V['v5'].update(conf=[(.75,120),(4.05,260),(5.2,180)],hits=[(.75,13),(2.95,12),(4.05,24),(5.2,12)],rings=[.75,5.2],ribbon=(.9,None))
+def cap(k,t,**e):
+    c=next(c for c in V[k]['caps'] if c[0]==t)
+    for a,b in e.items():c['text cls y size a o'.split().index(a)]=b
+for k,a,b,p,t,o in(('v1','ที่ไว้วางใจ','และสนับสนุนเรา',('มาตลอดปีที่ผ่านมา','ตลอดปีที่ผ่านมา!'),8.02,9.55),('v3','ขอให้ทุกคน','อยู่กับคนที่รัก',('ในวันปีใหม่','ในวันปีใหม่!'),5.3,6.2),('v2','serving you','EVEN BETTER',('in 2027','in 2027!'),12.7,13.92)):
+    cap(k,a,y=216,size=92,o=o);cap(k,b,y=316,size=148,o=o);cap(k,p[0],text=p[1],cls='m',y=510,size=70,a=t,o=o)
 if __name__=='__main__':import json;json.dump(V,open('ver.json','w'),ensure_ascii=False)

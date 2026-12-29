@@ -14,6 +14,7 @@ def headmin(): # highest head position while the 3D year is up, so the year alwa
     return m
 DS=min(1.,(headmin()-18-388)/294)
 def whip(t):
+    return 0,0 # straight cuts
     for j,c in enumerate(CUTS):
         u=(t-c)*30
         if -3<=u<4:x=(u+3.5)/3.5 if u<0 else 1-(u+.5)/4.5;d=1 if j%2 else -1;return d*W*.42*x**2*(1 if u<0 else -1),int(150*x)+1
@@ -170,18 +171,17 @@ def frame(n):
     if wb:im=cv2.blur(im,(wb,1));p=cv2.blur(p,(wb,1))[...,None]
     x=im/255;x=np.clip(x*1.05,0,1);x=x+.13*(x-x*x)*(2*x-1)*2;lu=x.mean(2,keepdims=True);im=np.clip(lu+(x-lu)*1.1,0,1)*255*np.float32([.96,1,1.03])
     nt=float(np.interp(t,*zip(*NT)));fl,fc=fireworks(B,t);hx,hy=pt(M,CXi,HYi+.075)
-    top=1-.5*np.clip(1-(YY-300)/650,0,1)[...,None]
+    top=1-.42*np.clip(1-(YY-300)/650,0,1)[...,None]
     so=cv2.resize(cv2.GaussianBlur(cv2.resize(im,(W//4,H//4)),(0,0),3.2),(W,H));dk=np.clip((YY-pt(M,0,HYi+.17)[1])/160,0,1)[...,None] # desk stays sharp
-    base=so*(1-dk)+im*dk;day=base*top
+    base=so*(1-dk)+im*dk;day=im*top
     lit=.17+.24*dk*(1 if 'box' in v and t<3.55 else .55);night=base*np.float32([.9,.8,.85])*lit+SKY*np.clip(1.2-YY/1700,.25,1)[...,None]*(1-.75*dk)+(fc*.13)[None,None]
-    an=np.arctan2(YY-hy,XX-hx);rd=np.hypot(YY-hy,XX-hx);ray=(np.clip(np.sin(an*11+t*.75),0,1)**2*.6+np.clip(np.sin(an*7-t*.5),0,1)**3*.5)*np.exp(-rd/900)*(.35+.65*ss(DROP-.05,DROP+.3,t))
+    an=np.arctan2(YY-hy,XX-hx);rd=np.hypot(YY-hy,XX-hx);ray=(np.clip(np.sin(an*11+t*.75),0,1)**2*.6+np.clip(np.sin(an*7-t*.5),0,1)**3*.5)*np.exp(-rd/900)*ss(DROP-.05,DROP+.3,t)
     rw,lw=win('road',t),win('lan',t);night+=ray[...,None]*np.float32(TI[2])*(1+1.2*math.exp(-max(0,t-DROP)*3)*(t>=DROP))*(1-.6*rw)
     if lw:night=np.ascontiguousarray(night,np.float32);nb=night.copy();lantern(night,B,t,lw);night=night*(1-dk)+nb*dk;B*=1-.85*dk
     out=day*(1-nt)+night*nt
     for q in STARS:cv2.circle(B,(int(q[0]*W),int(q[1]*900)),1 if q[2]<.8 else 2,[nt*150*(.6+.4*math.sin(t*5+q[0]*50))]*3,-1,cv2.LINE_AA)
     if rw:road(B,t,hx,hy+60,rw)
     if v.get('bokeh'):bokeh(B,t,.9 if t<DROP else .5)
-    else:bokeh(B,t,.35*(1-rw)*(1-lw))
     boxglow(B,F,t,M);hearts(B,t);RF=np.zeros_like(B);ribbon(B,RF,t,M)
     if 0<=t-DROP<.7:u=(t-DROP)/.7;cv2.circle(B,(int(hx),int(hy)),int(1500*(1-(1-u)**2.5))+5,[q*(1-u)*1.2 for q in(120,210,255)],int(60*(1-u))+2,cv2.LINE_AA)
     for h in v['rings']:
