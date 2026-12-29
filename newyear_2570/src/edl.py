@@ -62,7 +62,7 @@ if V[:2] in('en','th'): # 25 s with Boss Max, English-led / Thai-led
         if EN and tr: s['cues']=[dict(q,l=[x for x in q['l'] if x[0]!='sub']) for q in s['cues']];s['cues'].append(dict(t=s['a'],e=99,tr=1,l=[('tr',[(tr,s['a']+.25)])]))
         return s
     T=lambda a,e,x,n=None:dict(t=a,e=e,tr=1,l=([('name',[(n,a+.2)])] if n else [])+([('tr',[(x,a+.15)])] if x else []))
-    hook=c(0,tr='The new year is here!',a=2.37,cues=S[0]['cues'][1:]);NM='บอสแม็ก' if not EN else 'Boss Max · บอสแม็ก'
+    hook=c(0,tr='The new year is here!',a=2.37,cues=S[0]['cues'][1:]);NM='BOSS MAX'
     money=c(6,cut=0,tr='Money flowing in, all year long!')
     E=lambda i,a,n,tr=None,**k:c(i,a+n/30,tr=tr,a=a,**k)
     eq=dict(ae=[E(0,2.37,76,'The new year is here!',mute=.17,cues=S[0]['cues'][1:]),E(7,6.467,64,'Be lucky, be rich, be awesome!',cut=0,mute=.13)],
