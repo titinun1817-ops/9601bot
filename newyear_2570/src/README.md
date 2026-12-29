@@ -11,3 +11,4 @@ Boss Max versions: `VAR=en` / `VAR=th`, `cam.py 0 .. 9 grid`, extra footage 9412
 `VAR=en35g`: en35f with two of Boss Max's English scenes swapped for Thai ones.
 `VAR=en35h`: en35g without the paper-slip scene (9425 instead).
 `VAR=en35n`: en35h without the translation subtitles at the bottom.
+`VAR=en35t`: en35n closing with Boss Max's Thai thank-you.
