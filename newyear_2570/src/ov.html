@@ -34,7 +34,7 @@ const heart='M0 34C-52 0-46-44-18-44-6-44 0-34 0-28 0-34 6-44 18-44 46-44 52 0 0
 const star='M0-46L13-15 46-13 21 9 29 42 0 24-29 42-21 9-46-13-13-15Z';
 const COL=['#FFC91F','#E3202A','#fff','#1E9E52','#FF8FA8'];
 async function init(){D=await (await fetch('edl.json')).json();await document.fonts.load('80px P','กA');await document.fonts.ready;document.body.className=D.var||'';
- for(const s of D.shots)for(const c of s.cues){const el=document.createElement('div');el.className=c.tr?'cue tq':'cue';
+ for(const s of D.shots)for(const c of s.cues){const el=document.createElement('div');el.className=c.tr?'cue tq':'cue';if(c.y)el.style.top=(c.y-1290)+'px';
   const W=[];for(const [k,ws] of c.l){const L=document.createElement('div');L.className='ln '+k;
    for(const [tx,t] of ws){const w=document.createElement('span');w.className='w';
     if(k=='logo'){w.innerHTML='<img src=used.png>'}

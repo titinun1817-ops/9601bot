@@ -50,6 +50,8 @@ if os.environ.get('VAR')=='short': # 25 s cut-down of the same material
        dict(src='9380',a=24.08,b=25.66,z=[1.75,1.85],cues=[dict(t=24.1,e=29,l=[('big',[('สวัสดีปีใหม่',24.12)]),('box',[('ค่ะ~',24.8)])])])]
     END=25-sum(round((s['b']-s['a'])*30) for s in S)/30
 V=os.environ.get('VAR','')
+NOSUB=V[4:]=='n'  # en35n = en35h without the translation subtitles
+if NOSUB:V=V[:4]+'h'
 if V[:2] in('en','th'): # 25 s with Boss Max, English-led / Thai-led
     EN=V[:2]=='en';ADD=0
     def c(i,b=None,tr=None,**k):
@@ -67,6 +69,10 @@ if V[:2] in('en','th'): # 25 s with Boss Max, English-led / Thai-led
     if EN:eq['n'][0]['cues']=eq['n'][0]['cues']+[T(1.42,4.4,'May our customers be full of happiness'),T(4.4,99,'and travel safely!')]
     wish5=c(3);
     if EN:wish5['cues']=wish5['cues']+[T(4.6,7.55,'May all our customers find only happiness'),T(7.6,99,'and success in everything you do!')]
+    good=[
+      dict(src='9425',a=1.72,b=3.56,z=[1.12,1.16],cues=[dict(t=1.72,e=99,l=[('lead',[('ขอให้',1.78),('ทุกคน',2.04)]),('key',[('สุขภาพ',2.4)]),('big',[('แข็งแรง',3.0)])])]),
+      dict(src='9425',a=3.78,b=5.68,z=[1.34,1.4],cut=1,fx=[('stars',4.7)],cues=[dict(t=3.78,e=99,l=[('lead',[('คิดจะทำอะไร',3.8)]),('key',[('ก็ขอให้' if 0 else 'ให้',4.4)]),('big',[('สมปรารถนา',4.74)]),('box',[('ครับ',5.54)])])]),
+      ]
     full0=c(0);joy=c(2,4.62,tr='May our customers be full of happiness',fx=[('hearts',3.4)],cues=S[2]['cues'][:1])
     luck=c(7,tr='Be lucky, be rich, be awesome!');work=c(9,12.40,tr='Great work, great money!',cues=S[9]['cues'][:1],punch=0)
     if EN: S=[
@@ -88,6 +94,10 @@ if V[:2] in('en','th'): # 25 s with Boss Max, English-led / Thai-led
       dict(src='9426',a=4.40,b=5.53,z=[1.16,1.3],cues=[dict(t=4.4,e=99,l=[('big',[('สวัสดีปีใหม่',4.46)]),('box',[('ครับ',5.36)])])])]
     if V[2:4]=='35': # 35 s, Boss Max carries most of it
         P={(q['src'],q['a']):q for q in S};near=dict(src='9424',a=2.82,b=6.62,z=[1.1,1.16],punch=4.46,fx=[('car',5.0)],cues=[dict(t=2.82,e=4.4,l=[('lead',[('ปีใหม่นี้',2.88)]),('big',[('จะใกล้',3.76),('หรือไกล',4.04)])]),dict(t=4.4,e=99,l=[('lead',[('เราพร้อม',4.46)]),('key',[('ดูแลท่าน',4.96)]),('big',[('ทุกเส้นทาง',5.6)]),('box',[('ครับ',6.4)])])]+([T(2.82,99,'Near or far, we are with you on every road')] if EN else [])) 
+        love=[
+            dict(src='9411',a=1.46,b=4.04,z=[1.1,1.16],fx=[('hearts',2.7)],cues=[dict(t=1.46,e=99,l=[('lead',[('ขอให้ทุกคน',1.52)]),('key',[('ได้อยู่กับ',2.08)]),('big',[('คนที่รัก',2.72)]),('box',[('ในวันปีใหม่',3.22)])])]),
+            dict(src='9411',a=4.24,b=7.93,z=[1.28,1.36],cut=1,fx=[('stars',5.8)],cues=[dict(t=4.24,e=5.62,l=[('lead',[('ได้ทำ',4.3)]),('big',[('สิ่งที่ชอบ',4.5)])]),dict(t=5.62,e=99,l=[('lead',[('และมี',5.66)]),('big',[('ความสุข',5.9)]),('key',[('ตลอดปี 2570',6.5)]),('box',[('ครับ',7.66)])])]),
+        ]
         hny=P.get(('9412',2.62));wish=[P.get(('9414',a)) for a in(7.58,10.84)]
         if EN:
             hny['cues'][-1]=T(2.62,99,'สวัสดีปีใหม่จากพวกเราทุกคน',NM);wish[0]['cues'][1]=T(7.6,8.93,'ขอให้คุณและคนที่คุณรัก') if wish[0]['cues'][1].get('tr') else wish[0]['cues'][1]
@@ -101,17 +111,23 @@ if V[:2] in('en','th'): # 25 s with Boss Max, English-led / Thai-led
         else:
             hi=P[('9426',4.4)];hi['cues'].append(T(4.4,99,None,NM));hi['fx']=[('confetti',4.5)]
             S=[hi,full0,near,money,
-            dict(src='9411',a=1.46,b=4.04,z=[1.1,1.16],fx=[('hearts',2.7)],cues=[dict(t=1.46,e=99,l=[('lead',[('ขอให้ทุกคน',1.52)]),('key',[('ได้อยู่กับ',2.08)]),('big',[('คนที่รัก',2.72)]),('box',[('ในวันปีใหม่',3.22)])])]),
-            dict(src='9411',a=4.24,b=7.93,z=[1.28,1.36],cut=1,fx=[('stars',5.8)],cues=[dict(t=4.24,e=5.62,l=[('lead',[('ได้ทำ',4.3)]),('big',[('สิ่งที่ชอบ',4.5)])]),dict(t=5.62,e=99,l=[('lead',[('และมี',5.66)]),('big',[('ความสุข',5.9)]),('key',[('ตลอดปี 2570',6.5)]),('box',[('ครับ',7.66)])])]),
+            *love,
             joy,P[('9425',1.72)],P[('9425',3.78)],work,P[('9418',6.42)],
             dict(src='9418',a=8.03,b=11.43,z=[1.34,1.42],cut=1,cues=[dict(t=8.03,e=99,l=[('lead',[('ที่',8.08),('ไว้วางใจ',8.2)]),('key',[('และสนับสนุนเรา',8.8)]),('box',[('ตลอดปีที่ผ่านมา',9.9)])])]),
             dict(src='9414',a=12.86,b=13.76,z=[1.16,1.26],cues=[dict(t=12.86,e=99,l=[('big',[('Happy',12.9),('New Year!',13.08)])])])]
-    if V[4:] in('s','f'): # v1 cut + the pink-jacket presenter's full wish, right before her existing line
+    if V[4:] in('s','f','g','h'): # v1 cut + the pink-jacket presenter's full wish, right before her existing line
         w=wish5;i=next(i for i,q in enumerate(S) if q['src']=='9387');S.insert(i,w);S[i+1]=dict(S[i+1],cut=1,z=[1.3,1.36]);ADD=round((w['b']-w['a'])*30)/30
         if EN:S[1]=dict(S[1],mute=.17)
-        if V[4:]=='f': # back to 35 s: her scene stays, a few Boss Max lines go
+        if V[4:] in('f','g','h'): # back to 35 s: her scene stays, a few Boss Max lines go
             ADD=0;S=[q for q in S if (q['src'],q['a']) not in((('9424',2.82),('9417',11.82)) if EN else (('9425',3.78),('9418',8.03)))]
             if EN:S=S[:5]+[q for q in S if q['src']=='9387']+[q for q in S[5:] if q['src']!='9387']
+            if V in('en35g','en35h'): # only his opening and thank-you stay English; Thai lines replace the other two
+                love[0]['cues'].append(dict(T(1.46,99,'May you be with the ones you love'),y=1425));love[1]['cues']+=[dict(T(4.24,5.62,'do the things you enjoy'),y=1425),dict(T(5.62,99,'and be happy all year long!'),y=1425)]
+                S=[q for x in S for q in([near] if (x['src'],x['a'])==('9414',1.48) else love if (x['src'],x['a'])==('9414',7.58) else [] if x['src']=='9414' else [x])]
+    if V=='en35h': # no paper-slip scene: another Thai wish of his, with two neighbours' lines left whole to keep 35 s
+        good[0]['cues'].append(T(1.72,99,'Stay healthy and strong, everyone!'));good[1]['cues'].append(T(3.78,99,'may every wish come true!'))
+        full0['cues']=full0['cues']+[T(1.5,2.42,'Goodbye, old year'),T(2.42,99,'the new year is here!')]
+        S=[q for x in S for q in(good if (x['src'],x['a'])==('9411',1.46) else [] if x['src']=='9411' else [full0] if x['src']=='9380' else eq['n'] if x['src']=='9361' else [x])]
     if V[4:]=='e': # equal airtime: 140 frames each for the four presenters, Boss Max clearly more
         k=lambda f,a:next(q for q in S if (q['src'],q['a'])==(f,a))
         if EN:S=[hny,eq['ae'][0],dict(k('9414',3.54),cut=0,z=[1.2,1.28]),*eq['k'],*wish,eq['ae'][1],*eq['n'],k('9412',6.16),*eq['p']]
@@ -119,6 +135,8 @@ if V[:2] in('en','th'): # 25 s with Boss Max, English-led / Thai-led
     END=(35+ADD if V[2:4]=='35' else 25)-sum(round((s['b']-s['a'])*30) for s in S)/30
 for s in S:
     n=round((s['b']-s['a'])*30);s['T']=round(t,4);s['n']=n;t+=n/30
+if NOSUB:
+    for s in S:s['cues']=[q for q in (dict(q,l=[x for x in q['l'] if x[0]!='tr']) for q in s['cues']) if q['l']]
 D=dict(shots=S,grid=round(t,4),dur=round(t+END,4),var=V[:2] if V[:2] in('en','th') else V)
 if __name__=='__main__':
     json.dump(D,open(os.path.dirname(os.path.abspath(__file__))+'/edl.json','w'),ensure_ascii=False)
