@@ -50,7 +50,8 @@ if os.environ.get('VAR')=='short': # 25 s cut-down of the same material
        dict(src='9380',a=24.08,b=25.66,z=[1.75,1.85],cues=[dict(t=24.1,e=29,l=[('big',[('สวัสดีปีใหม่',24.12)]),('box',[('ค่ะ~',24.8)])])])]
     END=25-sum(round((s['b']-s['a'])*30) for s in S)/30
 V=os.environ.get('VAR','')
-NOSUB=V[4:]=='n'  # en35n = en35h without the translation subtitles
+THX=V[4:]=='t'  # en35t = en35n closing with his Thai thank-you
+NOSUB=V[4:] in('n','t')  # en35n = en35h without the translation subtitles
 if NOSUB:V=V[:4]+'h'
 if V[:2] in('en','th'): # 25 s with Boss Max, English-led / Thai-led
     EN=V[:2]=='en';ADD=0
@@ -69,6 +70,8 @@ if V[:2] in('en','th'): # 25 s with Boss Max, English-led / Thai-led
     if EN:eq['n'][0]['cues']=eq['n'][0]['cues']+[T(1.42,4.4,'May our customers be full of happiness'),T(4.4,99,'and travel safely!')]
     wish5=c(3);
     if EN:wish5['cues']=wish5['cues']+[T(4.6,7.55,'May all our customers find only happiness'),T(7.6,99,'and success in everything you do!')]
+    thx=[dict(src='9418',a=6.42,b=7.93,z=[1.14,1.24],fx=[('hearts',6.6)],cues=[dict(t=6.42,e=99,l=[('big',[('ขอขอบคุณ',6.5)]),('key',[('ลูกค้าทุกท่าน',7.0)])])]),
+      dict(src='9418',a=8.03,b=11.43,z=[1.34,1.42],cut=1,cues=[dict(t=8.03,e=99,l=[('lead',[('ที่',8.08),('ไว้วางใจ',8.2)]),('key',[('และสนับสนุนเรา',8.8)]),('box',[('ตลอดปีที่ผ่านมา',9.9)])])])]
     good=[
       dict(src='9425',a=1.72,b=3.56,z=[1.12,1.16],cues=[dict(t=1.72,e=99,l=[('lead',[('ขอให้',1.78),('ทุกคน',2.04)]),('key',[('สุขภาพ',2.4)]),('big',[('แข็งแรง',3.0)])])]),
       dict(src='9425',a=3.78,b=5.68,z=[1.34,1.4],cut=1,fx=[('stars',4.7)],cues=[dict(t=3.78,e=99,l=[('lead',[('คิดจะทำอะไร',3.8)]),('key',[('ก็ขอให้' if 0 else 'ให้',4.4)]),('big',[('สมปรารถนา',4.74)]),('box',[('ครับ',5.54)])])]),
@@ -133,6 +136,7 @@ if V[:2] in('en','th'): # 25 s with Boss Max, English-led / Thai-led
         if EN:S=[hny,eq['ae'][0],dict(k('9414',3.54),cut=0,z=[1.2,1.28]),*eq['k'],*wish,eq['ae'][1],*eq['n'],k('9412',6.16),*eq['p']]
         else:S=[hi,eq['ae'][0],near,*eq['k'],k('9411',1.46),k('9411',4.24),eq['ae'][1],*eq['n'],k('9418',6.42),*eq['p']]
     END=(35+ADD if V[2:4]=='35' else 25)-sum(round((s['b']-s['a'])*30) for s in S)/30
+if THX:S=[q for x in S for q in(thx if (x['src'],x['a'])==('9412',6.16) else [] if (x['src'],x['a'])==('9412',9.92) else [x])];END=35-sum(round((q['b']-q['a'])*30) for q in S)/30
 for s in S:
     n=round((s['b']-s['a'])*30);s['T']=round(t,4);s['n']=n;t+=n/30
 if NOSUB:
