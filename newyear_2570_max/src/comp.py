@@ -7,12 +7,12 @@ TI={'navy':((62,24,9),(20,14,7),(22,85,140)),'emer':((38,44,6),(10,22,4),(30,110
 ss=lambda a,b,t:(lambda x:x*x*(3-2*x))(min(1,max(0,(t-a)/(b-a))))
 def srct(t): # -> clip id, source frame (float)
     q=[q for q in SEG if t>=q[0]-1e-6][-1];P,k=CL[q[1]];return q[1],min(len(P)-1.001,max(0,(q[2]+(t-q[0])*q[3]-float(k['off']))*30))
-def cam(t):
-    k=[q for q in SH if t>=q[0]-1e-6][-1];u=t-k[0];z=k[1]+k[2]*min(u,2.6)
-    z+=(.45 if k[0]==0 else -.3 if k[0]==DROP else .16)*math.exp(-u*(9 if k[0]==0 else 12))+.14*ss(DROP-.35,DROP,t)**2*(t<DROP)
-    c,f=srct(t);i=int(f);T=CL[c][1];cx,hy=T['cx'][i],T['hy'][i];z=max(z,k[3]/hy+.004);cy=hy+(.5-k[3])/z
-    sh=sum(a*math.exp(-(t-h)*9)*(t>=h) for h,a in v['hits'])
-    return z,cx*W,cy*H,sh*math.sin(t*97),sh*math.cos(t*83)
+def cam(t): return 1.,W/2,H/2,0.,0. # full frame exactly as shot: no zoom, push-in or shake
+def headmin(): # highest head position while the 3D year is up, so the year always fits above it
+    m=9e9
+    for t in np.arange(v['num'][1],v['D']-.05,.1):c,f=srct(t);m=min(m,CL[c][1]['hy'][int(f)]*H)
+    return m
+DS=min(1.,(headmin()-18-388)/294)
 def whip(t):
     for j,c in enumerate(CUTS):
         u=(t-c)*30
@@ -161,7 +161,7 @@ def boxglow(b,fr,t,M): # light and sparks pouring out of the lucky box
         x=(i/15-.5)*2;sw=.12*math.sin(t*1.3+i*2);L=1500;a=k*(.10+.07*math.sin(t*4+i*1.9));q=np.array([[bx+x*w*.95-10,by],[bx+x*w*.95+10,by],[bx+x*w*3.4+(sw*L)+70,by-L],[bx+x*w*3.4+(sw*L)-70,by-L]]);o=np.zeros((H//4,W//4,3),np.float32);cv2.fillPoly(o,[np.int32(q/4*8)],[c*a for c in(70,180,255)],cv2.LINE_AA,3);b+=cv2.resize(cv2.GaussianBlur(o,(0,0),3),(W,H))*np.clip(1-(by-YY)/1250,0,1)[...,None]
     for i in range(150):
         g=R(4000+i);l=g.uniform(.6,1.3);u=(t+g.uniform(0,l))%l;x=bx+g.uniform(-1,1)*w*(1+u*1.4);y=by-u*g.uniform(300,1100)*k-5;star(b if i%4 else fr,x,y,g.uniform(4,15),GOLD,k*(1-u/l)*(.6+.4*math.sin(u*40+i)))
-NM=cv2.imread(f'cap/{VN}/nm.png',-1).astype(np.float32);NT=v['night']
+NM=cv2.imread(f'cap/{VN}/nm.png',-1);NM=cv2.resize(NM,None,fx=.76,fy=.76,interpolation=cv2.INTER_AREA).astype(np.float32);NT=v['night']
 def frame(n):
     t=n/30;c,s=srct(t);a=int(s+1e-6);f=s-a;P,TT=CL[c];CXi,HYi=TT['cx'][a],TT['hy'][a];M=mat(t);wx,wb=whip(t)
     B=np.zeros((H,W,3),np.float32);F=B.copy();M=M.copy();M[0,2]+=wx
@@ -176,7 +176,7 @@ def frame(n):
     lit=.17+.24*dk*(1 if 'box' in v and t<3.55 else .55);night=base*np.float32([.9,.8,.85])*lit+SKY*np.clip(1.2-YY/1700,.25,1)[...,None]*(1-.75*dk)+(fc*.13)[None,None]
     an=np.arctan2(YY-hy,XX-hx);rd=np.hypot(YY-hy,XX-hx);ray=(np.clip(np.sin(an*11+t*.75),0,1)**2*.6+np.clip(np.sin(an*7-t*.5),0,1)**3*.5)*np.exp(-rd/900)*(.35+.65*ss(DROP-.05,DROP+.3,t))
     rw,lw=win('road',t),win('lan',t);night+=ray[...,None]*np.float32(TI[2])*(1+1.2*math.exp(-max(0,t-DROP)*3)*(t>=DROP))*(1-.6*rw)
-    if lw:night=np.ascontiguousarray(night,np.float32);lantern(night,B,t,lw)
+    if lw:night=np.ascontiguousarray(night,np.float32);nb=night.copy();lantern(night,B,t,lw);night=night*(1-dk)+nb*dk;B*=1-.85*dk
     out=day*(1-nt)+night*nt
     for q in STARS:cv2.circle(B,(int(q[0]*W),int(q[1]*900)),1 if q[2]<.8 else 2,[nt*150*(.6+.4*math.sin(t*5+q[0]*50))]*3,-1,cv2.LINE_AA)
     if rw:road(B,t,hx,hy+60,rw)
@@ -192,9 +192,9 @@ def frame(n):
         h,w=q.shape[:2];al=q[...,3:].astype(np.float32)/255*al_;sh=cv2.GaussianBlur(al,(0,0),12)[...,None]*.45;r=out[y0:y0+h,x0:x0+w];r=r*(1-sh*(1-al));out[y0:y0+h,x0:x0+w]=r*(1-al)+q[...,:3].astype(np.float32)*al
     ns,nt0=v['num'];k=n-round(nt0*30)
     if k>=0:
-        q=cv2.imread(f'n{ns}/{min(k,135):04d}.png',-1);over(q,262);gl=np.zeros((H,W,3),np.float32);gl[262:902]=np.clip(q[...,:3].astype(np.float32)-185,0,255)*(q[...,3:]/255.);out+=(bloom(gl)-gl)*.55;G=R(3)
+        q=cv2.imread(f'n{ns}/{min(k,135):04d}.png',-1);q=cv2.warpAffine(q,np.float32([[DS,0,540*(1-DS)],[0,DS,126-172*DS]]),(1080,640),flags=cv2.INTER_AREA);over(q,262);gl=np.zeros((H,W,3),np.float32);gl[262:902]=np.clip(q[...,:3].astype(np.float32)-185,0,255)*(q[...,3:]/255.);out+=(bloom(gl)-gl)*.55;G=R(3)
         for i in range(9):
-            sx,sy,ph=G.uniform(90,990),G.uniform(420,760),G.uniform(0,6);z=max(0,math.sin(t*3.2+ph))**6*ss(.6,.9,k/30)
+            sx,sy,ph=540+DS*G.uniform(-450,450),G.uniform(395,388+290*DS),G.uniform(0,6);z=max(0,math.sin(t*3.2+ph))**6*ss(.6,.9,k/30)
             if z>.05 and p[int(sy),int(sx),0]<.3:star(F,sx,sy,55*z,(200,240,255),z)
     for z in CF:confetti(out,t,*z)
     q=cv2.imread(f'cap/{VN}/{n:04d}.png',-1);over(q,0)
@@ -207,7 +207,7 @@ def frame(n):
     fx,fy=pt(M,CXi,HYi+.055);k=np.clip((np.hypot((XX-fx)/(190*M[0,0]),(YY-fy)/(215*M[0,0]))-.85)/.3,0,1)[...,None];out=out*(1-k)+ff*k
     _,a0,b0=v['name']
     if a0<t<b0:
-        e=ss(a0,a0+.3,t)*(1-ss(b0-.2,b0,t));bnd=.45*e*np.clip(1-abs(YY-1345)/190,0,1)[...,None];out*=1-bnd;over(NM,1270,int(60*(1-e)),e)
+        e=ss(a0,a0+.3,t)*(1-ss(b0-.2,b0,t));bnd=.45*e*np.clip(1-abs(YY-1057)/150,0,1)[...,None]*np.clip(1.4-XX/420,0,1)[...,None]*(1-p);out*=1-bnd;over(NM,1000,int(60*(1-e)),e)
     g=R(11);G2=np.zeros((H//2,W//2,3),np.float32)
     for i in range(70):
         x0,y0,vv,z,ph=g.uniform(0,1),g.uniform(0,1),g.uniform(60,190),g.uniform(.3,1),g.uniform(0,6);x=(x0*W+40*math.sin(t*1.3+ph))/2;y=((y0*H+vv*t)%H)/2
@@ -218,7 +218,7 @@ def frame(n):
     return np.clip(out,0,255).astype(np.uint8)
 if __name__=='__main__':
     if sys.argv[2]=='s':
-        for z in sys.argv[3:]:cv2.imwrite(f'st/{VN}_{float(z):05.2f}.jpg',cv2.resize(frame(int(float(z)*30)),(405,720),interpolation=cv2.INTER_AREA))
+        for z in sys.argv[3:]:cv2.imwrite(f'st2/{VN}_{float(z):05.2f}.jpg',cv2.resize(frame(int(float(z)*30)),(405,720),interpolation=cv2.INTER_AREA))
         sys.exit()
     a,b=int(sys.argv[2]),min(N,int(sys.argv[3]))
     pr=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r 30 -i - -c:v libx264 -qp 8 -preset ultrafast -pix_fmt yuv420p seg/{VN}_{a:04d}.mkv'.split(),stdin=subprocess.PIPE)
