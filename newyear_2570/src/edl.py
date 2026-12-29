@@ -50,6 +50,8 @@ if os.environ.get('VAR')=='short': # 25 s cut-down of the same material
        dict(src='9380',a=24.08,b=25.66,z=[1.75,1.85],cues=[dict(t=24.1,e=29,l=[('big',[('สวัสดีปีใหม่',24.12)]),('box',[('ค่ะ~',24.8)])])])]
     END=25-sum(round((s['b']-s['a'])*30) for s in S)/30
 V=os.environ.get('VAR','')
+NOSUB=V[4:]=='n'  # en35n = en35h without the translation subtitles
+if NOSUB:V=V[:4]+'h'
 if V[:2] in('en','th'): # 25 s with Boss Max, English-led / Thai-led
     EN=V[:2]=='en';ADD=0
     def c(i,b=None,tr=None,**k):
@@ -133,6 +135,8 @@ if V[:2] in('en','th'): # 25 s with Boss Max, English-led / Thai-led
     END=(35+ADD if V[2:4]=='35' else 25)-sum(round((s['b']-s['a'])*30) for s in S)/30
 for s in S:
     n=round((s['b']-s['a'])*30);s['T']=round(t,4);s['n']=n;t+=n/30
+if NOSUB:
+    for s in S:s['cues']=[q for q in (dict(q,l=[x for x in q['l'] if x[0]!='tr']) for q in s['cues']) if q['l']]
 D=dict(shots=S,grid=round(t,4),dur=round(t+END,4),var=V[:2] if V[:2] in('en','th') else V)
 if __name__=='__main__':
     json.dump(D,open(os.path.dirname(os.path.abspath(__file__))+'/edl.json','w'),ensure_ascii=False)
