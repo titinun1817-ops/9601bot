@@ -7,3 +7,4 @@ Plate blur boxes for clip 9380 are hand-set in `cam.py`; re-check them if those 
 Boss Max versions: `VAR=en` / `VAR=th`, `cam.py 0 .. 9 grid`, extra footage 9412 9414 9417 9418 9420 9424 9425 9426.
 35 s versions led by Boss Max: `VAR=en35` / `VAR=th35` (also needs 9411). `VAR=en35e` / `VAR=th35e`: same length, the four presenters get exactly 140 frames each and Boss Max the rest.
 `VAR=en35s` / `VAR=th35s`: the first 35 s cut plus the pink-jacket presenter's full wish (40.3 s).
+`VAR=en35f` / `VAR=th35f`: that cut trimmed back to 35 s (her scene kept).

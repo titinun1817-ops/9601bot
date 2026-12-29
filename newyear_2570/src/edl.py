@@ -106,9 +106,12 @@ if V[:2] in('en','th'): # 25 s with Boss Max, English-led / Thai-led
             joy,P[('9425',1.72)],P[('9425',3.78)],work,P[('9418',6.42)],
             dict(src='9418',a=8.03,b=11.43,z=[1.34,1.42],cut=1,cues=[dict(t=8.03,e=99,l=[('lead',[('ที่',8.08),('ไว้วางใจ',8.2)]),('key',[('และสนับสนุนเรา',8.8)]),('box',[('ตลอดปีที่ผ่านมา',9.9)])])]),
             dict(src='9414',a=12.86,b=13.76,z=[1.16,1.26],cues=[dict(t=12.86,e=99,l=[('big',[('Happy',12.9),('New Year!',13.08)])])])]
-    if V[4:]=='s': # v1 cut + the pink-jacket presenter's full wish, right before her existing line
+    if V[4:] in('s','f'): # v1 cut + the pink-jacket presenter's full wish, right before her existing line
         w=wish5;i=next(i for i,q in enumerate(S) if q['src']=='9387');S.insert(i,w);S[i+1]=dict(S[i+1],cut=1,z=[1.3,1.36]);ADD=round((w['b']-w['a'])*30)/30
         if EN:S[1]=dict(S[1],mute=.17)
+        if V[4:]=='f': # back to 35 s: her scene stays, a few Boss Max lines go
+            ADD=0;S=[q for q in S if (q['src'],q['a']) not in((('9424',2.82),('9417',11.82)) if EN else (('9425',3.78),('9418',8.03)))]
+            if EN:S=S[:5]+[q for q in S if q['src']=='9387']+[q for q in S[5:] if q['src']!='9387']
     if V[4:]=='e': # equal airtime: 140 frames each for the four presenters, Boss Max clearly more
         k=lambda f,a:next(q for q in S if (q['src'],q['a'])==(f,a))
         if EN:S=[hny,eq['ae'][0],dict(k('9414',3.54),cut=0,z=[1.2,1.28]),*eq['k'],*wish,eq['ae'][1],*eq['n'],k('9412',6.16),*eq['p']]
