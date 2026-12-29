@@ -19,6 +19,7 @@ svg,.ab{position:absolute;left:0;top:0}
 .tr,.name{position:absolute;left:90px;width:860px;white-space:normal;text-align:center}
 .tr{top:1290px;display:block}.tr .w{font-size:48px;text-wrap:balance;line-height:1.45;color:#fff;background:rgba(30,16,14,.72);border-radius:24px;padding:4px 30px;-webkit-text-stroke:0}
 .name{top:1196px;display:block}.name .w{font-size:52px;line-height:1.5;color:#2a1410;background:#FFC91F;border:6px solid #fff;border-radius:26px;padding:0 30px}
+.tt .cue{top:306px;transform:scale(.84);transform-origin:50% 0}.tt .cue:has(.name){top:0;transform:none}
 .cue.tq{top:0;left:20px;width:1040px;height:1920px}
 .en .big+.key{margin-top:8px}.en .key+.box,.en .big+.box{margin-top:14px}.en .lead+.st1{margin-top:6px}
 #end{position:absolute;inset:0}
@@ -33,7 +34,7 @@ const seg=typeof Intl!='undefined'&&Intl.Segmenter?new Intl.Segmenter('th',{gran
 const heart='M0 34C-52 0-46-44-18-44-6-44 0-34 0-28 0-34 6-44 18-44 46-44 52 0 0 34Z';
 const star='M0-46L13-15 46-13 21 9 29 42 0 24-29 42-21 9-46-13-13-15Z';
 const COL=['#FFC91F','#E3202A','#fff','#1E9E52','#FF8FA8'];
-async function init(){D=await (await fetch('edl.json')).json();await document.fonts.load('80px P','กA');await document.fonts.ready;document.body.className=D.var||'';
+async function init(){D=await (await fetch('edl.json')).json();await document.fonts.load('80px P','กA');await document.fonts.ready;document.body.className=(D.var||'')+(D.tt?' tt':'');
  for(const s of D.shots)for(const c of s.cues){const el=document.createElement('div');el.className=c.tr?'cue tq':'cue';if(c.y)el.style.top=(c.y-1290)+'px';
   const W=[];for(const [k,ws] of c.l){const L=document.createElement('div');L.className='ln '+k;
    for(const [tx,t] of ws){const w=document.createElement('span');w.className='w';
@@ -71,7 +72,7 @@ function seek(t){const bt=Math.floor(t*7);
    if(o.k=='wave')[...o.w.children].forEach((q,j)=>q.style.transform=`translateY(${Math.sin(t*7-j*.8)*13*cl(u*3)}px)`)})}
  let h='';for(const s of D.shots)if(t>=s.T&&t<s.T+s.n/30)for(const [k,a] of s.fx||[])h+=fxs(k,t-(s.T+a-s.a));$('fx').innerHTML=h;
  const cur=D.shots.filter(s=>t>=s.T).pop(),end=t>=D.grid,L=$('logo');
- const src='used.png';if(!L.src.endsWith(src))L.src=src;L.style.cssText=`width:290px;left:760px;top:132px;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff);display:${end?'none':'block'}`;
+ const src='used.png';if(!L.src.endsWith(src))L.src=src;L.style.cssText=`width:290px;left:760px;top:${D.tt?216:132}px;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff);display:${end?'none':'block'}`;
  $('top').innerHTML=bunting(t)+(end?confetti(t-D.grid-.35,110,31):'');
  $('end').style.display=end?'block':'none';if(end){const u=t-D.grid,b=(id,d)=>{$(id).style.transform=`scale(${u<d?.001:back((u-d)/.3)})`};
   b('ec',.18);b('e2',.42);$('e2').style.transform+=` rotate(${(rnd(bt)-.5)*2}deg)`;$('frm').style.opacity=cl(u*6-.6)}

@@ -50,6 +50,8 @@ if os.environ.get('VAR')=='short': # 25 s cut-down of the same material
        dict(src='9380',a=24.08,b=25.66,z=[1.75,1.85],cues=[dict(t=24.1,e=29,l=[('big',[('สวัสดีปีใหม่',24.12)]),('box',[('ค่ะ~',24.8)])])])]
     END=25-sum(round((s['b']-s['a'])*30) for s in S)/30
 V=os.environ.get('VAR','')
+TT=V[4:]=='k'  # en35k = en35t with logo and captions inside TikTok's safe zone
+if TT:V=V[:4]+'t'
 THX=V[4:]=='t'  # en35t = en35n closing with his Thai thank-you
 NOSUB=V[4:] in('n','t')  # en35n = en35h without the translation subtitles
 if NOSUB:V=V[:4]+'h'
@@ -141,7 +143,7 @@ for s in S:
     n=round((s['b']-s['a'])*30);s['T']=round(t,4);s['n']=n;t+=n/30
 if NOSUB:
     for s in S:s['cues']=[q for q in (dict(q,l=[x for x in q['l'] if x[0]!='tr']) for q in s['cues']) if q['l']]
-D=dict(shots=S,grid=round(t,4),dur=round(t+END,4),var=V[:2] if V[:2] in('en','th') else V)
+D=dict(**({'tt':1} if TT else {}),shots=S,grid=round(t,4),dur=round(t+END,4),var=V[:2] if V[:2] in('en','th') else V)
 if __name__=='__main__':
     json.dump(D,open(os.path.dirname(os.path.abspath(__file__))+'/edl.json','w'),ensure_ascii=False)
     for s in S:print(s['src'],s['T'],s['n'])
