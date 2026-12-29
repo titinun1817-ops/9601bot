@@ -9,3 +9,4 @@ Boss Max versions: `VAR=en` / `VAR=th`, `cam.py 0 .. 9 grid`, extra footage 9412
 `VAR=en35s` / `VAR=th35s`: the first 35 s cut plus the pink-jacket presenter's full wish (40.3 s).
 `VAR=en35f` / `VAR=th35f`: that cut trimmed back to 35 s (her scene kept).
 `VAR=en35g`: en35f with two of Boss Max's English scenes swapped for Thai ones.
+`VAR=en35h`: en35g without the paper-slip scene (9425 instead).
