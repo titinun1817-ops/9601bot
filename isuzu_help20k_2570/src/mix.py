@@ -1,7 +1,7 @@
 # voice + synth 120 BPM beat + SFX -> $WORK/w/mix.wav ; the drop lands on "20,000" at 9.86 s
 import numpy as np,subprocess,os,wave
 from scipy.signal import butter,sosfilt
-W=os.environ['WORK']+'/w/';V3=os.environ.get('V')=='3';SOFT=os.environ.get('V') in('2','3');R=48000;N=20*R;rng=np.random.default_rng(7)
+W=os.environ['WORK']+'/w/';V3=os.environ.get('V')=='3';V4=os.environ.get('V')=='4';SOFT=os.environ.get('V') in('2','3','4');R=48000;N=20*R;rng=np.random.default_rng(7)
 vo=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','vo.mp3','-af','highpass=80,loudnorm=I=-15:TP=-2','-f','s16le','-ac','1','-ar',str(R),'-'],capture_output=True,check=True).stdout,np.int16)/32768
 v=np.zeros(N);v[:min(N,len(vo))]=vo[:N]
 m=np.zeros(N);fx=np.zeros(N)
@@ -41,8 +41,8 @@ def pop():
     t=T(.09);return np.sin(2*np.pi*(500*t+2600*t*t))*np.exp(-t*30)
 for c in(3.1,4.35,6.05,8.55,10.85,13,15.9):add(fx,c-.14,whoosh(),.16 if SOFT else .4)
 for c,g in((1,.6),(3.64,.55),(4.56,.6),(9.86,1),(13.06,.55),(14.88,.7),(15.92,.6)):add(fx,c,boom(),g*(.3 if SOFT else 1))
-for c in(() if V3 else (1.42,5.1,6.95,7.2,10.3,12.05,14.26,16.85)):add(fx,c,pop(),.3)
-for c in ([] if V3 else np.arange(8.95,9.8,.055)):add(fx,c,pop()[:1500],.13)
+for c in(() if V3 or V4 else (1.42,5.1,6.95,7.2,10.3,12.05,14.26,16.85)):add(fx,c,pop(),.3)
+for c in ([] if V3 or V4 else np.arange(8.95,9.8,.055)):add(fx,c,pop()[:1500],.13)
 t=T(.95);add(fx,8.9,filt(rng.normal(size=len(t)),1800,'high')*(t/.95)**2,.16)
 if V3: # one sound per motion, same times as ov3.html
     def tick(f=1900,k=90):
@@ -64,6 +64,16 @@ if V3: # one sound per motion, same times as ov3.html
     add(fx,14.7,whoosh(.36),.5)                                               # handed over
     for i in range(9):add(fx,16+i*.085,tick(2300,140),.3)                     # typing
     for h in(17.4,18.4,19.4):add(fx,h,tick(1568,18),.13);add(fx,h+.09,tick(2093,16),.13)
+if V4: # heavy plates: air as they turn, a soft metal clunk as they land, a shimmer when light crosses the gold (times = ov4.html)
+    def clunk(f=210):
+        t=T(.45);return (np.sin(2*np.pi*f*t)*np.exp(-t*16)+.35*np.sin(2*np.pi*f*2.76*t)*np.exp(-t*20)+.18*np.sin(2*np.pi*f*5.4*t)*np.exp(-t*26))
+    def shim():
+        t=T(.7);return sum(np.sin(2*np.pi*f*t+k)*np.exp(-t*(5+k)) for k,f in enumerate((2093,2637,3136,4186)))*np.minimum(1,t/.05)/4
+    for c,d in((.36,.7),(3.4,.25),(4.38,.3),(5.04,.3),(6.04,.25),(6.9,.35),(7.76,.3),(8.58,.25),(8.9,.55),(11.94,.35),(13.1,.3),(14.72,.35),(15.86,.3)):add(fx,c,whoosh(d),.4)
+    for c,g,f in((1.08,.6,210),(3.64,.5,120),(4.3,.55,95),(4.6,.45,190),(5.26,.5,210),(6.26,.35,150),(7.28,.45,190),(7.98,.55,210),(12.18,.5,210),(13.34,.45,210),(14.4,.35,190),(15.02,.6,230),(16.08,.55,190),(17.45,.3,240),(19.45,.3,240)):add(fx,c,clunk(f),g)
+    for i,c in enumerate((9.42,9.53,9.64,9.75)):add(fx,c,clunk(260+30*i),.4)
+    add(fx,9.86,clunk(170),.9)
+    for c in(1.12,5.42,8.1,9.9,12.4,13.5,15.2,16.5):add(fx,c,shim(),.3 if c==9.9 else .16)
 env=np.convolve(np.abs(v),np.ones(4800)/4800,'same');duck=1-.62*np.clip(env/.05,0,1)
 if SOFT:m=filt(m,5200,'low')*.85
 x=1.05*v+.5*m*duck+.42*fx*(.55+.45*duck)
