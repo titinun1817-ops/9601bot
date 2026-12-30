@@ -26,9 +26,9 @@ def printer(ps):
     L=[]
     two=len(ps)==2
     for j,p in enumerate(ps):
-        c=crop(p);w=850 if two else 1000;h=min(round(w*c.shape[0]/c.shape[1]),680 if two else 900);s=max(w/c.shape[1],h/c.shape[0]);c=cv2.resize(c,None,fx=s,fy=s,interpolation=cv2.INTER_LANCZOS4 if s>1 else cv2.INTER_AREA)
+        c=crop(p);w=850 if two else 940;h=min(round(w*c.shape[0]/c.shape[1]),680 if two else 900);s=max(w/c.shape[1],h/c.shape[0]);c=cv2.resize(c,None,fx=s,fy=s,interpolation=cv2.INTER_LANCZOS4 if s>1 else cv2.INTER_AREA)
         y0=(c.shape[0]-h)//2;x0=(c.shape[1]-w)//2;c=c[y0:y0+h,x0:x0+w]
-        L.append((cv2.copyMakeBorder(c,24,24 if two else 60,24,24,cv2.BORDER_CONSTANT,value=(255,255,255)),(500,985) if two and j==0 else (580,1590) if two else (540,1100),(-3.2,2.6)[j] if two else -2))
+        L.append((cv2.copyMakeBorder(c,24,24 if two else 60,24,24,cv2.BORDER_CONSTANT,value=(255,255,255)),(500,985) if two and j==0 else (580,1590) if two else (540,742+h//2),(-3.2,2.6)[j] if two else -2))
     def f(t):
         im=rays(t)
         for j,(c,(cx,cy),r) in enumerate(L):
@@ -80,7 +80,7 @@ def grid():
         c=bg.copy()
         for j,(X,Y,w,h,_) in enumerate(END):
             m=len(T[j])-1;q=k%(2*m) if m else 0;q=q if q<=m else 2*m-q;e=1-eo((k-j*1.5)/9)
-            M=np.float32([[1,0,X+(0 if j==1 else 560*e*(1 if X>=540 else -1))],[0,1,Y-(960*e if j==1 else 0)]]);l=cv2.warpAffine(T[j][q],M,(1080,1920));m2=cv2.warpAffine(np.full((h,w),255,np.uint8),M,(1080,1920));np.copyto(c,l,where=m2[...,None]>127)
+            M=np.float32([[1,0,X+(0 if j==0 else 560*e*(1 if X>=540 else -1))],[0,1,Y-(960*e if j==0 else 0)]]);l=cv2.warpAffine(T[j][q],M,(1080,1920));m2=cv2.warpAffine(np.full((h,w),255,np.uint8),M,(1080,1920));np.copyto(c,l,where=m2[...,None]>127)
         o.stdin.write(c.tobytes())
     o.stdin.close();assert o.wait()==0
 if __name__=='__main__':

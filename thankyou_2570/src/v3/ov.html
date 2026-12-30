@@ -49,7 +49,7 @@ async function init(){D=await (await fetch('edl.json')).json();await document.fo
  <div id=ec style="position:absolute;left:90px;top:690px;width:900px;height:540px;border-radius:60px;background:#E3202A;border:14px solid #fff;text-align:center;box-shadow:0 14px 0 rgba(60,10,10,.35)">
  <div id=e1 style="font-size:74px;color:#fff;line-height:1.5;margin-top:14px">สวัสดีปีใหม่ 2570</div><div id=e2 style="font-size:132px;color:#FFC91F;line-height:1.35;margin-top:-20px;-webkit-text-stroke:22px #8d0f16;paint-order:stroke fill">ขอบคุณค่ะ!</div>
  <div id=e3 style="position:absolute;left:-8px;right:-8px;bottom:-6px;height:206px;background:#fff;border-radius:0 0 46px 46px;display:flex;align-items:center;justify-content:center;gap:26px"><img src=isuzu_card.png height=196></div></div>`;
- if(D.var=='en'){$('e1').textContent='Happy New Year';$('e1').style.fontSize='92px'}$('frm').innerHTML='<path d="M360 0V960M720 0V960M540 960V1920M0 960H1080" stroke-width=16 />';
+ if(D.var=='en'){$('e1').textContent='Happy New Year';$('e1').style.fontSize='92px'}$('frm').innerHTML='<path d="M540 960V1920M0 960H1080" stroke-width=16 />';
  await Promise.all([...document.images].map(i=>i.decode?i.decode().catch(()=>{}):0))}
 function confetti(t,n,sd){let h='';if(t<0||t>2.6)return h;for(let i=0;i<n;i++){const L=i%2,x0=L?-20:1100,vx=(L?1:-1)*(90+rnd(i+sd)*420),vy=-(900+rnd(i*3+sd)*1100);
  const u=t,x=x0+vx*(1-Math.exp(-1.6*u))/1.6,y=1300+vy*(1-Math.exp(-1.6*u))/1.6+420*u*u,r=rnd(i*7)*360+u*500*(rnd(i)-.5);
