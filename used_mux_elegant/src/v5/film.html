@@ -1,0 +1,63 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:K;src:url(Kanit-Black.ttf);font-weight:900}@font-face{font-family:K;src:url(Kanit-Bold.ttf);font-weight:700}@font-face{font-family:K;src:url(Kanit-SemiBold.ttf);font-weight:600}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#EEF0F2;font-family:K;font-weight:700;color:#17181C}
+.s{position:absolute;inset:0;overflow:hidden;display:none}
+.pp{background:#ECEEF1}
+.rd{background:#E3202A;color:#fff}
+.car{position:absolute;left:0;top:0;transform-origin:0 0}.car>img{position:absolute}
+.bx{position:absolute;left:0;width:1080px;overflow:hidden}.ph{position:absolute;filter:contrast(1.03) saturate(1.04)}.l{z-index:3;position:absolute;left:80px;white-space:nowrap;overflow:hidden;line-height:1.55}.l>span{display:inline-block}
+.r{color:#E3202A}.n{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.hr{position:absolute;left:80px;width:920px;height:3px;background:#17181C22;transform-origin:0 0}
+.bk{position:absolute;transform:translate(-50%,-50%)}
+.pl{position:absolute;transform-origin:50% 50%;background:linear-gradient(#fff,#eceef0);border:5px solid #17181C;border-radius:16px;text-align:center;box-shadow:0 14px 26px #0006}
+#lg{position:absolute;z-index:50;right:56px;top:112px;width:318px;background:#fff;border-radius:18px;padding:13px 15px}
+</style><script src=tl.js></script>
+<svg width=0 height=0 style="position:absolute"><filter id=mb filterUnits="userSpaceOnUse" x=0 y=0 width=1080 height=1920><feGaussianBlur id=mbg stdDeviation="0 0"/></filter></svg>
+<div id=st style="position:absolute;inset:0;overflow:hidden"></div><img id=lg src=logo05.png>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,d)=>cl((t-a)/d),ex=x=>x>=1?1:1-2**(-10*x),io=x=>x<.5?4*x**3:1-(2-2*x)**3/2,mix=(a,b,k)=>a+(b-a)*k;
+const X=99,T=[]; // text lines: [id, in, out]
+let nid=0;const L=(top,size,html,a,z=X,css='')=>{const i='t'+nid++;T.push([i,a,z]);return `<div class=l style="top:${top}px;font-size:${size}px;${css}"><span id=${i}>${html}</span></div>`};
+// real photo in a box: file, photo w/h, box top, box height, drawn width, point of the photo to centre (0-1), zoom drift
+const PH=(f,pw,ph,y,h,dw,cx,cy,o={})=>{const dh=dw*ph/pw,l=Math.min(0,Math.max(1080-dw,540-cx*dw)),t=Math.min(0,Math.max(h-dh,h/2-cy*dh));return `<div class=bx ${o.id?'id='+o.id:''} style="top:${y}px;height:${h}px"><div class=ph data-k=${o.k??.015} style="left:${l}px;top:${t}px;width:${dw}px;height:${dh}px;transform-origin:${540-l}px ${h/2-t}px"><img src=${f}.jpg style="width:100%;display:block">${o.in||''}</div></div>`};
+const BK=(id,x,y,w,h)=>{const c=36;return `<svg id=${id} class=bk style="left:${x}%;top:${y}%;overflow:visible" width=${w} height=${h} fill=none stroke=#E3202A stroke-width=8 stroke-linecap=square><path d="M0,${c}V0H${c} M${w-c},0H${w}V${c} M${w},${h-c}V${h}H${w-c} M${c},${h}H0V${h-c}"/></svg>`};
+const FR=[['ค่าจอง',V.f1,['x503',1546,1033,1916,.55,.5]],['ค่าจัดไฟแนนซ์',V.f2,['o506',1616,1080,1916,.52,.5]],['ประกันภัย ป.1',V.f3,['x507',1616,1080,1916,.53,.5]],['ฟิล์มใหม่',V.f4,['x519',1558,1041,2700,.60,.36]],['เปลี่ยนถ่ายของเหลว',V.sv,['x516',1508,1008,2700,.501,.60]],['ตรวจสภาพที่ศูนย์อีซูซุ',V.sv2,['o515',1616,1080,1916,.514,.5]]];
+const ROW=[['100,000','17,278'],['200,000','15,713'],['300,000','14,148']],mo=V.mo+.02;
+const REAR=(inn)=>PH('x518',1603,1071,698,1222,1829,.523,.5,{in:inn}),FRONT=(inn='')=>PH('x516',1508,1008,752,1168,1748,.501,.5,{in:inn});
+const S=[
+ {a:0,c:'rd',h:L(226,116,'รถมือสองคันนี้',-1)+L(388,130,'ไม่มีป้ายทะเบียน!',-1)+REAR(BK('b1',53.96,52.5,460,180))},
+ {a:V.h2,c:'pp',h:L(236,116,'ไม่ได้หลุดหาย',V.h2)+L(400,150,'ยังไม่เคยจด',V.yet,X,'color:#E3202A')+FRONT(BK('b2',51,71.6,350,100))},
+ {a:V.mu,c:'pp',h:L(196,88,'มิวเอ็กซ์ อิลิแกน',V.mu)+L(316,88,'ป้ายแดง',V.red,X,'color:#E3202A')+PH('x519',1558,1041,472,724,1084,.5,.5)+PH('x514',1616,1080,1204,716,1084,.5,.5)},
+ {a:V.reg,c:'pp',h:L(226,112,'จดทะเบียนครั้งแรก',V.reg,V.fee)+L(388,140,'เป็นชื่อคุณ',V.name,V.fee,'color:#E3202A')+L(226,112,'ค่าจด กทม.',V.fee)+L(388,140,'เราออกให้',V.we,X,'color:#E3202A')+REAR('<div class=pl id=pl style="left:53.96%;top:52.5%;margin:-74px 0 0 -160px;width:320px;height:148px"><div style="font-size:80px;font-weight:900;line-height:92px">ชื่อคุณ</div><div style="font-size:28px;font-weight:600;line-height:30px">กรุงเทพมหานคร</div></div>')},
+ {a:V.int,c:'pp',h:L(222,104,'เบาะน้ำตาล<span class=r>ทั้งคัน</span>',V.int)+PH('x504',1080,1616,400,1520,1080,.5,.45)+PH('x502',1080,1616,400,1520,1080,.5,.45,{id:'s2'})},
+ {a:V.rh,c:'rd',f:1,h:L(210,260,'เดี๋ยว!',V.rh,V.dont,'font-weight:900')+L(226,136,'อย่าเพิ่งเลื่อน',V.dont)+L(396,136,'ดูราคาก่อน',V.look)+PH('o515',1616,1080,700,1220,1826,.514,.5)},
+ {a:V.pr,c:'pp',h:L(226,76,'ราคาเงินสด',V.pr)+`<div class="l n" style="top:300px;font-size:206px;font-weight:900;left:72px">${['1,','204,','250'].map((x,j)=>`<span id=q${j}>${x}</span>`).join('')}</div>`+L(572,76,'บาท',V.p1+.3)+PH('o513',1571,1050,714,724,1084,.5,.5)+PH('x503',1546,1033,1446,474,1100,.5,.42)},
+ {a:V.fi,c:'pp',h:L(226,76,'ดาวน์ <span class=n>100,000</span> ผ่อน',V.fi,mo)+L(276,262,'17,278',V.pay,mo,'color:#E3202A;font-weight:900;left:70px;letter-spacing:-.02em')+L(612,76,'บาท x 84 งวด',V.n84,mo)
+  +L(216,50,'ดาวน์',mo,X,'font-weight:600;color:#5d626c')+L(216,50,'ผ่อน 84 งวด',mo,X,'font-weight:600;color:#5d626c;left:560px')+ROW.map((r,j)=>`<div class=hr id=h${j} style="top:${290+136*j}px"></div>`+L(294+136*j,84,r[0],mo+.06+.09*j,X,'font-variant-numeric:tabular-nums')+L(282+136*j,96,r[1],mo+.1+.09*j,X,'font-variant-numeric:tabular-nums;color:#E3202A;font-weight:900;left:560px')).join('')+PH('x519',1558,1041,752,724,1084,.5,.5)+PH('x507',1616,1080,1484,436,1084,.5,.5)},
+ {a:V.fr,c:'pp',h:L(176,230,'ฟรี',V.fr,X,'font-weight:900;color:#E3202A;left:74px')+FR.map((f,j)=>L(476,94,f[0],f[1],(FR[j+1]||[0,X])[1])+PH(f[2][0],f[2][1],f[2][2],640,1280,f[2][3],f[2][4],f[2][5],{id:'g'+j})).join('')},
+ {a:V.ct,c:'pp',h:`<img id=z0 src=logo05.png style="position:absolute;left:80px;top:206px;width:600px">`+L(380,60,'ป้ายแดง ยังไม่เคยจดทะเบียน',V.brand+.3,X,'font-weight:600')+`<div id=z1 style="position:absolute;left:80px;top:512px;background:#E3202A;color:#fff;font-size:112px;line-height:1.3;padding:12px 52px 22px;border-radius:28px;transform-origin:0 50%">สนใจทักแชท</div>`+PH('x514',1616,1080,736,724,1084,.5,.5)+PH('o506',1616,1080,1468,452,1084,.5,.42)}];
+// the fake "scrolling past" burst before the re-hook: whole photos flying by
+const FL=['o499','o508','o512','x514','x507'];
+$('st').innerHTML=`<div id=fl style="position:absolute;left:0;top:0;z-index:40;display:none">${FL.map(f=>`<img src=${f}.jpg style="width:1080px;height:722px;display:block;margin-bottom:8px">`).join('')}</div>`+S.map((s,i)=>`<div class="s ${s.c}" id=S${i}>${s.h}</div>`).join('');
+const up=(e,q)=>{e.style.transform=`translateY(${q}%)`};
+function seek(t){
+ const D=.36,N=FL.length*730;let cur=0;S.forEach((s,i)=>{if(i&&t>=s.a-(s.f?.34:.14))cur=i});let fl=null,bl=0;
+ S.forEach((s,i)=>{const e=$('S'+i),nx=S[cur],st=nx.a-(nx.f?.34:.14),q=cur?(nx.f?io(p(t,st,.4)):io(p(t,st,D))):1;
+  e.style.display=i===cur||(i===cur-1&&q<1)?'block':'none';e.style.zIndex=i;e.style.transform='none';e.style.clipPath='none';
+  const end=(S[i+1]||{a:V.END}).a,u=cl((t-s.a+.14)/(end-s.a+.14));e.querySelectorAll('.ph').forEach(n=>n.style.transform=`scale(${1+n.dataset.k*u})`);
+  if(q<1&&nx.f){const y=(1-q)*(1920+N);fl=y-N;bl=Math.sin(Math.PI*q)*34;if(i===cur)e.style.transform=`translateY(${y}px)`;if(i===cur-1)e.style.transform=`translateY(${y-1920-N}px)`}
+  else if(q<1){if(i===cur)e.style.clipPath=`inset(${(1-q)*100}% 0 0 0)`;if(i===cur-1)e.style.transform=`translateY(${-q*260}px)`}
+  e.querySelectorAll('.l,.hr').forEach(n=>n.style.opacity=i===cur-1?1-p(t,st,.1):1)});
+ $('fl').style.display=fl===null?'none':'block';if(fl!==null)$('fl').style.transform=`translateY(${fl}px)`;
+ $('mbg').setAttribute('stdDeviation',`0 ${bl.toFixed(1)}`);$('st').style.filter=bl>.5?'url(#mb)':'none';
+ for(const [i,a,z] of T){const e=$(i);t>=z-.06?up(e,-112*ex(p(t,z-.06,.32))):up(e,a<0?0:112*(1-ex(p(t,a-.04,.42))));e.style.opacity=t>z+.3?0:1}
+ const br=(id,a)=>{const q=ex(p(t,a,.5));$(id).style.opacity=p(t,a,.08);$(id).style.transform=`translate(-50%,-50%) scale(${1.6-.6*q})`};br('b1',V.circ);br('b2',V.h2+.35);
+ {const q=ex(p(t,V.name,.4));$('pl').style.opacity=p(t,V.name,.07);$('pl').style.transform=`scale(${1.7-.7*q})`}
+ const cv=(e,a)=>{e.style.clipPath=`inset(${(1-io(p(t,a-.14,.32)))*100}% 0 0 0)`};cv($('s2'),V.int2);FR.forEach((f,j)=>{if(j)cv($('g'+j),f[1])});
+ [V.p1,V.p1+.1,V.p1+.2].forEach((a,j)=>up($('q'+j),112*(1-ex(p(t,a-.04,.42)))));
+ [0,1,2].forEach(j=>$('h'+j).style.transform=`scaleX(${ex(p(t,mo+.09*j,.5))})`);
+ {const q=ex(p(t,V.ct,.4));$('z1').style.transform=`scale(${(.8+.2*q)*(1+(t>V.brand+1?.025*Math.max(0,Math.sin((t-V.brand-1)*5)):0))})`;$('z1').style.opacity=p(t,V.ct,.1);$('z0').style.opacity=p(t,V.brand-.1,.2)}
+ $('lg').style.display=t>=V.ct-.2?'none':'block';$('lg').style.zIndex=50;
+}
+window.seek=seek;seek(0)
+</script>
