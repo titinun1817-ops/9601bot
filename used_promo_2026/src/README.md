@@ -7,3 +7,5 @@
     node render.cjs <car> <frames> <out> <k> <n>     # รัน k=0..n-1 พร้อมกัน
     python3 mix.py <car> vo/<car>.mp3 mix.wav
     bash master.sh <out> clip.mp4 mix.wav
+
+เวอร์ชันน่ารัก: ใส่ `STYLE=cute` หน้า `node render.cjs` (ใช้ `clip_cute.html`) และเติม `cute` ท้ายคำสั่ง `mix.py`
