@@ -1,0 +1,95 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:K;src:url(Kanit-Black.ttf);font-weight:900}@font-face{font-family:K;src:url(Kanit-ExtraBold.ttf);font-weight:800}@font-face{font-family:K;src:url(Kanit-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#17181C;font-family:K;font-weight:800;color:#fff}
+canvas,.f{position:absolute;inset:0;width:1080px;height:1920px}.a{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;text-shadow:0 6px 30px #000b}
+.sc{display:none}.car{position:absolute;transform-origin:50% 100%}.car img{width:100%;display:block;position:relative}.car svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gl{position:absolute;inset:0;mix-blend-mode:screen;-webkit-mask-size:100% 100%}
+.pw{position:absolute;left:0;width:1080px;display:flex;justify-content:center;perspective:1400px}
+.pl{position:relative;background:linear-gradient(170deg,#f0353e,#E3202A 45%,#c4151f);border-radius:30px;box-shadow:0 26px 50px #000a,inset 0 3px 0 #ff8c90,inset 0 -5px 0 #8d0c13;padding:20px;color:#fff;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+.pl>div{border:8px solid #fff;border-radius:18px;padding:14px 38px 22px;text-shadow:0 5px 0 #8d0c13}
+.pl:before,.pl:after{content:"";position:absolute;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#8b8f98 60%,#4a4d55);z-index:2}.pl:before{left:-1px}.pl:after{right:-1px}
+.sm{font-size:50px;font-weight:700}
+.r3{position:absolute;left:80px;width:920px;height:158px;display:flex;align-items:center;justify-content:space-between}
+</style><canvas id=cv width=1080 height=1920></canvas>
+<div class="f sc" id=A><div class=a id=a1 style="top:270px;font-size:120px">ดาวน์แสนเดียว</div><div class=pw style="top:462px"><div class=pl id=ap style="font-size:204px"><div>100,000</div></div></div><div class=a id=a2 style="top:795px;font-size:96px">ออกมิวเอ็กซ์ป้ายแดง</div></div>
+<div class="f sc" id=B><div class=a id=b1 style="top:270px;font-size:226px;font-weight:900;line-height:1.25">มิวเอ็กซ์</div><div class=pw style="top:575px"><div class=pl id=bp style="font-size:128px"><div style="padding:0 60px 14px;line-height:1.3">อิลิแกน</div></div></div></div>
+<div class="f sc" id=C><div class=a id=c1 style="top:270px;font-size:120px">ราคาเงินสด</div><div class=pw style="top:470px"><div class=pl id=cp style="font-size:178px"><div style="padding:22px 26px 30px;letter-spacing:-3px"><span id=g0>1,</span><span id=g1>204,</span><span id=g2>250</span></div></div></div><div class=a id=c2 style="top:775px;font-size:96px">บาท</div></div>
+<div class="f sc" id=D><div class=a id=d1 style="top:255px;font-size:132px;font-weight:900"></div><div class=a id=d0 style="top:445px;font-size:66px;font-weight:700">ผ่อนเดือนละ</div><div class=pw style="top:565px"><div class=pl id=dp style="font-size:226px"><div id=dn style="width:900px;padding:16px 0 26px"></div></div></div></div>
+<div class="f sc" id=T><div class=a id=t1 style="top:250px;font-size:170px;font-weight:900;line-height:1.2">84 งวด</div><div class=a id=t2 style="top:450px;font-size:76px">เท่ากันตลอดสัญญา</div><div id=tr></div></div>
+<div class="f sc" id=E><div class=a id=e0 style="top:300px;font-size:250px;font-weight:900;line-height:1.2">แถมฟรี!</div><div class=a id=e1 style="top:262px;font-size:92px">แถมฟรี!</div><div class=pw style="top:430px"><div class=pl id=ep><div id=en style="width:900px;height:270px;display:grid;place-items:center;line-height:1.24;padding:0 0 16px"></div></div></div><div class=a id=ed style="top:772px;left:0"></div></div>
+<div class="f sc" id=F><img class=a id=f0 src=logo05.png style="left:170px;width:740px;top:270px"><div class=pw style="top:520px"><div class=pl id=fp style="font-size:128px"><div style="padding:0 50px 16px;line-height:1.35">สนใจทักแชท</div></div></div><div class=a id=f2 style="top:785px;font-size:57px;font-weight:700">ดาวน์ 100,000 ผ่อน 17,278 x 84 งวด</div></div>
+<div id=cars></div>
+<div class="f sc" id=P1><img src=p504.jpg style="position:absolute;left:-102px;width:1284px"></div><div class="f sc" id=P2><img src=p502.jpg style="position:absolute;left:-102px;width:1284px"></div>
+<div class="f sc" id=PT style="background:linear-gradient(#000c,#0000 45%)"><div class=pw style="top:290px"><div class=pl id=pp style="font-size:112px"><div style="padding:0 46px 14px;line-height:1.35">เบาะสีน้ำตาล</div></div></div><div class=a id=pc style="top:545px;font-size:104px">ทั้งคัน</div></div>
+<div class=f id=sw style="overflow:hidden;pointer-events:none"><div id=sb style="position:absolute;top:-200px;height:2320px;width:1900px;background:linear-gradient(90deg,#E3202A00,#E3202A 22%,#ff5a55 48%,#fff0ea 50%,#ff5a55 52%,#E3202A 78%,#E3202A00)"></div></div>
+<img id=lg src=logo05.png style="position:absolute;right:60px;top:140px;width:330px">
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),p=(t,a,d)=>cl((t-a)/d),ex=x=>x>=1?1:1-2**(-10*x),io=x=>x<.5?4*x**3:1-(2-2*x)**3/2,mix=(a,b,k)=>a+(b-a)*k;
+const el=(x)=>x<=0?0:x>=1?1:1-Math.exp(-6*x)*Math.cos(x*11);
+const up=(e,t,a)=>{e.style.opacity=cl((t-a)/.1);e.style.transform=`translateY(${(1-ex(p(t,a,.4)))*60}px)`};
+const slam=(e,t,a,s=1)=>{e.style.opacity=cl((t-a)/.06);e.style.transform=`scale(${1+(1-ex(p(t,a,.3)))*s})`};
+const swing=(e,t,a)=>{e.style.opacity=cl((t-a)/.05);e.style.transformOrigin='50% 0';e.style.transform=`rotateX(${-85*(1-el(p(t,a,.75)))}deg)`};  // plate drops in on its hinge
+const flip=(e,t,a)=>{const x=p(t,a,.34);e.style.transformOrigin='50% 50%';e.style.transform=`rotateX(${x<.5?-180*x:180*(1-x)}deg) scale(${1+.09*(1-ex(p(t,a+.34,.35)))*(t>a+.34)})`;return x>=.5};
+const M=['17,278','15,713','14,148'],DN=[10,13,16],MN=[11.0,13.95,16.75];
+$('tr').innerHTML=M.map((m,k)=>`<div class="pl r3" id=r${k} style="top:${575+172*k}px"><div style="flex:1;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 12px;font-size:92px"><span><span class=sm>ดาวน์ </span><span style="font-size:70px">${k+1}00,000</span></span><span><span class=sm>ผ่อน </span>${m}</span></div></div>`).join('');
+const L=[['ค่าจอง',22.35],['ค่าจัดไฟแนนซ์',23.0],['จดทะเบียน กทม.',23.9],['ประกันภัย ป.1',24.85],['ฟิล์มใหม่',25.75],['เปลี่ยนถ่าย<br>ของเหลว',26.35],['ตรวจสภาพ<br>จากศูนย์อีซูซุ',27.35]];
+$('ed').innerHTML=L.map((l,k)=>`<span id=k${k} style="display:inline-grid;place-items:center;width:74px;height:74px;border-radius:50%;margin:0 10px;border:5px solid #fff8"><svg width=48 height=48 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=4.5 stroke-linecap=round stroke-linejoin=round><path d="M4 13l5 5L20 6"/></svg></span>`).join('');
+const poly={516:'4,97 96,97 97,101 3,101',519:'8,86 18,92 36,100 52,101 92,84 88,76 40,82',514:'92,90 86,96 48,101 38,101 5,82 10,75 60,82',518:'4,96 96,97 96,101 3,100'};
+const CW={516:860,519:1010,514:1000,518:800},CB={516:1700,519:1600,514:1610,518:1705};
+$('cars').innerHTML=[516,519,514,518].map(k=>`<div class=car id=q${k} style="left:${(1080-CW[k])/2}px;width:${CW[k]}px;bottom:${1920-CB[k]}px"><svg viewBox="0 0 100 100" preserveAspectRatio=none style="filter:blur(12px)"><polygon points="${poly[k]}"/></svg><img src=c${k}.png style="filter:brightness(.86) contrast(1.1)"><div class=gl id=g${k} style="-webkit-mask-image:url(c${k}.png)"></div></div>`).join('');
+// cuts: [start, scene, car, vanishing x, road direction (1 = camera ahead of the car)]
+const S=[[0,'A',516,540,1],[3,'B',519,800,1],[5.1,'P1'],[6,'P2'],[6.5,'C',514,280,1],[10,'D',516,540,1],[19,'T',516,540,1],[21.4,'E',518,540,-1],[29.5,'F',519,800,1]],END=33.5;
+const X=$('cv').getContext('2d'),H=1010,K=640;
+function road(t,vx,dir){
+ let g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'#101116');g.addColorStop(.5,'#25141a');g.addColorStop(.82,'#8e1620');g.addColorStop(1,'#ff6a4d');X.fillStyle=g;X.fillRect(0,0,1080,H);
+ g=X.createRadialGradient(vx,H,0,vx,H,620);g.addColorStop(0,'#ffd9b8dd');g.addColorStop(.25,'#ff7a5577');g.addColorStop(1,'#0000');X.fillStyle=g;X.fillRect(0,0,1080,H);
+ g=X.createLinearGradient(0,H,0,1920);g.addColorStop(0,'#7a2a2a');g.addColorStop(.1,'#3a1a1f');g.addColorStop(.5,'#1d1b20');g.addColorStop(1,'#121317');X.fillStyle=g;X.fillRect(0,H,1080,910);
+ const P=(x,y,z)=>[vx+(x*K+(540-vx)*1)/z,H+(1-y)*K/z],D=t*11*dir;
+ const quad=(a,c)=>{X.fillStyle=c;X.beginPath();a.forEach((q,i)=>i?X.lineTo(...q):X.moveTo(...q));X.fill()};
+ for(const s of[-1,1])quad([P(s*2.0,0,.4),P(s*2.08,0,.4),P(s*2.08,0,60),P(s*2.0,0,60)],'#fff9');
+ for(const s of[-.95,.95])for(let i=0;i<26;i++){let z=((i*2.4+D)%62.4+62.4)%62.4+.42;quad([P(s-.05,0,z),P(s+.05,0,z),P(s+.05,0,z+1.1),P(s-.05,0,z+1.1)],`rgba(255,235,225,${.75*cl(1-z/40)})`)}
+ const A=[];for(let i=0;i<10;i++)A.push([((i*5+D)%50+50)%50+.35,i]);A.sort((a,b)=>b[0]-a[0]);
+ for(const [z,i] of A){const c=i%2?'255,60,58':'255,244,236',al=cl(1.15-z/42)*cl((z-.35)/.25);X.lineJoin='round';
+  for(const [w,o] of[[.30,.13],[.14,.3],[.05,1]]){X.strokeStyle=`rgba(${c},${al*o})`;X.lineWidth=Math.max(1,w*K/z);X.beginPath();[[-2.7,0],[-2.7,4.2],[2.7,4.2],[2.7,0]].forEach((q,j)=>j?X.lineTo(...P(q[0],q[1],z)):X.moveTo(...P(q[0],q[1],z)));X.stroke()}
+  // light pool on the asphalt
+  const [cx,cy]=P(0,0,z),r=2.6*K/z;X.save();X.translate(cx,cy);X.scale(1,.13);const h=X.createRadialGradient(0,0,0,0,0,r);h.addColorStop(0,`rgba(${c},${.30*al})`);h.addColorStop(1,`rgba(${c},0)`);X.fillStyle=h;X.fillRect(-r,-r,2*r,2*r);X.restore()}
+ g=X.createLinearGradient(0,0,0,900);g.addColorStop(0,'#0b0c10d0');g.addColorStop(.75,'#0b0c1088');g.addColorStop(1,'#0b0c1000');X.fillStyle=g;X.fillRect(0,0,1080,900);
+}
+function lamps(t,k,sc,ox,on){ // headlights / tail lights
+ const w=CW[k],pt={516:[[.125,.44],[.875,.44]],519:[[.31,.44]],514:[[.6,.42]],518:[[.09,.27],[.91,.27]]}[k],red=k===518,img=$('q'+k).children[1],hh=img.naturalHeight*w/img.naturalWidth;
+ X.save();X.globalCompositeOperation='screen';X.restore();
+ return pt.map(([a,b])=>`radial-gradient(ellipse ${red?230:300}px ${red?70:80}px at ${a*100}% ${b*100}%,rgba(${red?'255,40,40':'255,248,225'},${on}),#0000 70%)`).join(',')}
+function seek(t){
+ let i=0;S.forEach((s,j)=>{if(t>=s[0])i=j});const [s0,c,k,vx,dir]=S[i],u=t-s0;
+ for(const s of S)$(s[1]).style.display=s[1]===c?'block':'none';$('PT').style.display=c[0]==='P'?'block':'none';
+ for(const q of[516,519,514,518])$('q'+q).style.display=q===k?'block':'none';
+ // light-panel wipe hides each cut
+ let bx=9999;for(const s of S.slice(1)){const a=s[0]-.14;if(t>=a&&t<a+.3)bx=mix(1300,-2150,p(t,a,.3))}$('sw').style.display=bx>5000?'none':'block';$('sb').style.transform=`translateX(${bx}px) skewX(-9deg)`;
+ $('lg').style.display=c==='F'?'none':'block';
+ if(k){let v=vx+Math.sin(t*.9)*22,ox=0;
+  if(c==='D'){const l=t>=16?mix(0,1,io(p(t,16,.7))):t>=13?mix(-1,0,io(p(t,13,.7))):mix(0,-1,io(p(t,10.2,.7)));ox=l*62;v-=l*150}
+  if(c==='T')ox=62*(1-io(p(t,19,.6)));
+  road(t,v,dir);const e=$('q'+k),en=1-ex(p(t,s0,.8)),sc=(c==='T'?.80:1)*(1+.035*u/4*(c==='D'||c==='E'?.4:1));
+  const ex0=k===519?en*500:k===514?-en*500:0,ey=(k===516||k===518)&&c!=='T'?en*(t<3?120:260):0,b=Math.sin(t*23)*1.6+Math.sin(t*9.1)*2.2;
+  e.style.bottom=1920-CB[k]-(c==='T'?90:0)+'px';e.style.transform=`translate(${ox+ex0}px,${ey+b}px) scale(${sc}) rotate(${Math.sin(t*1.7)*.25+(c==='D'?Math.sin(ox/62*3.14)*.0:0)}deg)`;
+  // arch reflections slide over the bodywork in step with the arches
+  const ph=((t*11*dir/5)%1+1)%1,y=dir>0?mix(-25,125,ph):mix(125,-25,ph),red=Math.floor(t*11/5)%2;
+  const on=c==='A'?(t<1.3?.35:.35+.65*Math.exp(-(t-1.3)*3)):.4;
+  $('g'+k).style.background=`${lamps(t,k,sc,ox,on)},linear-gradient(172deg,#0000 ${y-16}%,${red?'#ff403c66':'#fff3ea55'} ${y}%,#0000 ${y+12}%),linear-gradient(#ff5a3a12,#ff3a2a30)`}
+ if(c==='A'){slam($('a1'),t,-.2,.3);$('ap').style.transform=`rotateX(${-28*(1-el(p(t,-.12,.9)))}deg)`;up($('a2'),t,1.25)}
+ if(c==='B'){slam($('b1'),t,4.0,.9);if(t<4){up($('b1'),t,3.1)}swing($('bp'),t,4.5)}
+ if(c[0]==='P'){swing($('pp'),t,5.14);up($('pc'),t,5.98);const m=$(c).children[0];m.style.transform=`translateX(${c==='P1'?-30+u*50:25-u*70}px)`}
+ if(c==='C'){up($('c1'),t,6.55);swing($('cp'),t,6.75);[7.38,7.9,8.68].forEach((a,j)=>{const e=$('g'+j);e.style.display='inline-block';slam(e,t,a,.9)});slam($('c2'),t,9.4,.6)}
+ if(c==='D'){let j=t>=16?2:t>=13?1:0;$('d1').textContent=`ดาวน์ ${j+1}00,000`;slam($('d1'),t,DN[j]+.05,.35);up($('d0'),t,10.1);
+  const a=t<10.7?null:t>=MN[j]?flip($('dp'),t,MN[j]):j?flip($('dp'),t,DN[j]):null;let tx='?';
+  if(t>=MN[j])tx=a?M[j]:'?';else if(j)tx=a?'?':M[j-1];if(a===null)swing($('dp'),t,10.12);else $('dp').style.opacity=1;$('dn').textContent=tx}
+ if(c==='T'){slam($('t1'),t,19.05,.6);up($('t2'),t,19.92);[0,1,2].forEach(j=>swing($('r'+j),t,19.15+j*.16))}
+ if(c==='E'){const big=t<22.2;$('e0').style.display=big?'block':'none';$('e1').style.display=big?'none':'block';if(big)slam($('e0'),t,21.5,.7);up($('e1'),t,22.2);
+  let j=-1;L.forEach((l,q)=>{if(t>=l[1])j=q});$('ep').style.visibility=big?'hidden':'visible';$('ed').style.opacity=p(t,22.2,.2);
+  if(!big){const a=j<0?22.35:L[j][1];const l=L[Math.max(0,j)][0];if(j<=0)swing($('ep'),t,22.2);else{$('ep').style.opacity=1;flip($('ep'),t,a-.1)}
+   const w=j>0&&t<a+.07?L[j-1][0]:l;$('en').innerHTML=`<span>${w}</span>`;$('en').style.fontSize=w.includes('<br>')?'90px':'122px'}
+  L.forEach((l,q)=>{const e=$('k'+q),z=t>=l[1]+.1;e.style.background=z?'#5BB947':'#0005';e.style.borderColor=z?'#5BB947':'#fff6';e.firstChild.style.opacity=z?1:0;e.style.transform=`scale(${z?1+.35*(1-ex(p(t,l[1]+.1,.35))):1})`})}
+ if(c==='F'){slam($('fp'),t,29.65,.5);if(t>30.9)$('fp').style.transform=`rotateX(${Math.sin((t-30.9)*6.283)*7}deg) scale(${1+.02*Math.sin((t-30.9)*6.283)})`;up($('f0'),t,30.55);up($('f2'),t,31)}
+}
+window.seek=seek;seek(0)
+</script>
