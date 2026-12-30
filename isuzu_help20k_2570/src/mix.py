@@ -1,7 +1,7 @@
 # voice + synth 120 BPM beat + SFX -> $WORK/w/mix.wav ; the drop lands on "20,000" at 9.86 s
 import numpy as np,subprocess,os,wave
 from scipy.signal import butter,sosfilt
-W=os.environ['WORK']+'/w/';R=48000;N=20*R;rng=np.random.default_rng(7)
+W=os.environ['WORK']+'/w/';SOFT=os.environ.get('V')=='2';R=48000;N=20*R;rng=np.random.default_rng(7)
 vo=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','vo.mp3','-af','highpass=80,loudnorm=I=-15:TP=-2','-f','s16le','-ac','1','-ar',str(R),'-'],capture_output=True,check=True).stdout,np.int16)/32768
 v=np.zeros(N);v[:min(N,len(vo))]=vo[:N]
 m=np.zeros(N);fx=np.zeros(N)
@@ -39,12 +39,13 @@ def boom():
     t=T(.8);return np.sin(2*np.pi*(38*t+5*(1-np.exp(-18*t))))*np.exp(-t*5)+.25*filt(rng.normal(size=len(t)),1500,'low')*np.exp(-t*11)
 def pop():
     t=T(.09);return np.sin(2*np.pi*(500*t+2600*t*t))*np.exp(-t*30)
-for c in(3.1,4.35,6.05,8.55,10.85,13,15.9):add(fx,c-.14,whoosh(),.4)
-for c,g in((1,.6),(3.64,.55),(4.56,.6),(9.86,1),(13.06,.55),(14.88,.7),(15.92,.6)):add(fx,c,boom(),g)
+for c in(3.1,4.35,6.05,8.55,10.85,13,15.9):add(fx,c-.14,whoosh(),.16 if SOFT else .4)
+for c,g in((1,.6),(3.64,.55),(4.56,.6),(9.86,1),(13.06,.55),(14.88,.7),(15.92,.6)):add(fx,c,boom(),g*(.3 if SOFT else 1))
 for c in(1.42,5.1,6.95,7.2,10.3,12.05,14.26,16.85):add(fx,c,pop(),.3)
 for c in np.arange(8.95,9.8,.055):add(fx,c,pop()[:1500],.13)
 t=T(.95);add(fx,8.9,filt(rng.normal(size=len(t)),1800,'high')*(t/.95)**2,.16)
 env=np.convolve(np.abs(v),np.ones(4800)/4800,'same');duck=1-.62*np.clip(env/.05,0,1)
+if SOFT:m=filt(m,5200,'low')*.85
 x=1.05*v+.5*m*duck+.42*fx*(.55+.45*duck)
 x[-int(.6*R):]*=np.linspace(1,0,int(.6*R));x=np.tanh(x*.9)
-w=wave.open(W+'mix.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x/abs(x).max()*.9*32767).astype(np.int16).tobytes())
+w=wave.open(W+('mix2.wav' if SOFT else 'mix.wav'),'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x/abs(x).max()*.9*32767).astype(np.int16).tobytes())
