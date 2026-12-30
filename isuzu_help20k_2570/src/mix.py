@@ -1,7 +1,7 @@
 # voice + synth 120 BPM beat + SFX -> $WORK/w/mix.wav ; the drop lands on "20,000" at 9.86 s
 import numpy as np,subprocess,os,wave
 from scipy.signal import butter,sosfilt
-W=os.environ['WORK']+'/w/';SOFT=os.environ.get('V')=='2';R=48000;N=20*R;rng=np.random.default_rng(7)
+W=os.environ['WORK']+'/w/';V3=os.environ.get('V')=='3';SOFT=os.environ.get('V') in('2','3');R=48000;N=20*R;rng=np.random.default_rng(7)
 vo=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','vo.mp3','-af','highpass=80,loudnorm=I=-15:TP=-2','-f','s16le','-ac','1','-ar',str(R),'-'],capture_output=True,check=True).stdout,np.int16)/32768
 v=np.zeros(N);v[:min(N,len(vo))]=vo[:N]
 m=np.zeros(N);fx=np.zeros(N)
@@ -41,11 +41,31 @@ def pop():
     t=T(.09);return np.sin(2*np.pi*(500*t+2600*t*t))*np.exp(-t*30)
 for c in(3.1,4.35,6.05,8.55,10.85,13,15.9):add(fx,c-.14,whoosh(),.16 if SOFT else .4)
 for c,g in((1,.6),(3.64,.55),(4.56,.6),(9.86,1),(13.06,.55),(14.88,.7),(15.92,.6)):add(fx,c,boom(),g*(.3 if SOFT else 1))
-for c in(1.42,5.1,6.95,7.2,10.3,12.05,14.26,16.85):add(fx,c,pop(),.3)
-for c in np.arange(8.95,9.8,.055):add(fx,c,pop()[:1500],.13)
+for c in(() if V3 else (1.42,5.1,6.95,7.2,10.3,12.05,14.26,16.85)):add(fx,c,pop(),.3)
+for c in ([] if V3 else np.arange(8.95,9.8,.055)):add(fx,c,pop()[:1500],.13)
 t=T(.95);add(fx,8.9,filt(rng.normal(size=len(t)),1800,'high')*(t/.95)**2,.16)
+if V3: # one sound per motion, same times as ov3.html
+    def tick(f=1900,k=90):
+        t=T(.05);return np.sin(2*np.pi*f*t)*np.exp(-t*k)
+    def slide(a,b,d):
+        t=T(d);return np.sin(2*np.pi*(a*t+(b-a)*t*t/2/d))*np.sin(np.pi*t/d)
+    for n in range(1,7):add(fx,.2+.8*(1-(1-n/7)**.5),tick(),.3)              # odometer
+    for i in range(4):add(fx,1.42+i*.1,tick(620*1.19**i,28),.3)               # climb
+    add(fx,3.72,tick(300,30),.4);add(fx,4.18,slide(620,170,.28),.2)           # hangs, falls
+    add(fx,4.5,slide(220,660,.3),.22)                                        # lifted
+    for i in range(7):add(fx,5.08+i*.055,tick(520+70*i,30),.2)                # stand up
+    for c in(7.1,7.84):add(fx,c,whoosh(.22),.45)                              # flip
+    add(fx,9.24,whoosh(.2),.5)                                                # instant
+    for c in np.arange(8.95,9.42,.05):add(fx,c,tick(1500),.14)
+    for i,c in enumerate((9.42,9.54,9.65,9.76)):add(fx,c,tick(700+120*i,35),.45) # lock
+    for f in(1318,1661,1976):add(fx,9.86,tick(f,7),.16)
+    for c in(12.12,12.34):add(fx,c,tick(420,30),.35)                          # nod
+    for i,f in enumerate((1318,1976)):add(fx,12.5+i*.08,tick(f,14),.2)        # check
+    add(fx,14.7,whoosh(.36),.5)                                               # handed over
+    for i in range(9):add(fx,16+i*.085,tick(2300,140),.3)                     # typing
+    for h in(17.4,18.4,19.4):add(fx,h,tick(1568,18),.13);add(fx,h+.09,tick(2093,16),.13)
 env=np.convolve(np.abs(v),np.ones(4800)/4800,'same');duck=1-.62*np.clip(env/.05,0,1)
 if SOFT:m=filt(m,5200,'low')*.85
 x=1.05*v+.5*m*duck+.42*fx*(.55+.45*duck)
 x[-int(.6*R):]*=np.linspace(1,0,int(.6*R));x=np.tanh(x*.9)
-w=wave.open(W+('mix2.wav' if SOFT else 'mix.wav'),'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x/abs(x).max()*.9*32767).astype(np.int16).tobytes())
+w=wave.open(W+(f"mix{os.environ['V']}.wav" if SOFT else 'mix.wav'),'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((x/abs(x).max()*.9*32767).astype(np.int16).tobytes())
