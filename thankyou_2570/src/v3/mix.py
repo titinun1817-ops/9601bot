@@ -10,7 +10,7 @@ def uke(m,d=.8):
 def T(d):return np.arange(int(d*S))/S
 def bell(m):t=T(.9);h=440*2**((m-69)/12);return sum(a*np.sin(2*np.pi*h*r*t)*np.exp(-t*k) for r,a,k in[(1,1,5),(2,.35,7),(3.98,.2,14)])
 def nz(d,lo,hi):return sg.sosfilt(sg.butter(2,[lo,hi],'band',fs=S,output='sos'),rng.standard_normal(int(d*S)))
-b=DUR/BEATS                            # 80 beats = 20 bars, ~121 bpm, original happy tune
+b=DUR/BEATS                            # 84 beats = 21 bars, ~122 bpm, original happy tune
 def xyl(m,d=.5):t=T(d);h=440*2**((m-69)/12);return (np.sin(2*np.pi*h*t)*np.exp(-t*9)+.45*np.sin(2*np.pi*h*3.93*t)*np.exp(-t*26)+.12*np.sin(2*np.pi*h*9.2*t)*np.exp(-t*60))
 def whi(m,d):
     t=T(d);h=440*2**((m-69)/12);ph=2*np.pi*np.cumsum(h*(1-.05*np.exp(-t*30)+.006*np.sin(2*np.pi*5.6*t)*np.clip(t*4,0,1)))/S
@@ -19,7 +19,7 @@ def pz(m):t=T(.35);h=440*2**((m-69)/12);return sum(np.sin(2*np.pi*h*k*t)/k**1.3*
 def clap():y=nz(.16,900,5200)*np.exp(-T(.16)*32);y[int(.011*S):]+=.7*y[:-int(.011*S)];return y
 kick=np.sin(2*np.pi*(52*T(.22)+3*(1-np.exp(-T(.22)*32))))*np.exp(-T(.22)*16)
 CH=dict(C=[60,64,67,72],G=[59,62,67,71],a=[60,64,69,72],F=[60,65,69,72])
-A='CGaFCGFC';PR=A+'FGCaFGCG'+'CGFC'
+A='CGaFCGFC';PR=A+'FGCaFGCG'+'CGaFC'
 sw=lambda u:u+(.1 if u%1==.5 else 0)     # light swing on the off-beats
 R=None
 TA=[[79,R,76,79,84,R,79,R],[83,R,79,74,79,R,R,R],[81,R,76,81,84,R,83,81],[81,79,77,R,81,R,R,R],[79,R,76,79,84,R,88,R],[86,R,83,79,83,R,R,R],[84,81,77,81,84,R,83,R],[84,R,R,79,84,R,R,R]]
@@ -35,7 +35,7 @@ for i,c in enumerate(PR):
         for u in(1,3):add(mus,(i*4+u)*b,clap(),.17)
     for u in np.arange(0,4,.5):add(mus,(i*4+sw(u))*b,nz(.05,6000,14000)*np.exp(-T(.05)*70),.05 if u%1 else .03)
     if i<8 or i>=16:
-        for k,n in enumerate(TA[i%8 if i<8 else (i-16)+4]):
+        for k,n in enumerate(TA[i%8 if i<8 else i-16]):
             if n:add(mus,(i*4+sw(k/2))*b,xyl(n),.34);add(mus,(i*4+sw(k/2))*b,xyl(n+12),.08)
     else:
         q=0
