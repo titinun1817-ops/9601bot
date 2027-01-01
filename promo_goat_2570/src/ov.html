@@ -16,12 +16,12 @@
 .slot{position:absolute;top:640px;width:92px;height:92px;border-radius:50%;border:8px solid #fff;background:var(--ac);color:var(--ink);font:700 46px/74px M;text-align:center}
 .slot svg{position:absolute;inset:-8px;width:92px;height:92px}
 .btn{font:700 122px/1.36 M}.pal{z-index:3}.pal svg{display:block;width:300px;height:228px;overflow:visible}
-canvas{position:absolute;left:0;top:0}#grad{position:absolute;left:0;top:0;width:1080px;height:980px;background:linear-gradient(rgba(60,40,50,.26),rgba(60,40,50,.16) 55%,transparent)}
+canvas{position:absolute;left:0;top:0}
 #logo{position:absolute;right:36px;top:38px;width:250px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
 .hero svg{display:block;width:252px;height:341px;overflow:visible}.yr{font:700 168px/1.2 M;color:#FFD54A;-webkit-text-stroke:30px #C9242C;paint-order:stroke fill;filter:drop-shadow(0 10px 0 rgba(74,44,42,.35))}
 #bdg{position:absolute;left:36px;top:46px;height:80px;border-radius:40px;background:#EF3E46;border:7px solid #FFE08A;color:#fff;font:700 38px/62px M;padding:0 28px 0 92px;box-shadow:0 8px 0 rgba(74,44,42,.25);white-space:nowrap}#bdg svg{position:absolute;left:12px;top:0;width:76px;height:62px;overflow:visible}
 #run{position:absolute;left:0;top:0;width:300px;visibility:hidden;z-index:9}#run svg{width:300px;height:405px;overflow:visible}
-</style><div id=grad></div><canvas id=c width=1080 height=1920></canvas><div id=r></div><div id=bdg></div><div id=run></div><img id=logo src=logo1.png>
+</style><canvas id=c width=1080 height=1920></canvas><div id=r></div><div id=bdg></div><div id=run></div><img id=logo src=logo1.png>
 <script>var module</script><script src=goat.cjs></script><script src=spec.cjs></script><script src=times.cjs></script><script>
 const key=location.hash.slice(1),C=SPEC[key],M=T[key],R=document.getElementById('r'),x=c.getContext('2d');
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),p=(t,a,d)=>cl((t-a)/d),out=v=>1-(1-v)**4,back=v=>v<=0?0:1+2.7*(v-1)**3+1.7*(v-1)**2,
