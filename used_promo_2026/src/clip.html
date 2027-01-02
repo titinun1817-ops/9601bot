@@ -1,0 +1,54 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:K;src:url(Kanit-Black.ttf);font-weight:900}@font-face{font-family:K;src:url(Kanit-ExtraBold.ttf);font-weight:800}@font-face{font-family:K;src:url(Kanit-Bold.ttf);font-weight:700}@font-face{font-family:K;src:url(Kanit-SemiBold.ttf);font-weight:600}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#17181C;font-family:K;font-variant-numeric:tabular-nums;color:#17181C}
+#v{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}#ui{position:absolute;inset:0}
+.r{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.r>span{display:inline-block}
+.lead{background:#17181C;color:#fff;font-weight:800;font-size:66px;line-height:1.5;padding:0 38px;border-radius:22px}
+.sub{background:#fff;color:#17181C;font-weight:800;font-size:68px;line-height:1.5;padding:0 38px;border-radius:22px}
+.key{position:relative;color:#fff;font-weight:900;padding:0 46px 6px;line-height:1.42;overflow:hidden;border-radius:30px}
+.key i{position:absolute;inset:0;background:#E3202A;border-radius:30px;transform-origin:left}
+.key b{position:relative;display:inline-block;font-weight:900}
+.card{position:absolute;left:60px;width:960px;border-radius:40px;background-color:#F3F4F6;background-image:linear-gradient(#17181c12 2px,transparent 2px),linear-gradient(90deg,#17181c12 2px,transparent 2px);background-size:90px 90px;overflow:hidden}
+.ink{background-color:#17181C;background-image:linear-gradient(#ffffff12 2px,transparent 2px),linear-gradient(90deg,#ffffff12 2px,transparent 2px);color:#fff}
+.chip{display:inline-block;background:#fff;color:#17181C;border-radius:60px;font-weight:800;font-size:56px;line-height:1.5;padding:0 36px;margin:0 9px}
+.ck{display:inline-block;width:64px;height:64px;border-radius:50%;background:#5BB947;flex:none}
+.pill{position:absolute;height:112px;background:#fff;border-radius:26px;display:flex;align-items:center;gap:20px;padding:0 26px;font-weight:800;font-size:52px;white-space:nowrap}
+#logo{position:absolute;right:40px;top:64px;width:330px}
+</style><svg width=0 height=0 style="position:absolute"><filter id=mb x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id=gb stdDeviation="0 0" edgeMode="duplicate"/></filter></svg>
+<img id=v><div id=ui></div><img id=logo src=logo05.png><script src=cars.js></script><script>
+const CAR=new URLSearchParams(location.search).get('car'),C=CARS[CAR],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),pr=(t,s,d)=>cl((t-s)/d),
+eo=x=>1-Math.pow(1-x,3),ex=x=>x>=1?1:1-Math.pow(2,-10*x),bk=x=>{const c=1.7;return x<=0?0:x>=1?1:1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},fmt=n=>Math.round(n).toLocaleString('en-US');
+const SH=C.shots.map((s,i)=>({i,a:i?T(s[0]):0,b:i+1<C.shots.length?T(C.shots[i+1][0]):C.end})),V=document.getElementById('v'),U=document.getElementById('ui');
+let FR='',N={};window.init=async(f,n)=>{FR=f;N=n;for(const w of [600,700,800,900])await document.fonts.load(w+' 40px K','ก1')};
+const lead=(t,at,y,x,cls='lead')=>{if(!x||t<at)return'';const k=eo(pr(t,at,.2));return `<div class=r style="top:${y}px;opacity:${k};transform:translateY(${(1-k)*40}px)"><span class=${cls}>${x}</span></div>`};
+const FS=s=>{const n=[...s].filter(c=>!/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/.test(c)).length;return Math.min(200,Math.floor(1500/n))};
+const key=(t,at,y,x,fs)=>{if(t<at)return'';const num=typeof x=='object',s=num?fmt(x.n*ex(pr(t,at,.7))):x,w=eo(pr(t,at,.18)),u=eo(pr(t,at+.05,.22)),d=t-at-(num?.6:.2),pop=d>0&&d<.3?1+.07*Math.sin(d/.3*Math.PI):1;fs=fs||(num?210:FS(x));
+ return `<div class=r style="top:${y}px;transform:scale(${pop})"><span class=key style="font-size:${fs}px${num?`;min-width:${fmt(x.n).length*fs*.62+90}px`:''}"><i style="transform:scaleX(${w})"></i><b style="transform:translateY(${(1-u)*110}%)">${s}</b></span></div>`};
+function trio(t,[a,b,l,la,k,ka,s,sa]){const f=typeof k=='object'?210:FS(k),y=222;return lead(t,T(la),y,l)+key(t,T(ka),y+116,k,f)+lead(t,T(sa),y+116+f*1.42+24,s,'sub')}
+const ck=(k)=>`<span class=ck style="transform:scale(${bk(k)})"><svg viewBox="0 0 40 40" width=64 height=64><path d="M10 21l7 7 13-15" fill=none stroke=#fff stroke-width=5.5 stroke-linecap=round stroke-linejoin=round stroke-dasharray=36 stroke-dashoffset=${36*(1-eo(cl(k*1.4-.4)))} /></svg></span>`;
+function ui(t){let h='';const on=(a,b)=>t>=T(a)-(a?0:1)&&t<T(b);
+ for(const c of [...C.hook,...C.caps,...(C.extra||[])])if(on(c[0],c[1]))h+=trio(t,c);
+ {const [a,b,p,at]=C.price;if(on(a,b)){const k=eo(pr(t,T(a),.25)),n=ex(pr(t,T(at)-.25,.9)),d=t-T(at)-.55,pop=d>0&&d<.35?1+.08*Math.sin(d/.35*Math.PI):1;
+  h+=`<div class=card style="top:222px;height:440px;transform:translateY(${(1-k)*-120}px);opacity:${k}"><div class=r style="top:26px;font-weight:800;font-size:72px">ราคา</div><div class=r style="top:112px;font-weight:900;font-size:208px;line-height:1.3;color:#E3202A;transform:scale(${pop})">${fmt(p*n)}</div><div class=r style="top:352px;font-weight:800;font-size:52px;line-height:1.3">บาท</div></div>`}}
+ {const [a,b,d,da,ia,ins,ina,chip,ca]=C.down;if(on(a,b)){const k=eo(pr(t,T(a),.22)),n=ex(pr(t,T(ina),.7)),dd=t-T(ina)-.45,pop=dd>0&&dd<.35?1+.1*Math.sin(dd/.35*Math.PI):1,sh=dd>0&&dd<.3?Math.sin(t*95)*9*(1-dd/.3):0,f=eo(pr(t,T(ia),.2));
+  h+=`<div class="card ink" style="top:222px;height:${chip?640:560}px;transform:translate(${sh}px,${(1-k)*-120}px);opacity:${k}"><div class=r style="top:24px;font-weight:800;font-size:84px;line-height:1.4">ดาวน์ <span style="font-weight:900;font-size:112px;display:inline">${d}</span></div><div class=r style="top:186px;font-weight:700;font-size:62px;line-height:1.4;opacity:${f}">ผ่อนเดือนละ</div>`+
+  (t>=T(ina)?`<div class=r style="top:276px;transform:scale(${pop})"><span style="background:#E3202A;border-radius:30px;font-weight:900;font-size:190px;line-height:1.16;padding:0 50px;min-width:640px">${fmt(ins*n)}</span></div>`:'')+
+  (chip&&t>=T(ca)?`<div class=r style="top:524px;transform:scale(${bk(pr(t,T(ca),.25))})"><span class=chip>${chip}</span></div>`:'')+`</div>`+`<div class=r style="top:${chip?878:798}px;opacity:${f}"><span style="background:#17181Ccc;color:#fff;font-weight:600;font-size:36px;line-height:1.6;padding:0 24px;border-radius:14px">*เงื่อนไขเป็นไปตามที่บริษัทกำหนด</span></div>`}}
+ {const [a,b,L,at]=C.free;if(on(a,b)){h+=key(t,T(a),215,'ฟรี!',150);const five=L.length==5,W=[[60,470],[550,470],[60,470],[550,470],[60,960]],P=five?W:[[60,470],[550,470],[60,960],[60,960]],Y=five?[450,450,578,578,706]:[450,450,578,706];
+  L.forEach((x,i)=>{const s=T(at[i]);if(t<s)return;const k=bk(pr(t,s,.28));h+=`<div class=pill style="left:${P[i][0]}px;top:${Y[i]}px;width:${P[i][1]}px;transform:scale(${k});${P[i][1]>500?'justify-content:center;':''}">${ck(pr(t,s+.05,.35))}${x}</div>`})}}
+ {const [a,b,r,c1,c2,c3,y1,km]=C.war;if(on(a,b)){const k=eo(pr(t,T(a),.22));h+=`<div class=card style="top:222px;height:590px;opacity:${k};transform:translateY(${(1-k)*-100}px)"><div class=r style="top:20px;font-weight:800;font-size:74px;line-height:1.4">รับประกัน</div><div class=r style="top:136px">`+['เครื่องยนต์','เกียร์','เฟืองท้าย'].map((x,i)=>`<span class=chip style="background:#17181C;color:#fff;font-size:50px;transform:scale(${bk(pr(t,T([c1,c2,c3][i]),.25))})">${x}</span>`).join('')+`</div>`+
+  (t>=T(y1)?`<div class=r style="top:216px;font-weight:900;font-size:210px;line-height:1.2;transform:scale(${bk(pr(t,T(y1),.28))})">1 <span style="color:#E3202A">ปี</span></div>`:'')+(t>=T(km)-.3?`<div class=r style="top:458px;font-weight:800;font-size:76px;line-height:1.4;opacity:${pr(t,T(km)-.3,.15)}">หรือ ${fmt(25000*ex(pr(t,T(km),.6)))} กม.</div>`:'')+`</div>`}}
+ if(t>=T(C.cta)){const s=T(C.cta),k=eo(pr(t,s,.25)),q=bk(pr(t,s+.38,.28)),pu=t>s+.9?1+.035*Math.max(0,Math.sin((t-s-.9)*Math.PI*2)):1,[a,b,c]=C.recap,m=eo(pr(t,s+.8,.25));
+  h+=`<div class="card ink" style="top:222px;height:700px;opacity:${k};transform:translateY(${(1-k)*-120}px)"><img src=logo05.png style="position:absolute;left:130px;top:44px;width:700px;transform:scale(${1.15-.15*eo(pr(t,s,.4))})"><div class=r style="top:234px;font-weight:800;font-size:84px;line-height:1.4">สนใจ</div><div class=r style="top:352px;transform:scale(${q*pu})"><span style="background:#E3202A;border-radius:70px;font-weight:900;font-size:176px;line-height:1.36;padding:0 80px 6px">ทักแชท</span></div><div class=r style="top:614px;font-weight:600;font-size:42px;color:#B9BDC6">บริษัทในเครือ อีซูซุ สงวนไทย</div></div>`+
+  `<div class=card style="top:1180px;height:262px;opacity:${m};transform:translateY(${(1-m)*60}px)"><div class=r style="top:14px;font-weight:700;font-size:46px;line-height:1.4">${a}</div><div class=r style="top:72px;font-weight:900;font-size:98px;line-height:1.2;color:#E3202A">${b} <span style="font-size:46px;font-weight:800;color:#17181C">บาท</span></div><div class=r style="top:192px;font-weight:700;font-size:42px;line-height:1.4">${c}</div></div>`}
+ return h}
+window.seek=async t=>{const s=SH.find(s=>t<s.b)||SH[SH.length-1],i=s.i,n=Math.max(1,Math.min(N['s'+i],1+Math.floor((t-s.a)*30+1e-3)));
+ V.src=`${FR}s${i}/${String(n).padStart(4,'0')}.jpg`;const H=.13,q=t-s.a,r=s.b-t,dir=i%2?1:-1;let x=0,y=0,sc=1+.03*cl(q/(s.b-s.a)),bx=0,by=0;
+ const ins=i&&q<H?1-eo(q/H):0,out=i<SH.length-1&&r<H?Math.pow(1-r/H,3):0,odir=(i+1)%2?1:-1;
+ if(C.tr=='z'){sc*=1+.35*out+.25*ins;bx=by=16*Math.max(ins,out)}else{const D=C.tr=='x'?1080:1920,o=ins?dir*ins*D*.45:-odir*out*D*.45,m=Math.max(ins,out);if(C.tr=='x'){x=o;bx=70*m}else{y=o;by=90*m}sc*=1+.9*m}
+ if(!i)sc*=1.14-.14*eo(pr(t,0,.4));
+ V.style.transform=`translate(${x}px,${y}px) scale(${sc})`;document.getElementById('gb').setAttribute('stdDeviation',`${bx.toFixed(1)} ${by.toFixed(1)}`);V.style.filter=bx+by>.5?'url(#mb)':'none';
+ U.innerHTML=ui(t);document.getElementById('logo').style.display=t>=T(C.cta)?'none':'';
+ try{await V.decode()}catch(e){console.log('bad '+V.src)}await Promise.all([...U.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})))};
+</script>

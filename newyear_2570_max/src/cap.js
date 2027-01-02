@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const V=JSON.parse(fs.readFileSync('ver.json')),b=await chromium.launch({args:['--allow-file-access-from-files']});
+const job=async k=>{const v=V[k],p=await b.newPage({viewport:{width:1080,height:960}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+process.cwd()+'/cap.html');await p.evaluate(()=>Promise.all([800,900].map(w=>document.fonts.load(w+' 40px K','กA'))));await p.evaluate(v=>init(v),v);fs.mkdirSync('cap/'+k,{recursive:true});
+await p.evaluate(()=>{draw(-9);document.getElementById('nm').style.display='flex'});await p.screenshot({path:`cap/${k}/nm.png`,omitBackground:true,clip:{x:0,y:0,width:900,height:150}});await p.evaluate(()=>document.getElementById('nm').style.display='none');
+for(let i=0;i<Math.round(v.D*30);i++){await p.evaluate(t=>draw(t),i/30);await p.screenshot({path:`cap/${k}/${String(i).padStart(4,'0')}.png`,omitBackground:true})}};
+for(const k of process.argv.slice(2))await job(k);await b.close()})()
