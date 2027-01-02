@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:K;font-weight:900;src:url(fonts/kanit-thai-900-normal.woff2);unicode-range:U+0E00-0E7F,U+25CC}
+@font-face{font-family:K;font-weight:900;src:url(fonts/kanit-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:K;font-weight:900}
+#sh{position:absolute;inset:0 0 auto;height:900px;background:linear-gradient(#0b0f1a55,#0b0f1a26 60%,#0b0f1a00)}
+#lg{position:absolute;right:56px;top:96px;width:280px;background:#FFFAF2;border-radius:30px;padding:13px 19px;box-shadow:0 8px 22px #0006;z-index:9}
+.s{position:absolute;inset:0;display:none}.p{position:absolute;inset:0;perspective:1500px;perspective-origin:540px 520px}
+.w{position:absolute;left:0;top:0;transform-style:preserve-3d;white-space:nowrap;line-height:1.36}
+.w>b{position:absolute;inset:0;padding:.35em .1em;font-weight:900;display:block}.w>b.f{position:relative}
+.gold .f{background:linear-gradient(#fff0a0 31%,#ffd22e 45%,#f3a100 54%,#ffc020 61%,#ffdf6a 71%);-webkit-background-clip:text;color:transparent}
+.iron .f{background:linear-gradient(#dfe3e8 31%,#a3a9b1 46%,#6d737c 53%,#9aa1aa 70%);-webkit-background-clip:text;color:transparent}
+.brz .f{background:linear-gradient(#cdb596 31%,#967652 46%,#6a4d30 53%,#9a7a56 70%);-webkit-background-clip:text;color:transparent}
+.wht .f{color:#fff}
+.w>b.g{-webkit-background-clip:text;color:transparent;background-image:linear-gradient(105deg,#fff0 42%,#fff 49%,#fff 51%,#fff0 58%);background-size:320% 100%;background-repeat:no-repeat}
+#btn{position:absolute;left:0;top:0;transform-style:preserve-3d;width:900px;height:220px}#btn>u{position:absolute;inset:0;border-radius:70px;display:block}
+#lc{position:absolute;left:215px;top:640px;width:650px;background:#FFFAF2;border-radius:54px;padding:28px 48px;box-shadow:0 20px 46px #0007}
+i{position:absolute;display:block;opacity:0;left:0;top:0}
+</style><div id=sh></div><div id=cf></div><img id=lg src=logo.png>
+<script>
+const T=[0,3.1,4.35,6.05,8.55,10.85,13,15.9,20],c=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),io=x=>{x=c(x);return x*x*(3-2*x)},out=x=>1-Math.pow(1-c(x),4);
+// a heavy plate: leaves fast, arrives slowly, overshoots once by ~5 %
+const land=(p,d=.5)=>{if(p<=0)return 0;p/=d;return 1-Math.exp(-5.2*p)*Math.cos(4.4*p)};
+const S=[],W=[];for(let i=0;i<8;i++){let e=document.createElement('div');e.className='s';document.body.append(e);S.push(e)}
+const EDGE={gold:['#fff3c4','#a30f19','#3d0307'],wht:['#c2141f','#8d0d16','#3d0307'],iron:['#f3f5f7','#4a4f57','#1c1f24'],brz:['#ead9bf','#4b3521','#20150b']};
+const mix=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-k)+parseInt(b.substr(i,2),16)*k).toString(16).padStart(2,'0')).join('');
+function w(s,x,y,size,cls,text,fn,sweeps=[]){const p=document.createElement('div');p.className='p';const e=document.createElement('div');e.className='w '+cls;e.style.fontSize=size+'px';p.append(e);S[s].append(p);
+ const [st,e1,e2]=EDGE[cls],D=Math.max(.13*size,14),n=Math.round(c(D/3.2,5,13));
+ const L=(css,k='')=>{let b=document.createElement('b');b.className=k;b.textContent=text;b.style.cssText=css;e.append(b)};
+ L(`color:#000;-webkit-text-stroke:${size*.1}px #000;opacity:.5;filter:blur(${size*.06+4}px);transform:translate3d(0,${size*.12+8}px,${-D-24}px)`);
+ for(let i=n;i>=1;i--){let q=mix(e1,e2,i/n);L(`color:${q};-webkit-text-stroke:${(size*.092+5).toFixed(1)}px ${q};transform:translateZ(${(-D*i/n).toFixed(1)}px)`)}
+ L(`color:${st};-webkit-text-stroke:${cls=='wht'?size*.092+5:size*.028+2}px ${st};transform:translateZ(0)`);
+ L('transform:translateZ(1px)','f');L('transform:translateZ(2px)','g');const o={s,e,x,y,fn,sweeps,g:e.lastChild,size};W.push(o);return o}
+const up=(a,h=.5)=>t=>({rx:-100*(1-land(t-a,h)),oy:'86%',on:t>a}),turn=(a,f=-100,h=.55)=>t=>({ry:f*(1-land(t-a,h)),on:t>a}),rise=(a)=>t=>({y:120*(1-land(t-a,.42)),z:-420*(1-land(t-a,.42)),on:t>a});
+/*1*/w(0,540,262,108,'wht','ใครใช้รถ',t=>({}));
+w(0,540,492,360,'gold','7 ปี',t=>{let p=c((t-.32)/.78);return{ry:360*(p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2),z:-90*Math.sin(p*Math.PI)+70*io((t-1.1)/2)}},[1.12]);
+w(0,540,752,134,'wht','ขึ้นไป',t=>{let q=land(t-1.42,.5);return t<1.42?{}:{y:-46*Math.sin(c((t-1.42)/.5)*Math.PI),rx:360*io((t-1.42)/.5)}});
+/*2*/w(1,540,340,130,'wht','รัฐบาล',rise(3.14));
+w(1,540,570,236,'iron','ไม่ช่วย',t=>{let q=land(t-3.46,.36),f=c((t-4.08)/.26);return{z:-500*(1-q),rx:82*f*f*f,oy:'88%',y:60*f*f,on:t>3.46}});
+/*3*/w(2,540,350,176,'wht','แต่อีซูซุ',up(4.38,.5));w(2,540,610,204,'gold','พร้อมช่วย',up(5.04,.5),[5.42]);
+/*4*/w(3,540,470,170,'brz','เทิร์นคันเก่า',t=>{let f=c((t-6.9)/.16);return{rx:t<6.9?-90*(1-land(t-6.04,.42)):90*f*f,on:t>6.04&&f<1}});
+w(3,540,360,160,'wht','ซื้ออีซูซุ',t=>({rx:-90*(1-land(t-7.06,.5)),on:t>7.06}));w(3,540,600,262,'gold','คันใหม่',t=>({rx:-90*(1-land(t-7.76,.5)),on:t>7.76}),[8.1]);
+/*5*/w(4,540,320,130,'wht','อีซูซุช่วยทันที',t=>({ry:-75*(1-land(t-8.58,.42)),x:-260*(1-land(t-8.58,.42)),on:t>8.58}));
+const N=[...'20,000'].map((q,i)=>w(4,540,550,258,'gold',q,t=>{let lk=[9.42,9.53,9.53,9.64,9.75,9.86][i],a=8.9,p=c((t-a)/(lk-a)),k=t-9.86,b=k>0?1-Math.exp(-k*5)*Math.cos(k*7):0;return{rx:(i==2?0:-(720+i*180)*(1-(1-Math.pow(1-p,2.1)))),z:-160+200*b,on:t>a,cy:1}},[9.9]));
+w(4,540,775,144,'wht','บาท',up(10.24,.4));
+/*6*/w(5,540,365,142,'wht','คันเก่ายี่ห้อไหน',rise(10.84));w(5,540,605,204,'gold','ก็เทิร์นได้',t=>({ry:-180*(1-land(t-11.94,.55)),on:t>11.94}),[12.4]);
+/*7*/w(6,205,352,122,'wht','รถ',rise(13));w(6,500,335,230,'gold','7 ปี',turn(13.1,-120),[13.5]);w(6,838,352,122,'wht','ขึ้นไป',rise(13.56));
+w(6,540,540,118,'wht','รับไปเลย',up(14.2,.4));w(6,540,712,158,'gold','20,000 บาท',t=>{let q=land(t-14.72,.46);return{z:-2600*(1-q),y:260*(1-c(q)),on:t>14.72}},[15.2]);
+/*8*/w(7,540,258,58,'wht','รถ 7 ปีขึ้นไป อีซูซุช่วย 20,000 บาท',rise(16.9));
+S[7].insertAdjacentHTML('beforeend','<div class=p><div id=btn>'+[...Array(12)].map((_,i)=>`<u style="background:${mix('#5a060d','#a30f19',i/11)};transform:translateZ(${-46+i*4}px)"></u>`).join('')+'<u style="background:linear-gradient(#ff5a52,#e0202b 55%,#c4141f);border:7px solid #ffe08a"></u></div></div><div id=lc><img src=logo.png style="width:100%;display:block"></div>');
+const CT=w(7,540,430,146,'wht','สนใจทักแชท',t=>({}),[16.5]);
+const $=i=>document.getElementById(i),rnd=n=>{let x=Math.sin(n*127.1+3)*43758.5;return x-Math.floor(x)},C=[...Array(60)].map((_,n)=>{let e=document.createElement('i'),z=10+rnd(n)*18;e.style.cssText=`width:${z}px;height:${z*1.5}px;border-radius:3px;background:linear-gradient(130deg,#fff3b0,#f5a800 60%,#b86f00)`;$('cf').append(e);return e});
+let ready=0;function measure(){let k=S[4].style.display;S[4].style.display='block';let ws=N.map(o=>o.e.offsetWidth-.2*o.size-(o===N[2]?6:0)),x=540-ws.reduce((a,b)=>a+b)/2;N.forEach((o,i)=>{o.x=x+ws[i]/2;x+=ws[i]});S[4].style.display=k;ready=1}
+window.render=t=>{if(!ready)measure();let k=T.findIndex((x,i)=>t>=x&&t<T[i+1]);if(k<0)k=7;
+ S.forEach((s,i)=>{s.style.display=i==k?'block':'none';let o=k<7?io((t-(T[k+1]-.12))/.12):0;s.style.opacity=1-o;s.style.transform=o?`scale(${1+.05*o})`:'none';s.style.transformOrigin='540px 520px'});
+ let u=(t-T[k])/(T[k+1]-T[k]),cam=-9+18*io(u),press=t>17.2?Math.pow(Math.max(0,Math.sin((t-17.2)*Math.PI*2)),6)*(((t-17.2)%2)<1?1:0):0;
+ W.forEach(o=>{if(o.s!=k)return;let m=o.fn(t),e=o.e;if(o===CT){let q=land(t-15.86,.5);m={rx:-95*(1-q),on:t>15.86,z:26-34*press}}
+  /* two-sided plates: the back carries the same word, so it is never mirrored */let nz=a=>a-180*Math.round(a/180),RX=nz(m.rx||0),RY=nz(m.ry||0);e.style.visibility=m.on===false?'hidden':'visible';e.style.transformOrigin=`50% ${m.oy||'56%'}`;e.style.transform=`translate(${o.x}px,${o.y}px) translate(-50%,-50%) translate3d(${m.x||0}px,${m.y||0}px,${m.z||0}px) rotateX(${RX+4}deg) rotateY(${RY+cam*(k==7?.45:1)}deg)`;
+  let sw=o.sweeps[0],q=sw?c((t-sw)/.55):0;o.g.style.visibility=q>0&&q<1&&m.on!==false?'visible':'hidden';o.g.style.backgroundPosition=`${100-100*io(q)}% 0`});
+ {let q=land(t-15.86,.5);$('btn').style.transform=`translate(90px,316px) translateZ(${-34*press}px) rotateX(${-95*(1-q)+4}deg) rotateY(${cam*.45}deg)`;$('btn').style.visibility=t>15.86&&k==7?'visible':'hidden'}
+ let l=out((t-16.86)/.5);$('lc').style.opacity=l;$('lc').style.transform=`translateY(${36*(1-l)}px)`;$('lg').style.opacity=1-c((t-15.8)/.1);
+ C.forEach((e,j)=>{let d=t-9.86-rnd(j+90)*.1;if(d<0||t>11.3){e.style.opacity=0;return}let x=540+(rnd(j+7)-.5)*1080*out(d/.8),y=560-(260+rnd(j+30)*300)*Math.sin(c(d/.45)*Math.PI/2)+330*d*d;e.style.opacity=c(d/.06)*c((11.2-t)/.45)*c((960-y)/90);e.style.transform=`translate(${x}px,${y}px) rotate(${j*40+d*90}deg) scaleX(${Math.cos(d*9+j)})`})};
+// frames that need motion blur (something is turning)
+window.EV=[[.32,1.1],[1.42,1.92],[3.1,3.75],[4.08,4.7],[5.04,5.35],[6.04,6.3],[6.9,7.4],[7.76,8.1],[8.55,8.85],[8.9,10.1],[10.24,10.5],[10.84,11.1],[11.94,12.35],[13,13.85],[14.2,14.45],[14.72,15.05],[15.86,16.2]];
+document.fonts.ready.then(()=>render(0))</script>

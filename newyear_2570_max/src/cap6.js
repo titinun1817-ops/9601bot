@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const v=JSON.parse(fs.readFileSync('ver.json')).v6,b=await chromium.launch({args:['--allow-file-access-from-files']}),n=Math.round(v.D*30);fs.mkdirSync('cap/v6',{recursive:true});
+const st=process.argv.slice(2).map(x=>Math.floor(x*30)),L=st.length?st:[...Array(n).keys()];
+await Promise.all([0,1,2,3].map(async k=>{const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+process.cwd()+'/cap6.html');await p.evaluate(()=>document.fonts.load('900 40px K'));await p.evaluate(v=>init(v),v);
+for(let j=k;j<L.length;j+=4){const i=L[j];await p.evaluate(t=>draw(t),i/30);await p.screenshot({path:`cap/v6/${String(i).padStart(4,'0')}.png`,omitBackground:true})}}));await b.close()})()

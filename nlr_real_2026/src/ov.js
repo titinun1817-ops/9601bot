@@ -1,0 +1,2 @@
+const{chromium}=require('playwright');(async()=>{const[a,b]=process.argv.slice(2).map(Number);const w=await chromium.launch(),p=await w.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/ov.html');await p.evaluate(async()=>{await document.fonts.load('900 50px K','กA');await document.fonts.load('700 50px K','กA')});
+for(let i=a;i<b;i++){await p.evaluate(t=>draw(t),i/30);await p.screenshot({path:`ov/${String(i).padStart(4,'0')}.png`,omitBackground:true})}await w.close()})()

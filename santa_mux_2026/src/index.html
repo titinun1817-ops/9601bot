@@ -1,0 +1,54 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:K;font-weight:900;src:url(fonts/Kanit-Black.ttf)}@font-face{font-family:K;font-weight:800;src:url(fonts/Kanit-ExtraBold.ttf)}@font-face{font-family:K;font-weight:700;src:url(fonts/Kanit-Bold.ttf)}@font-face{font-family:K;font-weight:600;src:url(fonts/Kanit-SemiBold.ttf)}
+*{box-sizing:border-box;margin:0}html,body{background:transparent}body{width:1080px;height:1920px;overflow:hidden;font-family:K;font-weight:900;position:relative}
+.c{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}.c>span,.i{display:inline-block}
+.o{paint-order:stroke fill;-webkit-text-stroke:18px #17181c}
+.y{color:#F4C70F}.w{color:#fff}.box{background:#E3202A;color:#fff;border-radius:26px;padding:0 40px;border:6px solid #fff}
+.tag{position:absolute;width:410px;height:118px;background:#fff;border-radius:24px;border:6px solid #17181c;display:flex;align-items:center;gap:18px;padding:0 24px;font-weight:800;font-size:52px;color:#17181c}
+svg{position:absolute;overflow:visible}</style><body><div id=r></div>
+<script src=santa.js></script><script src=env.js></script><script src=glass.js></script><script src=cab.js></script><script>
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),p=(t,s,d)=>cl((t-s)/d);
+const back=x=>x<=0?0:x>=1?1:1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2);
+const eo=x=>1-Math.pow(1-x,4);const el=x=>x<=0?0:x>=1?1:Math.pow(2,-9*x)*Math.sin((x*9-.75)*2.094)+1;
+const beat=t=>Math.exp(-((t%.5)/.5)*5);
+const slam=(t,s)=>{const q=p(t,s,.26);return `transform:scale(${2.3-1.3*eo(q)});opacity:${cl(q*4)}`};
+const pop=(t,s,x='')=>`transform:scale(${el(p(t,s,.7))}) ${x};opacity:${t<s?0:1}`;
+const pulse=(t,s,a=.1)=>1+a*(t<s?0:Math.exp(-(t-s)*7));
+const out=(t,e)=>{const q=p(t,e-.16,.16);return `transform:scale(${1-.25*q}) translateY(${-90*q}px);transform-origin:540px 480px;opacity:${1-q}`};
+let R=n=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const chk=(k)=>`<svg style="position:static;flex:none;transform:scale(${k})" width=66 height=66 viewBox="0 0 66 66"><circle cx=33 cy=33 r=33 fill="#5BB947"/><path d="M17 34l12 12 21-24" fill=none stroke=#fff stroke-width=9 stroke-linecap=round stroke-linejoin=round /></svg>`;
+function burst(t,s,x,y,n=46){const d=t-s;if(d<0||d>1.7)return'';let o='';for(let i=0;i<n;i++){const a=R(i)*6.28,v=500+R(i+99)*900,f=1-Math.exp(-d*2.6);const X=x+Math.cos(a)*v*f*.62,Y=y+Math.sin(a)*v*f*.5+520*d*d;const c=['#E3202A','#F4C70F','#fff','#5BB947'][i%4];o+=`<rect x="${X}" y="${Y}" width="${14+R(i+7)*16}" height="${10+R(i+5)*10}" rx=3 fill="${c}" opacity="${cl((1.7-d)*2)}" transform="rotate(${d*500*R(i+3)+i*40} ${X} ${Y})"/>`}return o}
+function ring(t,s,x,y){const q=p(t,s,.55);return q<=0||q>=1?'':`<circle cx=${x} cy=${y} r=${120+640*eo(q)} fill=none stroke=#F4C70F stroke-width=${26*(1-q)} opacity=${1-q} />`}
+function snow(t){let o='';for(let i=0;i<46;i++){const z=.4+R(i+20),y=((R(i)*2000+t*150*z)%2000)-40,x=R(i+50)*1080+Math.sin(t*1.3+i)*26;o+=`<circle cx=${x.toFixed(1)} cy=${y.toFixed(1)} r=${(4+7*z*R(i+80)).toFixed(1)} fill=#fff opacity=${(.45+.4*R(i+9)).toFixed(2)} />`}return o}
+function garland(t){let o='<path d="M-20 0Q160 120 360 40Q540 130 720 40Q920 120 1100 0" fill=none stroke=#145a2c stroke-width=16 />';const seg=[[-20,0,160,120,360,40],[360,40,540,130,720,40],[720,40,920,120,1100,0]];let k=0;for(const s of seg)for(let i=1;i<6;i++){const u=i/6,x=(1-u)**2*s[0]+2*u*(1-u)*s[2]+u*u*s[4],y=(1-u)**2*s[1]+2*u*(1-u)*s[3]+u*u*s[5];const on=(Math.floor(t*2)+k)%2;const c=['#ff3b45','#ffd21f','#4be07a'][k%3];o+=`${on?`<circle cx=${x} cy=${y+30} r=38 fill="${c}" opacity=.35 />`:''}<rect x=${x-8} y=${y-2} width=16 height=16 fill=#17181c /><ellipse cx=${x} cy=${y+32} rx=16 ry=21 fill="${c}" opacity=${on?1:.75} stroke=#17181c stroke-width=4 />`;k++}return o}
+function gift(x,y,s,op=0){return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-150 0h300v210h-300z" fill=#E3202A stroke=#3b1518 stroke-width=10 stroke-linejoin=round /><path d="M-32 0h64v210h-64z" fill=#F4C70F stroke=#3b1518 stroke-width=8 /><g transform="translate(${op*260} ${-op*420}) rotate(${op*70})"><path d="M-170 -64h340v70h-340z" fill=#f03a44 stroke=#3b1518 stroke-width=10 stroke-linejoin=round /><path d="M-36 -64h72v70h-72z" fill=#F4C70F stroke=#3b1518 stroke-width=8 /><path d="M0 -66C-40 -150 -150 -150 -120 -90C-100 -60 -40 -62 0 -66C40 -150 150 -150 120 -90C100 -60 40 -62 0 -66Z" fill=#F4C70F stroke=#3b1518 stroke-width=10 stroke-linejoin=round /></g></g>`}
+const CUT=[0,4.7,8.15,12.7,18.4,25];
+function draw(t){const m=ENV[Math.min(749,Math.round(t*30))]||0;let h='';const bl0=(t%2.7)>2.58?1:0;const sc=CUT.findIndex((c,i)=>t<CUT[i+1]);const laugh=t<1.25||t>22.5;
+h+=`<div style="position:absolute;inset:0 0 auto 0;height:${sc==3?1000:900}px;background:linear-gradient(#0b1020cc,#0b102088 55%,transparent)"></div>`;
+h+=`<svg width=1080 height=1920>${snow(t)}${garland(t)}</svg>`;
+if(sc<4)h+=`<img src=logo1.png style="position:absolute;right:36px;top:112px;width:290px">`;
+if(sc==0){const a=pulse(t,1.3,.09),b=pulse(t,3.3,.14);h+=`<div style="${out(t,4.7)};position:absolute;inset:0"><div class="c" style="top:262px;font-size:84px;line-height:1.35"><span class="w o" style="transform:scale(${a})">ปีนี้ลุงให้กวางพักร้อน</span></div><div class=c style="top:372px;font-size:172px;line-height:1.35"><span class="y o" style="transform:scale(${b*(1+.012*beat(t))}) rotate(-2deg)">ขับ MU-X</span></div><div class=c style="top:596px"><span class=box style="font-size:92px;line-height:1.45;transform:scale(${b}) rotate(-2deg)">มาแทน!</span></div></div>`}
+if(sc==1){h+=`<div style="${out(t,8.15)};position:absolute;inset:0"><div class=c style="top:250px;font-size:190px;line-height:1.1;letter-spacing:-2px"><span style="${slam(t,4.8)}"><span class="o w">MU-X</span></span></div><div class=c style="top:440px;font-size:150px;line-height:1.1;font-style:italic"><span class="y o" style="${slam(t,5.28)}">ACTIVE 2027</span></div>
+<div class=c style="top:630px;font-size:70px;line-height:1.5"><span class=box style="${pop(t,6.5)};margin-right:14px">แต่งเต็มคัน</span><span class=box style="background:#17181c;${pop(t,7.46)}">CARTO</span></div><div style="position:absolute;left:56px;top:196px"><span class="i box" style="font-size:58px;line-height:1.5;padding:0 26px;transform-origin:50% 50%;${pop(t,5.86,'rotate(-9deg)')}">ป้ายแดง</span></div></div>`}
+if(sc==2){const op=eo(p(t,8.5,.3)),dr=p(t,8.15,.22);const q=eo(p(t,8.5,1.5)),v=Math.round(169000*q/1000)*1000;const hit=pulse(t,10.0,.16)*(1+.015*beat(t));
+h+=`<div style="${out(t,12.7)};position:absolute;inset:0"><svg width=1080 height=1920><g opacity=${1-p(t,8.75,.25)}>${gift(540,520-700*(1-dr)*(1-dr),1.1,op)}</g>${ring(t,10,540,480)}</svg>
+<div class=c style="top:236px;font-size:92px;line-height:1.4;${pop(t,8.42)}"><span class="w o">ดาวน์</span></div><div class=c style="top:330px;font-size:238px;line-height:1.15;letter-spacing:-4px;font-variant-numeric:tabular-nums;opacity:${t<8.5?0:1}"><span class="y o" style="transform:scale(${el(p(t,8.5,.6))*hit})">${v.toLocaleString('en')}</span></div>
+<div class=c style="top:612px;font-size:66px;line-height:1.5"><span class="w o" style="${pop(t,9.9)};margin-right:22px;vertical-align:middle">บาท</span><span class=box style="vertical-align:middle;padding:0 30px;${pop(t,10.3,'rotate(-2deg)')}">ดอกเบี้ยพิเศษ<span class=i style="font-size:104px;line-height:1.2;color:#F4C70F;vertical-align:-8px;overflow:visible;text-align:center;width:${300*eo(p(t,11.12,.2))}px;transform:scale(${t<11.2?0.001:el(p(t,11.2,.6))})">0.99%</span></span></div></div>`}
+if(sc==3){const it=[['ประกัน',14.86],['ทะเบียน',15.3],['ประดับยนต์',15.78],['ส่งมอบฟรี',16.5]];h+=`<div style="${out(t,18.4)};position:absolute;inset:0"><div class=c style="top:248px;font-size:${t<13.65?120:92}px;line-height:1.4">${t<13.65?`<span class="y o" style="${slam(t,12.82)}">ยังไม่หมด!</span>`:`<span class="w o" style="${pop(t,13.7)}">ในถุงลุงมี...</span>`}</div>`;
+it.forEach(([n,s],i)=>{const q=eo(p(t,s-.12,.42)),X=(i%2?552:118),Y=400+(i>>1)*140;const x=330+(X-330)*q,y=1330+(Y-1330)*q-260*Math.sin(q*3.14);if(t>s-.12)h+=`<div class=tag style="left:${x}px;top:${y}px;transform:scale(${.25+.75*q}) rotate(${(1-q)*-160+Math.sin(t*3+i)*1.2}deg)">${chk(el(p(t,s+.2,.5)))}${n}</div>`});
+h+=`<div class=c style="top:690px;font-size:92px;line-height:1.45"><span class=box style="${slam(t,17.46)}"><span class=y>รวมให้แล้ว!</span></span></div></div>`}
+if(sc==4){const b=1+.03*beat(t);h+=`<div class=c style="top:236px;font-size:74px;line-height:1.4"><span class="w o" style="${pop(t,18.5)}">อยากได้คันนี้เป็นของขวัญ?</span></div>
+<div class=c style="top:362px"><span class=box style="font-size:128px;line-height:1.5;border-radius:120px;padding:0 64px;box-shadow:0 0 ${30+50*beat(t)}px #ff3b45;${t<20.5?pop(t,19.86):`transform:scale(${b})`}">สนใจทักแชท</span></div>
+<img src=l2.png style="position:absolute;left:150px;top:600px;width:780px;${slam(t,20.8)};filter:drop-shadow(0 8px 18px #0008)">`}
+// fx
+h+=`<svg width=1080 height=1920>${burst(t,10,540,480)}${burst(t,17.5,540,740,34)}${burst(t,20.85,540,660,40)}</svg>`;
+if(t<4.77)h+=cab(t,m,laugh,bl0);
+// santa
+const tr=cl((t-0)/.01);let y=0;const c0=CUT[sc],hop=sc?Math.sin(p(t,c0,.45)*3.14)*-120:0;const bounce=laugh?Math.abs(Math.sin(t*17))*-16:Math.sin(t*6.28)*-5;
+const S=sc==0?.92:.8, big=pulse(t,10,.1);const bl=(t%2.7)>2.58?1:0;
+const wave=(sc==0||sc==4)?Math.sin(t*9)*13:(t>10&&t<10.8||t>17.4&&t<18.2?Math.sin(t*22)*12+6:-6+Math.sin(t*4)*5+m*8);
+const SX=sc==0?20:14,SY=(sc==0?1100:1190)+hop+bounce;
+if(sc)h+=`<svg width=${640*S} height=${820*S} viewBox="0 0 640 820" style="left:${SX}px;top:${SY}px;transform:scale(${big});transform-origin:50% 100%">${santa({mouth:m,blink:bl,happy:laugh||t>10&&t<11||t>17.4&&t<18.3,armR:wave,armL:sc==3?Math.sin(t*14)*8-6:Math.sin(t*3)*3,head:Math.sin(t*3.1)*3+(laugh?Math.sin(t*17)*3:0),sway:Math.sin(t*2)*1.2,brow:m,pom:Math.sin(t*6.3)*8})}</svg>`;
+document.getElementById('r').innerHTML=h}
+const T=new URLSearchParams(location.search).get('t');if(T)draw(+T)
+</script>

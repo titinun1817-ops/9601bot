@@ -1,0 +1,126 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+@font-face{font-family:K;src:url(Kanit-Black.ttf);font-weight:900}@font-face{font-family:K;src:url(Kanit-Bold.ttf);font-weight:700}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#0b0c0e;font-family:K;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.sc,.cam,.f,#fx,#vig,#bfx{position:absolute;inset:0;width:1080px;height:1920px}.sc{display:none;overflow:hidden}.f{object-fit:cover}
+.t{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;line-height:1.25}
+.x{text-shadow:0 1px #d9dbe0,0 3px #b01219,0 6px #a81118,0 9px #9c0f16,0 12px #8f0d13,0 15px #7d0b10,0 32px 34px #0009}
+.xr{text-shadow:0 3px #7d0b10,0 6px #750a0f,0 9px #6b090d,0 12px #60080c,0 15px #55070a,0 18px #4a0608,0 40px 40px #0008}
+.s{text-shadow:0 3px 6px #0009,0 4px 22px #000c}
+.top{position:absolute;left:0;right:0;top:0;height:860px;background:linear-gradient(#0006,#0004 45%,transparent)}
+.stage{position:absolute;inset:-60px;background:radial-gradient(900px 620px at 50% 46%,#8d1219 0,#3a0b0f 46%,#121317 78%,#0b0c0e)}
+.stage.g{background:radial-gradient(900px 560px at 50% 52%,#26333a 0,#171c21 50%,#0d0f12 85%)}
+.floor{position:absolute;left:-60px;right:-60px;top:1330px;bottom:-60px;background:linear-gradient(#2b0a0d,#0c0c0f 60%)}.g+.floor{background:linear-gradient(#1c2429,#0b0c0e 60%)}
+.tube{position:absolute;width:12px;border-radius:9px;background:#fff;box-shadow:0 0 16px #ff8b8f,0 0 60px #E3202A,0 0 130px #E3202A}
+.beam{position:absolute;top:-140px;width:520px;height:1750px;transform-origin:50% 0;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(#fff9,#ffffff14 70%,transparent);}#bm3,#bm9{position:absolute;inset:0;filter:blur(15px);mix-blend-mode:screen}#rf3,#rf9{position:absolute;left:0;top:2640px;width:1080px;transform:scaleY(-1);filter:blur(9px);opacity:.42;height:0}
+.car{position:absolute;left:0;width:1080px}.car img{width:100%;display:block}.refl{position:absolute;left:0;top:0;transform:scaleY(-1);filter:blur(5px) brightness(.55);-webkit-mask-image:linear-gradient(transparent 52%,#000a 100%)}
+.sw{position:absolute;inset:0;-webkit-mask-size:100% 100%;mix-blend-mode:screen}
+.sh{position:absolute;border-radius:50%;background:#000;filter:blur(20px)}
+.fl{position:absolute;width:0;height:0;mix-blend-mode:screen}.fl i,.fl b{position:absolute;display:block;border-radius:50%}.fl i{left:-210px;top:-210px;width:420px;height:420px;background:radial-gradient(#fff,#ffe9dccc 8%,#ff9a7a55 24%,transparent 62%)}.fl b{left:-520px;top:-5px;width:1040px;height:10px;background:radial-gradient(closest-side,#fff,#ffb7a288 40%,transparent)}
+.pill{display:inline-block;background:#fff;color:#17181C;border-radius:80px;padding:2px 44px}
+.ck{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;border-radius:50%;background:#5BB947;vertical-align:-.16em;margin-right:.28em}.ck:after{content:"";width:.24em;height:.5em;border:solid #fff;border-width:0 .13em .13em 0;transform:rotate(42deg) translate(-.04em,-.05em)}
+.node{position:absolute;width:0;height:0}.node .ck{position:absolute;left:-36px;top:-36px;font-size:68px;margin:0;box-shadow:0 0 0 6px #fff}.node s{position:absolute;left:-70px;top:-70px;width:140px;height:140px;border:5px solid #5BB947;border-radius:50%}
+.rays{position:absolute;left:-960px;top:-900px;width:3000px;height:3000px;background:repeating-conic-gradient(#c5141d 0 7.5deg,#E3202A 7.5deg 15deg);}
+.gift{position:absolute;transform-style:preserve-3d}.gift div{position:absolute;inset:0;background:var(--c);backface-visibility:hidden}.gift div:before{content:"";position:absolute;left:40%;width:20%;top:0;bottom:0;background:var(--r)}.gift div:after{content:"";position:absolute;inset:0;background:#000;opacity:var(--d)}.gift .tp:before{left:0;right:0;width:auto;background:linear-gradient(90deg,transparent 40%,var(--r) 40% 60%,transparent 60%),linear-gradient(transparent 40%,var(--r) 40% 60%,transparent 60%)}
+.slab{position:absolute;left:-460px;top:-200px;width:2000px;height:2320px;transform-origin:50% 50%;display:none}
+#logo{position:absolute;right:36px;top:60px;width:330px;background:#fff;border-radius:20px;padding:12px 14px 8px;box-shadow:0 8px 24px #0006}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}#vig{background:radial-gradient(circle at 50% 48%,transparent 52%,#0007 100%)}
+</style><svg width=0 height=0 style="position:absolute"><filter id=mb x=-30% width=160% y=0 height=100%><feGaussianBlur id=mbg stdDeviation="0 0"/></filter></svg>
+<div id=root style="position:absolute;inset:0;overflow:hidden">
+<div class=sc id=s1><div class=cam><img class=f id=b1><div class=top></div><div class="t x" id=t1c style="top:456px;font-size:200px">ฟรีดาวน์!</div><img class=f id=m1></div>
+ <div class="t s" id=t1a style="top:216px;font-size:104px;left:-20px">รายได้ 15,000</div><div class="t s" id=t1b style="top:350px;font-size:80px;left:-20px"><span class=ck></span>เครดิตดี</div></div>
+<div class=sc id=s2><div class=cam><img class=f id=b2><div class=top style="opacity:.75"></div><div class="t x" id=t2b style="top:470px;font-size:356px;line-height:1.15">ALTIS</div><img class=f id=m2></div><div class="t s" id=t2a style="top:270px;font-size:150px">โตโยต้า</div></div>
+<div class=sc id=s3><div class=cam><div class=stage></div><div class=floor></div><div id=tb3></div><div id=rf3></div><div id=bm3></div>
+ <div class="t x" id=t3a style="top:400px;font-size:400px;line-height:1.15">1.6G</div><div class="t x" id=t3b style="top:570px;font-size:240px;line-height:1.2">ปี 2020</div><div id=c3></div></div></div>
+<div class=sc id=s4><div class=cam><div class="stage g"></div><div class=floor></div><div id=grid4 style="position:absolute;left:-400px;right:-400px;top:1250px;height:900px;background:repeating-linear-gradient(90deg,#5BB94755 0 3px,transparent 3px 120px),repeating-linear-gradient(#5BB94755 0 3px,transparent 3px 120px);transform-origin:50% 0;transform:perspective(700px) rotateX(62deg);-webkit-mask-image:linear-gradient(#000,transparent)"></div>
+ <div class=car id=c4 style="top:905px;left:-16px;width:1080px"><div class=sh style="left:110px;top:345px;width:920px;height:36px"></div><img src=carside.webp id=c4a><img src=caredge.webp id=c4b style="position:absolute;left:0;top:0"><div id=ln style="position:absolute;top:-150px;width:9px;height:640px;background:#dfffd8;box-shadow:0 0 22px #5BB947,0 0 70px #5BB947,0 0 140px #5BB947"></div><div id=nd></div></div></div>
+ <div class="t s" id=t4a style="top:222px;font-size:86px">ตรวจสภาพก่อนส่งมอบ</div><div class="t x" id=t4b style="top:318px;font-size:360px;line-height:1.15">220</div><div class="t s" id=t4c style="top:712px;font-size:92px"><span class=ck></span>รายการ</div><div class="t s" id=t4d style="top:1340px;font-size:60px;font-weight:700">ผ่านศูนย์บริการอีซูซุ</div></div>
+<div class=sc id=s5><div class=cam><img class=f id=b5></div><div class=top style="height:1250px;background:linear-gradient(#0008,#0006 60%,transparent)"></div>
+ <div class="t s" id=t5a style="top:222px;font-size:104px">รับประกัน</div><div class="t x" id=t5b style="top:318px;font-size:340px;line-height:1.2">1 ปี</div><div class="t s" id=t5c style="top:738px;font-size:88px">หรือ <span id=n5>25,000</span> กม.</div>
+ <div class=t id=t5d style="top:890px;font-size:47px"></div></div>
+<div class=sc id=s6><div class=cam><img class=f id=b6><div id=red style="position:absolute;inset:0;overflow:hidden"><div class=rays></div><div style="position:absolute;inset:0;background:radial-gradient(700px 620px at 50% 32%,#ff6a5a66,transparent),linear-gradient(transparent 60%,#5a0609 100%)"></div></div>
+ <div class="t xr" id=t6b style="top:330px;font-size:400px;line-height:1.2">6 พัน</div><div id=c6></div><img class=f id=m6></div><div class=top id=tp6></div>
+ <div class="t s" id=t6a style="top:226px;font-size:88px">ฟรีดาวน์ · ผ่อนเพียง</div>
+ <div id=t6c style="position:absolute;left:452px;top:850px;font-size:142px;line-height:1.32;background:#fff;color:#E3202A;border-radius:30px;padding:0 32px;white-space:nowrap;box-shadow:0 18px 40px #0006">84 งวด</div><div id=t6d style="position:absolute;left:462px;top:1052px;font-size:27px;font-weight:700;text-shadow:0 2px 8px #000a">*เงื่อนไขเป็นไปตามที่บริษัทกำหนด</div></div>
+<div class=sc id=s7><div class=cam><img class=f id=b7><div class=top></div><div id=gb></div><div class="t x" id=t7b style="top:322px;font-size:216px;line-height:1.2">ของแถม</div><div class="t x" id=t7c style="top:562px;font-size:216px;line-height:1.2">มากมาย!</div><img class=f id=m7><div id=gf></div></div><div class="t s" id=t7a style="top:222px;font-size:96px">พร้อม</div></div>
+<div class=sc id=s8><div class=cam><img class=f id=b8><div class=top></div><div class="t x" id=t8c style="top:575px;font-size:162px;line-height:1.25">ลาดพร้าว 21</div><img class=f id=m8></div>
+ <div class="t s" id=t8a style="top:222px;font-size:100px">มาชมรถได้ที่</div><div class=t id=t8b style="top:372px;font-size:76px"><span class=pill style="background:#E3202A;color:#fff;border-radius:26px;padding:0 36px;line-height:1.45;display:inline-block">โชว์รูมสงวนไทยรถมือสอง</span></div>
+ <svg id=pin viewBox="0 0 100 140" style="position:absolute;left:460px;top:330px;width:160px"><path d="M50 138C50 138 96 84 96 48A46 46 0 1 0 4 48C4 84 50 138 50 138Z" fill="#E3202A" stroke="#fff" stroke-width=6 /><circle cx=50 cy=48 r=19 fill="#fff"/></svg><div id=rg></div>
+ <div class="t s" id=t8d style="top:1385px;font-size:84px">แล้วเจอกันค่ะ</div></div>
+<div class=sc id=s9><div class=cam><div class=stage></div><div class=floor></div><div id=tb9></div><div id=rf9></div><div id=bm9></div><div id=c9></div></div>
+ <div id=l9 style="position:absolute;left:110px;top:236px;width:860px;background:#fff;border-radius:40px;padding:34px 34px 24px;box-shadow:0 30px 80px #000a;overflow:hidden"><img src=logo05.png style="width:100%;display:block"><div id=g9 style="position:absolute;top:-100px;width:150px;height:600px;transform:rotate(18deg);background:linear-gradient(90deg,transparent,#fffc,transparent)"></div></div>
+ <div class="t s" id=t9a style="top:520px;font-size:62px;font-weight:700">โตโยต้า อัลติส 1.6G ปี 2020</div><div class=t id=t9b style="top:632px;font-size:114px"><span class=s style="vertical-align:middle">สนใจ</span> <span id=bt style="vertical-align:middle;display:inline-block;position:relative;overflow:hidden;background:#E3202A;border-radius:36px;padding:0 48px;line-height:1.42;box-shadow:0 0 0 7px #fff,0 20px 50px #000a">ทักแชท<i id=g9b style="position:absolute;top:-60px;width:90px;height:340px;transform:rotate(18deg);background:linear-gradient(90deg,transparent,#fff9,transparent)"></i></span></div></div>
+</div>
+<div class=slab id=sl1 style="background:#17181C"></div><div class=slab id=sl2 style="background:#E3202A"></div>
+<div id=vig></div><canvas id=fx width=1080 height=1920></canvas><img id=logo src=logo05.png><div id=flash></div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-cl(x),4),inn=x=>Math.pow(cl(x),3),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},back=(x,c=1.7)=>{x=cl(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},mix=(a,b,k)=>a+(b-a)*k;
+const rnd=s=>{const x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const T=[0,3,4.5,7.5,10.5,14,17,19,24.5,28.5];const END=28.5;
+// tubes, beams, cars
+for(const n of[3,9]){let h='';[[70,560,760],[205,650,620],[330,720,500],[738,720,500],[863,650,620],[998,560,760]].forEach(([x,y,H],i)=>h+=`<div class=tube style="left:${x}px;top:${y}px;height:${H}px;width:${i%5==0?14:i==2||i==3?8:11}px"></div>`);$('tb'+n).innerHTML=h;$('rf'+n).innerHTML=h;
+ $('bm'+n).innerHTML=[0,1,2,3].map(i=>`<div class=beam style="left:${[-180,120,440,740][i]}px"></div>`).join('')}
+const car=(id,top,extra='')=>`<div class=car id=${id} style="top:${top}px;${extra}"><div class=refl style="top:462px;width:100%"><img src=car34.webp></div><div class=sh style="left:90px;top:500px;width:860px;height:70px;opacity:.85"></div><img src=car34.webp id=${id}i style="position:relative"><div class=sw style="-webkit-mask-image:url(car34.webp)"><div id=${id}s style="position:absolute;top:-200px;width:260px;height:1100px;transform:rotate(20deg);background:linear-gradient(90deg,transparent,#fffb,transparent)"></div><div style="position:absolute;inset:0;background:linear-gradient(90deg,#E3202A66,transparent 22% 80%,#E3202A55)"></div></div><div class=fl id=${id}a style="left:505px;top:338px"><i></i><b></b></div><div class=fl id=${id}b style="left:915px;top:322px"><i></i><b></b></div></div>`;
+$('c3').innerHTML=car('k3',870);$('c9').innerHTML=car('k9',885);$('c6').innerHTML=car('k6',1010,'left:70px;');
+$('nd').innerHTML=[[215,205],[300,322],[545,215],[760,140],[892,322],[1015,190]].map(([x,y])=>`<div class=node style="left:${x}px;top:${y}px"><s></s><span class=ck></span></div>`).join('');
+$('t5d').innerHTML=['เครื่องยนต์','เกียร์','เฟืองท้าย'].map(x=>`<span class=pill style="padding:3px 24px 3px 16px;margin:0 6px;line-height:1.5"><span class=ck style="font-size:.8em"></span>${x}</span>`).join('');
+$('rg').innerHTML=[0,1,2].map(()=>'<div style="position:absolute;left:390px;top:500px;width:300px;height:90px;border:7px solid #fff;border-radius:50%"></div>').join('');
+const gift=(s,c,r)=>`<div class=gift style="width:${s}px;height:${s}px;--c:${c};--r:${r}">${[['rotateY(0)',0],['rotateY(90deg)',.22],['rotateY(180deg)',.1],['rotateY(270deg)',.16]].map(([q,d])=>`<div style="--d:${d};transform:${q} translateZ(${s/2}px)"></div>`).join('')}<div class=tp style="--d:0;transform:rotateX(90deg) translateZ(${s/2}px)"></div><div class=tp style="--d:.35;transform:rotateX(-90deg) translateZ(${s/2}px)"></div></div>`;
+const CR=[['#E3202A','#fff'],['#fff','#E3202A'],['#17181C','#E3202A']];
+const G1=[...Array(8).keys()].map(i=>({s:70+rnd(i)*70,x:rnd(i+20)*980,d:rnd(i+40)*1.1,v:900+rnd(i+60)*500,k:i})),G2=[[345,1500,180,.15],[520,1600,140,.35],[770,1530,210,.25],[640,1730,150,.5],[930,1680,150,.6],[330,1720,165,.7]];
+$('gb').innerHTML=G1.map(g=>gift(g.s,...CR[g.k%2*2])).join('');$('gf').innerHTML=G2.map((g,i)=>gift(g[2],...CR[i%3])).join('');
+const fx=$('fx').getContext('2d');
+// text helpers: slam from big, rise, pop
+const show=(e,u)=>e.style.visibility=u>=0?'visible':'hidden';
+function slam(e,u,z=2.6,sh=1){show(e,u);const k=out(u/.2),s=mix(z,1,k)*(1+(u>.2?.07*Math.exp(-(u-.2)*10)*Math.cos((u-.2)*30):0));e.style.opacity=cl(u/.07);e.style.transform=`scale(${s})`;e.style.filter=u<.14?`blur(${(1-u/.14)*14}px)`:''}
+function rise(e,u,d=70){show(e,u);e.style.opacity=cl(u/.12);e.style.transform=`translateY(${(1-out(u/.3))*d}px)`}
+function pop(e,u,b=''){show(e,u);e.style.transform=`${b} scale(${Math.max(.001,back(u/.28,2))})`}
+function flip(e,u){show(e,u);const k=out(u/.45);e.style.opacity=cl(u/.08);e.style.transform=`perspective(1100px) rotateY(${(1-k)*95}deg) scale(${1+.05*Math.sin(cl((u-.45)/.4)*3.14)})`}
+const HIT=[[1.36,1],[3.9,.8],[4.5,1.1],[5.5,.8],[8.6,.7],[10.5,.7],[15.03,2],[17.55,.8],[21.95,1],[24.5,1]];
+const shake=t=>{let x=0,y=0,r=0;for(const[h,a]of HIT){const u=t-h;if(u>=0&&u<.5){const k=a*Math.exp(-u*8);x+=k*13*Math.sin(u*95);y+=k*17*Math.cos(u*83);r+=k*.5*Math.sin(u*71)}}return[x,y,r]};
+const cam=(n,z,cy=900,r=0,dx=0)=>{const[x,y,q]=shake(NOW);const c=$('s'+n).querySelector('.cam');c.style.transformOrigin='540px '+cy+'px';c.style.transform=`translate(${x+dx}px,${y}px) rotate(${q+r}deg) scale(${z+.012*Math.min(1,Math.hypot(x,y)/12)})`};
+let NOW=0,wait=[];const src=(e,p)=>{if(e.dataset.p!=p){e.dataset.p=p;e.src=p;wait.push(e.decode().catch(()=>{throw Error('missing '+p)}))}};
+const pad=i=>String(i).padStart(5,'0');const vid=(n,i,b,m)=>{i=Math.max(0,Math.min(CNT[n]-1,Math.round(i)));src($(b),`fr/${n}/${pad(i)}.jpg`);if(m)src($(m),`fr/${n}/m${pad(i)}.webp`)};
+const CNT={a1:93,a2:68,a4:44,a5:42,a6:48,a7:39,a8:45,a9:80,a10:66,a11:82,a12:92};
+const carfx=(id,u,on,sw)=>{const i=$(id+'i');i.style.filter=`brightness(${mix(.04,1,out((u-on)/.5))})`;const f=u<on?0:(1.5*Math.exp(-(u-on)*3.2)+.42+.05*Math.sin(u*9));for(const q of['a','b'])$(id+q).style.transform=`scale(${f*(q=='a'?1:.62)})`;$(id+'s').style.left=mix(-420,1300,io((u-sw)/.95))+'px'};
+const stage=(n,u)=>{[...$('tb'+n).children].forEach((e,i)=>{const o=Math.min(i,5-i),k=u-.05-(2-o)*.09;e.style.opacity=k<0?.08:(k<.12?(Math.floor(k*50)%2?.35:1):1)*(.9+.1*Math.sin(u*5+i))});[...$('bm'+n).children].forEach((e,i)=>{e.style.opacity=cl(u/.3)*.42;e.style.transform=`rotate(${[-15,-5,5,15][i]+9*Math.sin(u*1.2+i*1.3)}deg)`})};
+const SC=[
+u=>{vid('a1',u*30,'b1','m1');const z=1+.03*u+(u>1.36?.09*out((u-1.36)/.18):0);cam(1,z,760);rise($('t1a'),u+.3);rise($('t1b'),u-.72);slam($('t1c'),u-1.36,3)},
+u=>{vid('a2',u*30*1.28+1,'b2','m2');cam(2,1.02+.05*u,1000);rise($('t2a'),u-.38);slam($('t2b'),u-.87,1.9)},
+u=>{cam(3,mix(1.16,1,out(u/.9))+.022*u,1150);stage(3,u);$('k3').style.transform=`translateX(${mix(260,0,out(u/.7))}px) scale(${mix(1.16,1,out(u/.7))})`;carfx('k3',u,.12,1.15);
+ slam($('t3a'),u-.12,2.2);const m=io((u-.82)/.22);if(u>.6)$('t3a').style.transform=`translateY(${-262*m}px) scale(${mix(1,.5,m)})`;slam($('t3b'),u-1.0,1.9)},
+u=>{cam(4,1.0+.02*u,1100);rise($('t4a'),u-.04);const k=out(u/1.15);show($('t4b'),u);$('t4b').textContent=Math.round(220*k);$('t4b').style.transform=`scale(${1+(u>1.1?.13*Math.exp(-(u-1.1)*8):0)})`;rise($('t4c'),u-1.1);rise($('t4d'),u-1.6);
+ const p=mix(-40,1160,io((u-.1)/1.9)),v=cl((u-.1)/.1)*(1-cl((u-2)/.15));$('ln').style.left=p+'px';$('ln').style.opacity=v;$('c4a').style.clipPath=`inset(-20px ${Math.max(0,1120-p)}px -20px 0)`;$('c4b').style.clipPath=`inset(-20px 0 -20px ${Math.max(0,p)}px)`;
+ $('c4').style.transform=`translateX(${mix(120,0,out(u/.5))}px)`;$('grid4').style.backgroundPosition=`${-u*60}px 0`;
+ [...$('nd').children].forEach((e,i)=>{const x=parseFloat(e.style.left);let q=-1;for(let a=0;a<2.1;a+=1/60)if(mix(-40,1160,io((a-.1)/1.9))>x){q=u-a;break}show(e,q);e.children[1].style.transform=`scale(${Math.max(.001,back(q/.25,2.4))})`;e.children[0].style.transform=`scale(${.6+1.3*out(q/.6)})`;e.children[0].style.opacity=1-cl(q/.6)})},
+u=>{const L=[[0,'a8',0],[1,'a5',0],[1.75,'a6',0],[2.5,'a4',8]];const c=L.filter(l=>u>=l[0]-1e-6).pop(),w=u-c[0];vid(c[1],w*30+c[2],'b5');cam(5,1.03+.05*w+.22*Math.exp(-w*15),1200);
+ rise($('t5a'),u-.02);flip($('t5b'),u-.25);rise($('t5c'),u-.75);$('n5').textContent=(Math.round(25000*out((u-.75)/.7)/100)*100).toLocaleString('en');[...$('t5d').children].forEach((e,i)=>pop(e,u-[1,1.75,2.5][i]))},
+u=>{const j=u*30;vid('a9',j*.88,'b6','m6');const r=u>=1.03;const w=u-1.03;$('red').style.display=r?'block':'none';$('c6').style.display=r?'block':'none';$('tp6').style.display=r?'none':'block';show($('t6b'),r?1:-1);
+ $('red').firstChild.style.transform=`rotate(${u*11}deg)`;cam(6,r?1.0+.018*w+.14*Math.exp(-w*9):1+.06*u,900);
+ $('m6').style.transformOrigin='430px 1580px';$('m6').style.transform=r?`translate(${mix(-60,-190,out(w/.25))+110*io((w-.7)/1.1)}px,30px) scale(1.14)`:'';$('m6').style.filter=r?'drop-shadow(0 18px 26px #0007)':'';
+ if(r){carfx('k6',w+1,0,1.55);$('k6').style.transform=`translateX(${mix(700,0,out(w/.45))}px) scale(.98)`;for(const q of['a','b'])$('k6'+q).style.opacity=.55;slam($('t6b'),w,3.4)}rise($('t6a'),u-.04);pop($('t6c'),w-.5,'rotate(-3deg)');rise($('t6d'),w-.55,20)},
+u=>{vid('a10',u*30,'b7','m7');cam(7,1.02+.03*u,1000);rise($('t7a'),u-.03);slam($('t7b'),u-.36,2);slam($('t7c'),u-.72,2);
+ [...$('gb').children].forEach((e,i)=>{const g=G1[i],w=u-g.d*.7;e.style.transform=`translate(${g.x}px,${-260+g.v*w}px) perspective(900px) rotateX(${-22+w*110*(rnd(i+9)-.5)}deg) rotateY(${w*160+i*50}deg)`});
+ [...$('gf').children].forEach((e,i)=>{const g=G2[i],w=u-g[3]*.7-.1;let y;const f=.32;if(w<f)y=-1700*(1-(w/f)**2);else{const q=w-f;y=-120*Math.abs(Math.sin(q*9))*Math.exp(-q*5)}show(e,w);e.style.transform=`translate(${g[0]-g[2]/2}px,${g[1]-g[2]/2+y}px) perspective(1100px) rotateX(-20deg) rotateY(${28+i*17+30*(1-out(w/.7))}deg)`})},
+u=>{if(u<2.54)vid('a11',u*30,'b8','m8');else vid('a12',(u-2.54)*30,'b8','m8');cam(8,u<2.54?1+.025*u:1.02+.02*(u-2.54),1000);const e=u-2.75;
+ $('t8b').style.opacity=1;rise($('t8a'),u-.1);pop($('t8b'),u-1.2);const w=u-2.95;if(w>-.2){const k=cl((w+.2)/.15);for(const q of['t8a','t8b'])$(q).style.opacity=1-k}
+ slam($('t8c'),w,2.2);const p=$('pin');show(p,w+.05);p.style.transformOrigin='50% 100%';const d=cl((w+.05)/.22);p.style.transform=`translateY(${-700*(1-d*d)}px) scaleY(${1-(w>.17?.28*Math.exp(-(w-.17)*9)*Math.cos((w-.17)*24):0)})`;
+ [...$('rg').children].forEach((c,i)=>{const q=(w-.17-i*.4)%1.2;show(c,w-.17-i*.4);c.style.transform=`scale(${.2+1.7*out(q/1.2)})`;c.style.opacity=1-cl(q/1.1)});rise($('t8d'),u-4.34)},
+u=>{cam(9,mix(1.14,1,out(u/.8))+.012*u,1150);stage(9,u);$('k9').style.transform=`scale(${mix(1.25,1,out(u/.6))})`;carfx('k9',u,.05,1.3);const l=$('l9');show(l,u-.12);l.style.transform=`scale(${mix(.5,1,back((u-.12)/.35))})`;l.style.opacity=cl((u-.12)/.08);$('g9').style.left=mix(-300,1100,io((u-.7)/.7))+'px';
+ rise($('t9a'),u-.4);pop($('t9b'),u-.6);const b=u>1?.03*Math.max(0,Math.sin((u-1)*6.283)):0;$('bt').style.transform=`scale(${1+b})`;$('g9b').style.left=mix(-200,700,((u-1)/1.0)%1)+'px'}];
+// cuts: whip = camera pan, slab = diagonal panels, hit = straight cut on the beat
+const CUT=[[3,'whip',1],[4.5,'flash'],[7.5,'whip',-1],[10.5,'slab'],[14,'whip',1],[17,'whip',-1],[19,'whip',1],[24.5,'slab']];
+function bursts(t){const g=fx;g.clearRect(0,0,1080,1920);
+ const sp=(t0,x,y,n,v,c,life=1)=>{const u=t-t0;if(u<0||u>life)return;g.globalCompositeOperation='lighter';for(let i=0;i<n;i++){const a=rnd(i+t0*7)*6.283,s=v*(.25+rnd(i*3+t0)),d=(1-Math.exp(-u*3.2))/3.2,X=x+Math.cos(a)*s*d,Y=y+Math.sin(a)*s*d+520*u*u,k=(1-u/life)*(rnd(i+9)>.3?1:.5),L=Math.exp(-u*3.2)*s*.045+3;g.strokeStyle=c[i%c.length];g.globalAlpha=k;g.lineWidth=2+rnd(i+5)*5;g.lineCap='round';g.beginPath();g.moveTo(X,Y);g.lineTo(X-Math.cos(a)*L,Y-Math.sin(a)*L);g.stroke()}g.globalAlpha=1;g.globalCompositeOperation='source-over'};
+ const W=['#fff','#ffd9c8','#ff7a5c'];sp(1.42,540,600,70,2300,W);sp(3.93,540,680,50,2200,W);sp(4.62,540,800,60,2300,W);sp(5.52,540,720,60,2300,W);sp(8.6,540,540,45,1900,['#fff','#c9f2bd']);sp(15.06,540,560,150,3600,W,1.4);sp(21.98,540,660,60,2200,W);sp(24.6,540,440,80,2700,W,1.2);
+ const dust=(a,b)=>{if(t<a||t>=b)return;g.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const z=.3+rnd(i),x=(rnd(i+70)*1200+t*28*z)%1200-60,y=((rnd(i+90)*2000-t*42*z)%2000+2000)%2000,r=z*(rnd(i+33)>.86?26:4.5);g.globalAlpha=(r>9?.10:.5)*(.5+.5*Math.sin(t*2+i));g.fillStyle='#ffd3c8';g.beginPath();g.arc(x,y,r,0,7);g.fill()}g.globalAlpha=1;g.globalCompositeOperation='source-over'};dust(4.5,10.5);dust(24.5,30);
+ const conf=(t0,t1,n)=>{const u=t-t0;if(u<0||t>=t1)return;for(let i=0;i<n;i++){const w=u-rnd(i+4)*.7;if(w<0)continue;const x=rnd(i+11)*1080+Math.sin(w*3+i)*40,y=-60+w*(480+rnd(i+8)*520),s=14+rnd(i+2)*16;if(y>1980)continue;g.save();g.translate(x,y);g.rotate(w*4*(rnd(i)-.5)+i);g.scale(1,Math.cos(w*7+i));g.fillStyle=['#E3202A','#fff','#5BB947','#ff8a80'][i%4==2&&i%3?0:i%4];g.fillRect(-s/2,-s/3,s,s*.62);g.restore()}};conf(17.3,19,80);conf(24.7,30,55)}
+async function seek(t){NOW=t+1e-4;wait=[];let n=0;while(n<8&&NOW>=T[n+1])n++;
+ let w=CUT.find(c=>c[1]=='whip'&&Math.abs(NOW-c[0])<.15),m=n,bl=0;const P=w?io((NOW-w[0]+.15)/.3):0;if(w)m=NOW<w[0]?n+1:n-1;const A=w?Math.min(n,m):-1;
+ for(let i=0;i<9;i++){const e=$('s'+(i+1));e.style.display=i==n||i==m?'block':'none';e.style.transform=w&&(i==n||i==m)?`translateX(${(i==A?-P:1-P)*1080*w[2]}px)`:''}
+ SC[n](NOW-T[n]);if(m!=n)SC[m](NOW-T[m]);if(w)bl=70*Math.sin(P*Math.PI);$('flash').style.opacity=0;for(const s of['sl1','sl2'])$(s).style.display='none';
+ for(const[c,k,d]of CUT){const u=NOW-c;
+  if(k=='flash'&&u>=0&&u<.2)$('flash').style.opacity=.95*(1-u/.2)**2;
+  if(k=='slab'&&u>-.24&&u<.26){[['sl1',0],['sl2',.05]].forEach(([e,o])=>{const v=(NOW-c+.2-(o?.02:-.03))/.4,s=$(e);s.style.display='block';s.style.transform=`rotate(-14deg) translateX(${(v-.45)*4400}px)`})}}
+ $('mbg').setAttribute('stdDeviation',`${bl} 0`);root.style.filter=bl>2?'url(#mb)':'';
+ $('vig').style.opacity=[2,3,8].includes(n)?1:0;$('logo').style.display=n==8?'none':'block';bursts(NOW);await Promise.all(wait);await new Promise(r=>requestAnimationFrame(()=>r()))}
+</script>
